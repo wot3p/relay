@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wot3p.github.io/Relay/sitemap.xml
+Sitemap: https://wot3p.github.io/relay/sitemap.xml
