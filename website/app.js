@@ -165,14 +165,71 @@
   const stageChannel = document.getElementById("stageChannel");
   const stageStatusPill = document.getElementById("stageStatusPill");
   const chatFeed = document.getElementById("chatFeed");
+  const hudLatencyText = document.getElementById("hudLatencyText");
+  const hudKeyChip = document.getElementById("hudKeyChip");
+  const transferBeam = document.getElementById("transferBeam");
+  const relayToast = document.getElementById("relayToast");
 
   let activeApp = "discord";
   let originalBeforeReplace = "";
   let typingTimer = null;
   let overlayRevealTimer = null;
+  let decodeTimer = null;
+  let toastTimer = null;
   let currentTypingTarget = "";
   let autoChoreoTimer = null;
   let userInteracted = false;
+
+  function showToast(msg) {
+    if (!relayToast) return;
+    clearTimeout(toastTimer);
+    relayToast.textContent = msg;
+    relayToast.classList.add("is-shown");
+    toastTimer = setTimeout(() => relayToast.classList.remove("is-shown"), 1800);
+  }
+
+  function setTranslatedWithDecode(text, animate = true) {
+    if (decodeTimer !== null) {
+      clearInterval(decodeTimer);
+      decodeTimer = null;
+    }
+    demoTranslated.dataset.target = text;
+    if (!animate || reducedMotion || text.length < 3) {
+      demoTranslated.textContent = text;
+      return;
+    }
+    const glyphs = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let step = 0;
+    const totalSteps = 8;
+    decodeTimer = setInterval(() => {
+      step += 1;
+      const locked = Math.floor((step / totalSteps) * text.length);
+      if (step >= totalSteps) {
+        clearInterval(decodeTimer);
+        decodeTimer = null;
+        demoTranslated.textContent = text;
+        return;
+      }
+      let out = text.slice(0, locked);
+      for (let idx = locked; idx < text.length; idx += 1) {
+        const ch = text[idx];
+        out += /[\s.,!?:—-]/.test(ch) ? ch : glyphs[(idx * 7 + step * 5) % glyphs.length];
+      }
+      demoTranslated.textContent = out;
+    }, 22);
+  }
+
+  function fireTransferBeam() {
+    if (transferBeam) {
+      transferBeam.classList.remove("is-firing");
+      void transferBeam.offsetWidth;
+      transferBeam.classList.add("is-firing");
+    }
+    if (hudKeyChip) {
+      hudKeyChip.classList.add("is-fired");
+      setTimeout(() => hudKeyChip.classList.remove("is-fired"), 220);
+    }
+  }
 
   function cancelTypingAnimation() {
     if (typingTimer !== null) {
@@ -214,7 +271,8 @@
         demoRoute.textContent = currentLang === "en" ? "Slang → Natural" : "EN → RU · Alt+T";
         demoStyle.textContent = APP_SCENES[activeApp]?.style || "Gaming";
         demoLatency.textContent = "ONNX · 264 ms";
-        demoTranslated.textContent = translated;
+        if (hudLatencyText) hudLatencyText.textContent = "Alt+T · 264 ms";
+        setTranslatedWithDecode(translated, true);
         demoSourceEcho.textContent = srcText;
         demoReplaceBtn.hidden = true;
         demoUndoBtn.hidden = true;
@@ -316,7 +374,8 @@
     demoRoute.textContent = res.route;
     demoStyle.textContent = res.style;
     demoLatency.textContent = res.latency;
-    demoTranslated.textContent = res.text;
+    if (hudLatencyText) hudLatencyText.textContent = res.latency;
+    setTranslatedWithDecode(res.text, true);
     demoSourceEcho.textContent = rawText.trim();
 
     demoOverlay.classList.add("is-visible");
@@ -336,12 +395,13 @@
       currentTypingTarget = "";
     }
 
-    const translated = demoTranslated.textContent.trim();
+    const translated = (demoTranslated.dataset.target || demoTranslated.textContent).trim();
     if (!translated) return;
 
     originalBeforeReplace = demoInput.value;
     demoReplaceBtn.classList.add("is-pressed");
     setTimeout(() => demoReplaceBtn.classList.remove("is-pressed"), 150);
+    fireTransferBeam();
 
     demoInput.value = translated;
     stageInputBar.classList.add("is-replaced");
@@ -469,13 +529,27 @@
     }
   });
 
+  if (hudKeyChip) {
+    hudKeyChip.addEventListener("click", () => {
+      userInteracted = true;
+      clearTimeout(autoChoreoTimer);
+      if (stageInputBar.classList.contains("is-replaced")) {
+        triggerUndo();
+      } else {
+        triggerReplace();
+      }
+    });
+  }
+
   demoCopyBtn.addEventListener("click", async () => {
     userInteracted = true;
+    const finalCopy = (demoTranslated.dataset.target || demoTranslated.textContent).trim();
     try {
-      await navigator.clipboard.writeText(demoTranslated.textContent.trim());
+      await navigator.clipboard.writeText(finalCopy);
     } catch { /* ignore clipboard restriction on file:// */ }
     const orig = demoCopyBtn.textContent;
     demoCopyBtn.textContent = currentLang === "en" ? "Copied" : "Скопировано";
+    showToast(currentLang === "en" ? "Translation copied to clipboard" : "Перевод скопирован в буфер");
     setTimeout(() => { demoCopyBtn.textContent = orig; }, 1200);
   });
 
@@ -508,6 +582,25 @@
       clearTimeout(autoChoreoTimer);
       document.querySelectorAll(".preset-chip").forEach((c) => c.classList.toggle("is-active", c === chip));
       typePhraseAnimated(chip.dataset.phrase || "");
+    });
+  });
+
+  // Click any card in the live translation marquee to load it into the Hero 3D stage
+  document.querySelectorAll(".mq-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const phrase = card.dataset.phrase || "";
+      if (!phrase) return;
+      userInteracted = true;
+      clearTimeout(autoChoreoTimer);
+      document.querySelectorAll(".preset-chip").forEach((c) => {
+        c.classList.toggle("is-active", (c.dataset.phrase || "").toLowerCase() === phrase.toLowerCase());
+      });
+      const heroEl = document.getElementById("live-demo");
+      if (heroEl && window.scrollY > 140) {
+        heroEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      }
+      typePhraseAnimated(phrase);
+      nudgeRig("stageShell", -1.4, 1.0);
     });
   });
 
@@ -577,6 +670,7 @@
   const themeScreenshot = document.getElementById("themeScreenshot");
   const themeCaptionText = document.getElementById("themeCaptionText");
   const themeGeometryTag = document.getElementById("themeGeometryTag");
+  const floatingThemeName = document.getElementById("floatingThemeName");
   let activeTheme = "obsidian";
 
   function applyTheme(id, animate = false) {
@@ -591,6 +685,14 @@
         card.classList.toggle("is-active", on);
         card.setAttribute("aria-checked", String(on));
       });
+
+      document.querySelectorAll(".dock-dot").forEach((dot) => {
+        dot.classList.toggle("is-active", dot.dataset.pickTheme === id);
+      });
+
+      if (floatingThemeName) {
+        floatingThemeName.textContent = id.charAt(0).toUpperCase() + id.slice(1);
+      }
 
       themeReadout.textContent = info.readout;
       themeGeometryTag.textContent = info.geom;
@@ -609,11 +711,12 @@
 
     if (animate) {
       nudgeRig("appFrameRig", -1.6, 0.9);
+      nudgeRig("stageShell", -1.1, 0.8);
     }
   }
 
-  document.querySelectorAll(".theme-card").forEach((card) => {
-    card.addEventListener("click", () => applyTheme(card.dataset.pickTheme || "obsidian", true));
+  document.querySelectorAll(".theme-card, .dock-dot").forEach((el) => {
+    el.addEventListener("click", () => applyTheme(el.dataset.pickTheme || "obsidian", true));
   });
 
   /* ------------------------------------------------------------------------
@@ -969,14 +1072,28 @@
   }, { passive: true });
   updateScrollChrome();
 
-  // Pointer-tracking subtle specular spotlight on flagship cards
-  if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+  // Pointer-tracking subtle specular spotlight on flagship cards & magnetic primary CTAs
+  if (!reducedMotion && finePointer) {
     document.querySelectorAll(".spotlight-card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
         card.style.setProperty("--my", `${e.clientY - rect.top}px`);
       }, { passive: true });
+    });
+
+    document.querySelectorAll(".btn-magnetic").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+        btn.style.setProperty("--mag-x", `${dx.toFixed(1)}px`);
+        btn.style.setProperty("--mag-y", `${dy.toFixed(1)}px`);
+      }, { passive: true });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.setProperty("--mag-x", "0px");
+        btn.style.setProperty("--mag-y", "0px");
+      });
     });
   }
 
@@ -1023,6 +1140,7 @@
     } catch { /* ignore file:// clipboard restriction */ }
     copyShaBtn.classList.add("is-copied");
     copyShaBtn.textContent = currentLang === "en" ? "Copied" : "Скопировано";
+    showToast(currentLang === "en" ? "SHA-256 checksum copied" : "SHA-256 скопирован в буфер");
     setTimeout(() => {
       copyShaBtn.classList.remove("is-copied");
       copyShaBtn.textContent = currentLang === "en" ? "Copy" : "Копировать";
@@ -1051,6 +1169,7 @@
       fact_price_k: "Лицензия",
       fact_price_v: "Бесплатно · без ключей",
       stage_hint: "Нажми на входящее для Alt+T или введи фразу ниже",
+      hud_swap: "Заменить",
       demo_replace: "Заменить",
       presets_try: "Попробуй фразу:",
       compat_label: "Работает поверх",
@@ -1118,6 +1237,7 @@
       fact_price_k: "License",
       fact_price_v: "Free · No API keys",
       stage_hint: "Click an incoming message for Alt+T or type below",
+      hud_swap: "Replace",
       demo_replace: "Replace",
       presets_try: "Try a phrase:",
       compat_label: "Works seamlessly with",

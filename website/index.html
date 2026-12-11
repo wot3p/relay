@@ -64,8 +64,13 @@
   <main>
     <!-- FIRST VIEWPORT: MONUMENTAL THESIS + INTERACTIVE WINDOWS DESKTOP STAGE -->
     <section class="hero" id="live-demo">
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="aurora-ribbon aurora-ribbon-a"></span>
+        <span class="aurora-ribbon aurora-ribbon-b"></span>
+      </div>
       <div class="hero-stage-light" aria-hidden="true"></div>
       <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="hero-horizon" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -75,7 +80,7 @@
           </p>
 
           <div class="hero-cta-row">
-            <a class="btn btn-primary btn-lg btn-shine" id="heroDownloadBtn" href="https://github.com/wot3p/relay/releases/download/v1.0.0/Relay-1.0.0-win-x64-portable.zip" download="Relay-1.0.0-win-x64-portable.zip">
+            <a class="btn btn-primary btn-lg btn-shine btn-magnetic" id="heroDownloadBtn" href="https://github.com/wot3p/relay/releases/download/v1.0.0/Relay-1.0.0-win-x64-portable.zip" download="Relay-1.0.0-win-x64-portable.zip">
               <span class="btn-surface">
                 <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M10 3.5V12.5M10 12.5L6.25 8.75M10 12.5L13.75 8.75M3.5 15.75H16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -118,6 +123,15 @@
           <div class="stage-floor-shadow" aria-hidden="true"></div>
           <div class="stage-shell spotlight-card tilt-rig" id="stageShell" data-tilt-max="6.5" data-tilt-rest-x="2.6" data-tilt-rest-y="-4.2" aria-label="Интерактивная демонстрация работы Relay">
             <div class="glare-clip" aria-hidden="true"><div class="tilt-glare"></div></div>
+            <!-- Floating 3D Z-Orbit HUD Chips (Live Engine + Tactile Alt+G Trigger) -->
+            <div class="hud-chip hud-chip-tr mono" id="hudLatencyChip" aria-hidden="true">
+              <span class="hud-chip-dot"></span>
+              <span id="hudLatencyText">Instant · &lt; 2 ms</span>
+            </div>
+            <button type="button" class="hud-chip hud-chip-bl" id="hudKeyChip" title="Нажми для замены текста (Alt+G)">
+              <kbd class="hud-key mono">Alt + G</kbd>
+              <span class="hud-key-label" data-i18n="hud_swap">Заменить</span>
+            </button>
             <!-- Realistic Windows 11 Titlebar + App Switcher -->
             <div class="stage-titlebar">
               <div class="stage-app-tabs" role="tablist" aria-label="Выберите приложение">
@@ -224,6 +238,9 @@
                 </div>
               </div>
 
+              <!-- Luminous Z-Transfer Beam (flashes on Alt+G text replace) -->
+              <div class="transfer-beam" id="transferBeam" aria-hidden="true"></div>
+
               <!-- REALISTIC APP INPUT BAR -->
               <div class="stage-input-bar" id="stageInputBar">
                 <svg class="input-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -277,6 +294,89 @@
             <span>CS2 &amp; Valorant</span>
             <span class="compat-dot" aria-hidden="true"></span>
             <span data-i18n="compat_any">Любое окно Windows</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE SLANG & TRANSLATION MARQUEE (CLICK ANY CARD TO TEST IN HERO) -->
+      <div class="marquee-band" aria-label="Примеры живого перевода сленга и игровых фраз">
+        <div class="marquee-track" id="marqueeTrack">
+          <div class="marquee-group">
+            <button type="button" class="mq-card" data-phrase="го в роблокс, кста спс">
+              <span class="mq-src">го в роблокс, кста спс</span>
+              <span class="mq-arrow" aria-hidden="true">→</span>
+              <span class="mq-dst">hop on Roblox, btw thx</span>
+              <span class="mq-tag mono">&lt; 2 ms</span>
+            </button>
+            <button type="button" class="mq-card" data-phrase="wyd rn? ngl we're cooked fr">
+              <span class="mq-src">wyd rn? ngl we're cooked fr</span>
+              <span class="mq-arrow" aria-hidden="true">→</span>
+              <span class="mq-dst">честно, нам реально крышка</span>
+              <span class="mq-tag mono">EN → RU</span>
+            </button>
+            <button type="button" class="mq-card" data-phrase="го в роблокс или майнкрафт, у меня есть робуксы">
+              <span class="mq-src">у меня есть робуксы</span>
+              <span class="mq-arrow" aria-hidden="true">→</span>
+              <span class="mq-dst">I got Robux</span>
+              <span class="mq-tag mono">Shield</span>
+            </button>
+            <button type="button" class="mq-card" data-phrase="чд? хз, ща скоро вернусь">
+              <span class="mq-src">чд? хз, ща скоро вернусь</span>
+              <span class="mq-arrow" aria-hidden="true">→</span>
+              <span class="mq-dst">wyd rn? idk, brb</span>
+              <span class="mq-tag mono">US Slang</span>
+            </button>
+            <button type="button" class="mq-card" data-phrase="Заходи в лобби, начинаем через минуту!">
+              <span class="mq-src">Заходи в лобби, начинаем через минуту!</span>
+              <span class="mq-arrow" aria-hidden="true">→</span>
+              <span class="mq-dst">hop in the lobby, starting in 1 min!</span>
+              <span class="mq-tag mono">237 ms</span>
+            </button>
+            <button type="button" class="mq-card" data-phrase="Привет, во что сегодня будем играть?">
+              <span class="mq-src">Привет, во что сегодня будем играть?</span>
+              <span class="mq-arrow" aria-hidden="true">→</span>
+              <span class="mq-dst">yo, what we playing today?</span>
+              <span class="mq-tag mono">Natural</span>
+            </button>
+          </div>
+          <!-- Seamless duplicate for infinite GPU loop -->
+          <div class="marquee-group" aria-hidden="true">
+            <button type="button" class="mq-card" tabindex="-1" data-phrase="го в роблокс, кста спс">
+              <span class="mq-src">го в роблокс, кста спс</span>
+              <span class="mq-arrow">→</span>
+              <span class="mq-dst">hop on Roblox, btw thx</span>
+              <span class="mq-tag mono">&lt; 2 ms</span>
+            </button>
+            <button type="button" class="mq-card" tabindex="-1" data-phrase="wyd rn? ngl we're cooked fr">
+              <span class="mq-src">wyd rn? ngl we're cooked fr</span>
+              <span class="mq-arrow">→</span>
+              <span class="mq-dst">честно, нам реально крышка</span>
+              <span class="mq-tag mono">EN → RU</span>
+            </button>
+            <button type="button" class="mq-card" tabindex="-1" data-phrase="го в роблокс или майнкрафт, у меня есть робуксы">
+              <span class="mq-src">у меня есть робуксы</span>
+              <span class="mq-arrow">→</span>
+              <span class="mq-dst">I got Robux</span>
+              <span class="mq-tag mono">Shield</span>
+            </button>
+            <button type="button" class="mq-card" tabindex="-1" data-phrase="чд? хз, ща скоро вернусь">
+              <span class="mq-src">чд? хз, ща скоро вернусь</span>
+              <span class="mq-arrow">→</span>
+              <span class="mq-dst">wyd rn? idk, brb</span>
+              <span class="mq-tag mono">US Slang</span>
+            </button>
+            <button type="button" class="mq-card" tabindex="-1" data-phrase="Заходи в лобби, начинаем через минуту!">
+              <span class="mq-src">Заходи в лобби, начинаем через минуту!</span>
+              <span class="mq-arrow">→</span>
+              <span class="mq-dst">hop in the lobby, starting in 1 min!</span>
+              <span class="mq-tag mono">237 ms</span>
+            </button>
+            <button type="button" class="mq-card" tabindex="-1" data-phrase="Привет, во что сегодня будем играть?">
+              <span class="mq-src">Привет, во что сегодня будем играть?</span>
+              <span class="mq-arrow">→</span>
+              <span class="mq-dst">yo, what we playing today?</span>
+              <span class="mq-tag mono">Natural</span>
+            </button>
           </div>
         </div>
       </div>
@@ -380,7 +480,7 @@
 
         <!-- Monumental Real Compiled WPF App Centerpiece (Scroll 3D Unfold + Spring Tilt) -->
         <div class="app-frame-scene tilt-scene scroll-3d-stage" data-scroll-rx="13">
-          <figure class="app-frame spotlight-card tilt-rig" id="appFrameRig" data-tilt-max="4.2" data-tilt-rest-x="0" data-tilt-rest-y="0">
+          <figure class="app-frame spotlight-card beam-border tilt-rig" id="appFrameRig" data-tilt-max="4.2" data-tilt-rest-x="0" data-tilt-rest-y="0">
             <div class="glare-clip" aria-hidden="true"><div class="tilt-glare"></div></div>
             <div class="app-frame-ambient" aria-hidden="true"></div>
             <div class="app-frame-media">
@@ -579,7 +679,7 @@
     <section class="section section-download reveal-section" id="download">
       <div class="container">
         <div class="download-scene scroll-3d-stage" data-scroll-rx="9">
-          <div class="download-box spotlight-card">
+          <div class="download-box spotlight-card beam-border">
           <div class="download-glow" aria-hidden="true"></div>
           <div class="download-main">
             <h2 data-i18n="dl_title">Скачать Relay 1.0 для Windows</h2>
@@ -594,7 +694,7 @@
                   <span class="mono dl-badge dl-badge-accent">213.5 MB · x64</span>
                 </div>
                 <p data-i18n="dl_port_d">Распакуй архив в любую папку и запусти Relay.exe. Настройки хранятся рядом в папке data, никаких следов в реестре.</p>
-                <a class="btn btn-primary btn-full btn-shine" href="https://github.com/wot3p/relay/releases/download/v1.0.0/Relay-1.0.0-win-x64-portable.zip" download="Relay-1.0.0-win-x64-portable.zip" id="dlPortableBtn">
+                <a class="btn btn-primary btn-full btn-shine btn-magnetic" href="https://github.com/wot3p/relay/releases/download/v1.0.0/Relay-1.0.0-win-x64-portable.zip" download="Relay-1.0.0-win-x64-portable.zip" id="dlPortableBtn">
                   <span class="btn-surface">
                     <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                       <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -676,6 +776,25 @@
       </div>
     </div>
   </footer>
+
+  <!-- FLOATING QUICK 8-THEME STUDIO DOCK (LIVE MORPH FROM ANYWHERE) -->
+  <div class="floating-theme-dock" id="floatingThemeDock" role="group" aria-label="Быстрая смена темы">
+    <span class="dock-label mono" id="floatingThemeName">Obsidian</span>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <div class="dock-dots">
+      <button type="button" class="dock-dot is-active" data-pick-theme="obsidian" title="Obsidian" aria-label="Obsidian" style="--dot-bg:#0D1016;--dot-ring:#5B8AFF"></button>
+      <button type="button" class="dock-dot" data-pick-theme="midnight" title="Midnight" aria-label="Midnight" style="--dot-bg:#0B1117;--dot-ring:#2FD19D"></button>
+      <button type="button" class="dock-dot" data-pick-theme="monolith" title="Monolith" aria-label="Monolith" style="--dot-bg:#060709;--dot-ring:#F4F6FA"></button>
+      <button type="button" class="dock-dot" data-pick-theme="terminal" title="Terminal" aria-label="Terminal" style="--dot-bg:#0A0E14;--dot-ring:#38BDF8"></button>
+      <button type="button" class="dock-dot" data-pick-theme="espresso" title="Espresso" aria-label="Espresso" style="--dot-bg:#141210;--dot-ring:#E8954A"></button>
+      <button type="button" class="dock-dot" data-pick-theme="rosewood" title="Rosewood" aria-label="Rosewood" style="--dot-bg:#130F16;--dot-ring:#EC7B9F"></button>
+      <button type="button" class="dock-dot" data-pick-theme="porcelain" title="Porcelain" aria-label="Porcelain" style="--dot-bg:#F6F8FB;--dot-ring:#255CE5"></button>
+      <button type="button" class="dock-dot" data-pick-theme="alabaster" title="Alabaster" aria-label="Alabaster" style="--dot-bg:#F4F1EA;--dot-ring:#1F7459"></button>
+    </div>
+  </div>
+
+  <!-- FLOATING FEEDBACK TOAST -->
+  <div class="relay-toast" id="relayToast" role="status" aria-live="polite"></div>
 
   <script src="app.js" defer></script>
 </body>
