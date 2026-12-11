@@ -1202,7 +1202,7 @@
       ram_idle_n: "Автовыгрузка после 45 с бездействия",
       ram_active: "Активная нейросеть ONNX",
       ram_active_n: "Сброс CPU-арены, макс. 1 сессия",
-      dl_title: "Скачать Relay 1.0 для Windows",
+      dl_title: "Скачать Relay 1.1 для Windows",
       dl_sub: "Полностью автономная сборка на .NET 10 LTS — не нужно ставить рантайм, регистрироваться или покупать ключи. Офлайн-модели Russian ↔ English и Russian ↔ Ukrainian уже упакованы внутри.",
       dl_port_t: "Portable Edition (ZIP)",
       dl_port_d: "Распакуй архив в любую папку и запусти Relay.exe. Настройки хранятся рядом в папке data, никаких следов в реестре.",
@@ -1270,7 +1270,7 @@
       ram_idle_n: "Auto-unloaded after 45 s inactivity",
       ram_active: "Active ONNX neural engine",
       ram_active_n: "CPU arena shrinkage, max 1 session",
-      dl_title: "Download Relay 1.0 for Windows",
+      dl_title: "Download Relay 1.1 for Windows",
       dl_sub: "Self-contained .NET 10 LTS build — no runtime install, no sign-up, and no paid keys required. Quantized Russian ↔ English and Russian ↔ Ukrainian offline models are bundled inside.",
       dl_port_t: "Portable Edition (ZIP)",
       dl_port_d: "Unzip anywhere and run Relay.exe. Settings stay cleanly inside the local data folder with zero registry footprint.",
@@ -1328,16 +1328,16 @@
   const instDl = document.getElementById("dlInstallerBtn");
 
   if (isLocal) {
-    if (heroDl) heroDl.href = "../dist/Relay-1.0.0-win-x64-portable.zip";
-    if (portDl) portDl.href = "../dist/Relay-1.0.0-win-x64-portable.zip";
-    if (instDl) instDl.href = "../dist/Relay-1.0.0-win-x64-installer.zip";
+    if (heroDl) heroDl.href = "../dist/Relay-1.1.0-win-x64-portable.zip";
+    if (portDl) portDl.href = "../dist/Relay-1.1.0-win-x64-portable.zip";
+    if (instDl) instDl.href = "../dist/Relay-1.1.0-win-x64-installer.zip";
   } else if (host.endsWith(".github.io")) {
     const owner = host.slice(0, -".github.io".length);
     const segments = window.location.pathname.split("/").filter(Boolean);
     const repo = segments[0] || host;
-    const releaseBase = `https://github.com/${owner}/${repo}/releases/download/v1.0.0`;
-    const portableUrl = `${releaseBase}/Relay-1.0.0-win-x64-portable.zip`;
-    const installerUrl = `${releaseBase}/Relay-1.0.0-win-x64-installer.zip`;
+    const releaseBase = `https://github.com/${owner}/${repo}/releases/download/v1.1.0`;
+    const portableUrl = `${releaseBase}/Relay-1.1.0-win-x64-portable.zip`;
+    const installerUrl = `${releaseBase}/Relay-1.1.0-win-x64-installer.zip`;
 
     if (heroDl) heroDl.href = portableUrl;
     if (portDl) portDl.href = portableUrl;

@@ -174,6 +174,7 @@ public sealed class RelaySettings
     public bool StartWithWindows { get; set; } = false;
     public bool MinimizeToTrayOnClose { get; set; } = true;
     public bool StartMinimizedToTray { get; set; } = false;
+    public bool CheckForUpdatesOnStartup { get; set; } = true;
 
     // Privacy & Security
     public bool AllowCloudProviders { get; set; } = false;

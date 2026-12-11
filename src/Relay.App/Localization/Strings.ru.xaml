@@ -193,4 +193,13 @@
     <sys:String x:Key="Str_Tray_Pause">Пауза / Возобновить Relay</sys:String>
     <sys:String x:Key="Str_Tray_Exit">Выйти из Relay</sys:String>
 
+    <!-- Auto-Updates -->
+    <sys:String x:Key="Str_Update_Button">Обновить</sys:String>
+    <sys:String x:Key="Str_Update_Notes">Что нового</sys:String>
+    <sys:String x:Key="Str_Update_DismissTip">Скрыть баннер</sys:String>
+    <sys:String x:Key="Str_Update_SecTitle">Обновления</sys:String>
+    <sys:String x:Key="Str_Update_CheckNow">Проверить</sys:String>
+    <sys:String x:Key="Str_Update_AutoCheck">Проверять обновления при запуске</sys:String>
+    <sys:String x:Key="Str_Update_AutoCheckDesc">В фоне проверяет наличие нового релиза на GitHub (без отправки личных данных и текста) и показывает кнопку «Обновить».</sys:String>
+
 </ResourceDictionary>

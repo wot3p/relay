@@ -386,6 +386,56 @@ public sealed class CoreServicesTests
         }
     }
 
+    [Fact]
+    public void AppUpdateService_DetectsNewerVersionAndSelectsFastOrFullAsset()
+    {
+        const string releaseJson = """
+            {
+              "tag_name": "v1.2.0",
+              "name": "Relay 1.2.0",
+              "html_url": "https://github.com/wot3p/relay/releases/tag/v1.2.0",
+              "body": "New features",
+              "assets": [
+                {
+                  "name": "Relay-1.2.0-win-x64-portable.zip",
+                  "size": 380000000,
+                  "browser_download_url": "https://example.com/Relay-1.2.0-win-x64-portable.zip"
+                },
+                {
+                  "name": "Relay-1.2.0-win-x64-update.zip",
+                  "size": 54000000,
+                  "browser_download_url": "https://example.com/Relay-1.2.0-win-x64-update.zip"
+                },
+                {
+                  "name": "Relay-1.2.0-win-x64-installer.zip",
+                  "size": 380100000,
+                  "browser_download_url": "https://example.com/Relay-1.2.0-win-x64-installer.zip"
+                }
+              ]
+            }
+            """;
+
+        // Same version -> no update
+        var same = AppUpdateService.ParseReleaseJson(releaseJson, new Version(1, 2, 0), preferIncrementalUpdate: true);
+        Assert.False(same.IsUpdateAvailable);
+        Assert.Null(same.AvailableUpdate);
+
+        // Newer version + bundled models present -> chooses lightweight update ZIP
+        var fast = AppUpdateService.ParseReleaseJson(releaseJson, new Version(1, 1, 0), preferIncrementalUpdate: true);
+        Assert.True(fast.IsUpdateAvailable);
+        Assert.NotNull(fast.AvailableUpdate);
+        Assert.True(fast.AvailableUpdate!.IsIncrementalAppOnly);
+        Assert.Equal("Relay-1.2.0-win-x64-update.zip", fast.AvailableUpdate.AssetFileName);
+        Assert.Equal("v1.2.0", fast.AvailableUpdate.VersionTag);
+
+        // Newer version + missing models -> chooses full portable ZIP
+        var full = AppUpdateService.ParseReleaseJson(releaseJson, new Version(1, 0, 0), preferIncrementalUpdate: false);
+        Assert.True(full.IsUpdateAvailable);
+        Assert.NotNull(full.AvailableUpdate);
+        Assert.False(full.AvailableUpdate!.IsIncrementalAppOnly);
+        Assert.Equal("Relay-1.2.0-win-x64-portable.zip", full.AvailableUpdate.AssetFileName);
+    }
+
     private sealed class StubProvider : ITranslationProvider
     {
         private readonly int _delayMs;

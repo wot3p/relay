@@ -5,6 +5,7 @@
 param(
     [string]$DotnetExe = "C:\Users\xxars\.gemini\antigravity\scratch\.dotnet-sdk\dotnet.exe",
     [string]$NugetCache = "C:\Users\xxars\.gemini\antigravity\scratch\.nuget",
+    [string]$Version = "",
     [switch]$IncludeBundledRuEnModels
 )
 
@@ -13,10 +14,17 @@ $ProgressPreference = "SilentlyContinue"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $appProj = Join-Path $repoRoot "src\Relay.App\Relay.App.csproj"
+if ([string]::IsNullOrWhiteSpace($Version)) {
+    [xml]$projXml = Get-Content $appProj
+    $Version = ($projXml.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1).Trim()
+    if ([string]::IsNullOrWhiteSpace($Version)) { $Version = "1.1.0" }
+}
 $distRoot = Join-Path $repoRoot "dist"
-$portableDir = Join-Path $distRoot "Relay-1.0.0-win-x64-portable"
-$zipPath = Join-Path $distRoot "Relay-1.0.0-win-x64-portable.zip"
-$installerDir = Join-Path $distRoot "Relay-1.0.0-win-x64-installer"
+$portableDir = Join-Path $distRoot "Relay-$Version-win-x64-portable"
+$zipPath = Join-Path $distRoot "Relay-$Version-win-x64-portable.zip"
+$updateZipPath = Join-Path $distRoot "Relay-$Version-win-x64-update.zip"
+$installerDir = Join-Path $distRoot "Relay-$Version-win-x64-installer"
+$installerZipPath = Join-Path $distRoot "Relay-$Version-win-x64-installer.zip"
 
 if (-not (Test-Path $DotnetExe)) {
     $DotnetExe = "dotnet"
@@ -49,6 +57,11 @@ if ($LASTEXITCODE -ne 0) {
 # Mark portable mode
 Set-Content -Path (Join-Path $portableDir "relay.portable") -Value "Portable mode enabled. Settings are stored under .\data\settings.json." -Encoding UTF8
 
+# Create lightweight incremental app-only Update ZIP (before copying large ONNX weights!)
+Write-Host "==> Creating lightweight app-only Update ZIP (for fast in-app auto-updates)..."
+if (Test-Path $updateZipPath) { Remove-Item -Force $updateZipPath }
+[System.IO.Compression.ZipFile]::CreateFromDirectory($portableDir, $updateZipPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+
 # Optionally bundle offline RU <-> EN and RU <-> UK quantized MarianMT ONNX models for instant zero-config offline translation
 $modelsCache = Join-Path $repoRoot "models-cache"
 if ($IncludeBundledRuEnModels -and (Test-Path $modelsCache)) {
@@ -76,8 +89,14 @@ Copy-Item -Force (Join-Path $PSScriptRoot "Install-Relay.ps1") (Join-Path $insta
 Copy-Item -Force (Join-Path $PSScriptRoot "Install-Relay.cmd") (Join-Path $installerDir "Install-Relay.cmd")
 Copy-Item -Force $zipPath (Join-Path $installerDir "Relay-payload-win-x64.zip")
 
+if (Test-Path $installerZipPath) { Remove-Item -Force $installerZipPath }
+[System.IO.Compression.ZipFile]::CreateFromDirectory($installerDir, $installerZipPath, [System.IO.Compression.CompressionLevel]::NoCompression, $false)
+
 $zipSizeMb = [Math]::Round((Get-Item $zipPath).Length / 1MB, 1)
-Write-Host "==> Release complete!"
+$updSizeMb = [Math]::Round((Get-Item $updateZipPath).Length / 1MB, 1)
+$instSizeMb = [Math]::Round((Get-Item $installerZipPath).Length / 1MB, 1)
+Write-Host "==> Release v$Version complete!"
 Write-Host "    Portable folder : $portableDir"
 Write-Host "    Portable ZIP    : $zipPath ($zipSizeMb MB)"
-Write-Host "    Installer bundle: $installerDir\Install-Relay.cmd"
+Write-Host "    Update-only ZIP : $updateZipPath ($updSizeMb MB)"
+Write-Host "    Installer ZIP   : $installerZipPath ($instSizeMb MB)"

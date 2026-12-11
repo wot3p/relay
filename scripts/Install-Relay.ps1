@@ -11,7 +11,7 @@ $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $appName = "Relay"
-$appVersion = "1.0.0"
+$appVersion = "1.1.0"
 $installDir = Join-Path $env:LOCALAPPDATA "Programs\Relay"
 $startMenuDir = Join-Path ([Environment]::GetFolderPath("Programs")) "Relay"
 $desktopShortcut = Join-Path ([Environment]::GetFolderPath("Desktop")) "Relay.lnk"

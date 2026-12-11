@@ -2,6 +2,7 @@ using System.IO;
 using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Relay.App.Services;
@@ -23,6 +24,7 @@ public partial class App : Application
 {
     private Mutex? _singleInstanceMutex;
     private HttpClient? _httpClient;
+    private HttpClient? _updateHttpClient;
     private LocalMarianProvider? _localProvider;
     private TranslationOrchestrator? _orchestrator;
     private GlobalHotkeyManager? _hotkeyManager;
@@ -71,7 +73,9 @@ public partial class App : Application
 
         var secretStore = new WindowsCredentialSecretStore(settingsStore.DataDirectory);
         _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("RelayDesktopTranslator/1.0");
+        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("RelayDesktopTranslator/1.1");
+        _updateHttpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(15) };
+        var updateService = new AppUpdateService(_updateHttpClient);
 
         Func<RelaySettings> settingsAccessor = () => _mainViewModel?.Settings ?? initialSettings;
         var modelManager = new MarianModelManager(() => _mainViewModel?.Settings.LocalModelsDirectory ?? initialSettings.LocalModelsDirectory);
@@ -110,7 +114,10 @@ public partial class App : Application
             _gameModeService,
             clipboardService,
             telemetry,
+            updateService,
             Dispatcher);
+
+        _mainViewModel.ExitForUpdateRequested += ExitApplication;
 
         _mainWindow = new MainWindow(_mainViewModel);
         _overlayWindow = new FloatingOverlayWindow(_mainViewModel.Overlay);
@@ -155,6 +162,9 @@ public partial class App : Application
                 MemoryTrimmer.TrimWorkingSet(compactHeap: true);
             });
         }
+
+        // Background GitHub Releases update check (zero startup blocking; shows Update button when newer release exists)
+        _ = _mainViewModel.CheckForUpdatesOnStartupAsync();
     }
 
     private void OnUiLanguageChanged()
@@ -166,7 +176,23 @@ public partial class App : Application
 
     private ContextMenu BuildTrayMenu()
     {
-        var menu = new ContextMenu { Style = (Style)FindResource("RelayContextMenu") };
+        var menu = new ContextMenu
+        {
+            Style = (Style)FindResource("RelayContextMenu"),
+            DataContext = _mainViewModel
+        };
+
+        var updateItem = new MenuItem();
+        updateItem.SetBinding(HeaderedItemsControl.HeaderProperty, new Binding(nameof(MainViewModel.UpdateTitlebarLabel)));
+        updateItem.SetBinding(UIElement.VisibilityProperty, new Binding(nameof(MainViewModel.IsUpdateAvailable))
+        {
+            Converter = (IValueConverter)FindResource("BoolToVis")
+        });
+        updateItem.Click += (_, _) =>
+        {
+            _mainWindow?.RestoreAndFocus();
+            _mainViewModel?.InstallUpdateCommand.Execute(null);
+        };
 
         var openItem = new MenuItem { InputGestureText = "Alt+R" };
         openItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Open");
@@ -212,6 +238,7 @@ public partial class App : Application
         exitItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Exit");
         exitItem.Click += (_, _) => ExitApplication();
 
+        menu.Items.Add(updateItem);
         menu.Items.Add(openItem);
         menu.Items.Add(quickItem);
         menu.Items.Add(translatorItem);
@@ -475,6 +502,25 @@ public partial class App : Application
             await Task.Delay(240);
             SaveVisualPng(_mainWindow, Path.Combine(outDir, "25-ru-narrow-settings-terminal.png"));
 
+            // 8. Visual verification of Auto-Update banner & titlebar Update button in Russian
+            _mainWindow.Width = 1040;
+            _mainWindow.Height = 680;
+            _mainViewModel.ActiveDesign = DesignPreset.Obsidian;
+            _mainViewModel.ActiveSection = NavSection.Overview;
+            _mainViewModel.SetSimulatedUpdateForAudit(new AppUpdateInfo(
+                VersionTag: "v1.2.0",
+                ParsedVersion: new Version(1, 2, 0),
+                ReleaseTitle: "Relay 1.2.0",
+                ReleaseNotes: "Update preview",
+                ReleasePageUrl: "https://github.com/wot3p/relay/releases/latest",
+                DownloadUrl: "https://github.com/wot3p/relay/releases/download/v1.2.0/Relay-1.2.0-win-x64-update.zip",
+                AssetFileName: "Relay-1.2.0-win-x64-update.zip",
+                AssetSizeBytes: 54_800_000,
+                IsIncrementalAppOnly: true));
+            await Task.Delay(260);
+            SaveVisualPng(_mainWindow, Path.Combine(outDir, "26-ru-update-banner.png"));
+            _mainViewModel.SetSimulatedUpdateForAudit(null);
+
             // Restore defaults cleanly
             _mainWindow.Width = 1040;
             _mainWindow.Height = 680;
@@ -530,6 +576,7 @@ public partial class App : Application
         _mainViewModel?.Dispose();
         _orchestrator?.Dispose();
         _localProvider?.Dispose();
+        _updateHttpClient?.Dispose();
         _httpClient?.Dispose();
         _singleInstanceMutex?.Dispose();
         base.OnExit(e);

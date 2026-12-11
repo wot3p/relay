@@ -50,11 +50,15 @@
                                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
                             </Canvas>
                         </Border>
-                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center" Orientation="Horizontal">
                             <TextBlock Text="Relay"
                                        FontFamily="{DynamicResource ThemeDisplayFont}"
                                        FontSize="15.5" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding CurrentVersionLabel}"
+                                       FontFamily="{StaticResource AppMonoFont}"
+                                       FontSize="10" Margin="6,2,0,0"
+                                       Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </StackPanel>
 
@@ -146,6 +150,7 @@
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="46"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
@@ -166,6 +171,13 @@
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
                                 WindowChrome.IsHitTestVisibleInChrome="True">
+
+                        <Button Style="{StaticResource RelayPrimaryButton}"
+                                Command="{Binding InstallUpdateCommand}"
+                                Visibility="{Binding IsUpdateTitlebarButtonVisible, Converter={StaticResource BoolToVis}}"
+                                Padding="10,4" Margin="0,0,6,0" FontSize="11">
+                            <TextBlock Text="{Binding UpdateTitlebarLabel}" FontWeight="SemiBold"/>
+                        </Button>
 
                         <Button Style="{StaticResource RelayCaptionButton}"
                                 Command="{Binding ToggleUiLanguageCommand}"
@@ -223,8 +235,67 @@
                     </StackPanel>
                 </Grid>
 
+                <!-- Auto-Update Notification Banner (shown automatically on startup when a newer release exists) -->
+                <Border Grid.Row="1"
+                        Margin="24,2,24,6"
+                        Padding="14,10"
+                        Background="{DynamicResource AccentTintBrush}"
+                        BorderBrush="{DynamicResource AccentBorderBrush}"
+                        BorderThickness="{DynamicResource CardBorderThickness}"
+                        CornerRadius="{DynamicResource ControlRadius}"
+                        Visibility="{Binding IsUpdateBannerVisible, Converter={StaticResource BoolToVis}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Margin="0,0,14,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding UpdateHeadline}" FontSize="12.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding UpdateDetailText}" FontSize="11.5" Margin="15,2,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                            <ProgressBar Style="{StaticResource RelayProgressBar}"
+                                         Minimum="0" Maximum="100" Value="{Binding UpdateDownloadPercent, Mode=OneWay}"
+                                         Height="3" Margin="15,7,0,0"
+                                         Visibility="{Binding IsDownloadingUpdate, Converter={StaticResource BoolToVis}}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource RelayGhostButton}"
+                                    Content="{DynamicResource Str_Update_Notes}"
+                                    Command="{Binding OpenReleaseNotesCommand}"
+                                    Padding="9,5" Margin="0,0,6,0" FontSize="11.5"/>
+
+                            <Button Style="{StaticResource RelayPrimaryButton}"
+                                    Content="{DynamicResource Str_Update_Button}"
+                                    Command="{Binding InstallUpdateCommand}"
+                                    Padding="12,5.5" Margin="0,0,4,0" FontSize="11.5"
+                                    Visibility="{Binding CanStartUpdateInstall, Converter={StaticResource BoolToVis}}"/>
+
+                            <Button Style="{StaticResource RelayGhostButton}"
+                                    Content="{DynamicResource Str_Settings_Cancel}"
+                                    Command="{Binding CancelUpdateCommand}"
+                                    Padding="9,5" FontSize="11.5"
+                                    Visibility="{Binding IsDownloadingUpdate, Converter={StaticResource BoolToVis}}"/>
+
+                            <Button Style="{StaticResource RelayGhostButton}"
+                                    Command="{Binding DismissUpdateBannerCommand}"
+                                    ToolTip="{DynamicResource Str_Update_DismissTip}"
+                                    Padding="6,5"
+                                    Visibility="{Binding CanStartUpdateInstall, Converter={StaticResource BoolToVis}}">
+                                <Path Data="{StaticResource IconClose}" Width="10" Height="10" Stretch="Uniform"
+                                      Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.7"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
                 <!-- Lazy-Loaded Active Section Host (minimizes startup & idle WPF RAM) -->
-                <ContentControl x:Name="PageHost" Grid.Row="1" Focusable="False"/>
+                <ContentControl x:Name="PageHost" Grid.Row="2" Focusable="False"/>
             </Grid>
         </Grid>
     </Border>

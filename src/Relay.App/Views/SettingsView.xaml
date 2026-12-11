@@ -1076,6 +1076,63 @@
                 </StackPanel>
             </Border>
 
+            <!-- SECTION 6: AUTO-UPDATES -->
+            <TextBlock Text="{DynamicResource Str_Update_SecTitle}" FontSize="13.5" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,20,0,8"/>
+
+            <Border Background="{DynamicResource SurfaceBgBrush}"
+                    BorderBrush="{DynamicResource BorderHairlineBrush}"
+                    BorderThickness="{DynamicResource CardBorderThickness}"
+                    CornerRadius="{DynamicResource CardRadius}">
+                <StackPanel>
+                    <Grid Margin="18,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Relay" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{Binding CurrentVersionLabel}" FontFamily="{StaticResource AppMonoFont}"
+                                           FontSize="12" FontWeight="SemiBold" Margin="7,0,0,0"
+                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding UpdateStatusSummary}" TextWrapping="Wrap" FontSize="11.5" Margin="0,2,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            <ProgressBar Style="{StaticResource RelayProgressBar}"
+                                         Minimum="0" Maximum="100" Value="{Binding UpdateDownloadPercent, Mode=OneWay}"
+                                         Height="3" Margin="0,8,0,0"
+                                         Visibility="{Binding IsDownloadingUpdate, Converter={StaticResource BoolToVis}}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource RelayButton}" Content="{DynamicResource Str_Update_CheckNow}"
+                                    Command="{Binding CheckForUpdatesCommand}" Margin="0,0,6,0"/>
+                            <Button Style="{StaticResource RelayPrimaryButton}" Content="{DynamicResource Str_Update_Button}"
+                                    Command="{Binding InstallUpdateCommand}"
+                                    Visibility="{Binding CanStartUpdateInstall, Converter={StaticResource BoolToVis}}"/>
+                            <Button Style="{StaticResource RelayGhostButton}" Content="{DynamicResource Str_Settings_Cancel}"
+                                    Command="{Binding CancelUpdateCommand}"
+                                    Visibility="{Binding IsDownloadingUpdate, Converter={StaticResource BoolToVis}}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
+
+                    <Grid Margin="18,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Str_Update_AutoCheck}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Update_AutoCheckDesc}"
+                                       TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding CheckForUpdatesOnStartup, Mode=TwoWay}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
         </StackPanel>
     </ScrollViewer>
 </UserControl>

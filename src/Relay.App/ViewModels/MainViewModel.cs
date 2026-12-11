@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Globalization;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Threading;
 using Relay.App.Services;
@@ -34,15 +36,26 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private readonly GameModeService _gameMode;
     private readonly ClipboardTextService _clipboardService;
     private readonly ProcessTelemetryService _telemetry;
+    private readonly AppUpdateService _updateService;
     private readonly Dispatcher _dispatcher;
     private readonly DispatcherTimer _telemetryTimer;
     private readonly DispatcherTimer _idleUnloadTimer;
     private CancellationTokenSource? _manualDebounceCts;
     private CancellationTokenSource? _quickDebounceCts;
+    private CancellationTokenSource? _updateDownloadCts;
     private IntPtr _quickTargetWindowHandle;
     private ActiveAppContext? _quickTargetApp;
     private bool _isGameModeActive;
     private string _activeGameName = string.Empty;
+
+    // Auto-update state
+    private AppUpdateInfo? _availableUpdate;
+    private bool _isUpdateBannerDismissed;
+    private bool _isCheckingUpdates;
+    private bool _isDownloadingUpdate;
+    private double _updateDownloadPercent;
+    private string _updateProgressDetail = string.Empty;
+    private string _updateCheckNote = string.Empty;
 
     private RelaySettings _settings;
     private NavSection _activeSection = NavSection.Overview;
@@ -95,6 +108,120 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public event Action? ActivateMainWindowRequested;
     public event Action? ShowQuickTranslateRequested;
     public event Action? HideQuickTranslateRequested;
+    public event Action? ExitForUpdateRequested;
+
+    public static Version CurrentAppVersion => AppUpdateService.NormalizeVersion(
+        Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 1, 0));
+
+    public string CurrentVersionLabel => $"v{CurrentAppVersion.ToString(3)}";
+
+    public bool CheckForUpdatesOnStartup
+    {
+        get => _settings.CheckForUpdatesOnStartup;
+        set
+        {
+            if (_settings.CheckForUpdatesOnStartup == value) return;
+            _settings.CheckForUpdatesOnStartup = value;
+            OnPropertyChanged();
+            SaveSettings();
+        }
+    }
+
+    public AppUpdateInfo? AvailableUpdate
+    {
+        get => _availableUpdate;
+        private set
+        {
+            if (SetProperty(ref _availableUpdate, value))
+                NotifyUpdateProperties();
+        }
+    }
+
+    public bool IsUpdateAvailable => _availableUpdate != null;
+    public bool IsUpdateBannerVisible => _availableUpdate != null && !_isUpdateBannerDismissed;
+    public bool IsUpdateTitlebarButtonVisible => _availableUpdate != null && _isUpdateBannerDismissed;
+
+    public bool IsCheckingUpdates
+    {
+        get => _isCheckingUpdates;
+        private set
+        {
+            if (SetProperty(ref _isCheckingUpdates, value))
+                OnPropertyChanged(nameof(UpdateStatusSummary));
+        }
+    }
+
+    public bool IsDownloadingUpdate
+    {
+        get => _isDownloadingUpdate;
+        private set
+        {
+            if (SetProperty(ref _isDownloadingUpdate, value))
+            {
+                OnPropertyChanged(nameof(CanStartUpdateInstall));
+                OnPropertyChanged(nameof(UpdateDetailText));
+            }
+        }
+    }
+
+    public bool CanStartUpdateInstall => IsUpdateAvailable && !IsDownloadingUpdate;
+
+    public double UpdateDownloadPercent
+    {
+        get => _updateDownloadPercent;
+        private set => SetProperty(ref _updateDownloadPercent, value);
+    }
+
+    public string UpdateHeadline => _availableUpdate == null
+        ? string.Empty
+        : LocalizationManager.Pick(
+            $"Update available: Relay {_availableUpdate.VersionTag}",
+            $"Доступно обновление Relay {_availableUpdate.VersionTag}");
+
+    public string UpdateTitlebarLabel => _availableUpdate == null
+        ? string.Empty
+        : LocalizationManager.Pick(
+            $"↑ Update {_availableUpdate.VersionTag}",
+            $"↑ Обновить {_availableUpdate.VersionTag}");
+
+    public string UpdateDetailText
+    {
+        get
+        {
+            if (IsDownloadingUpdate && !string.IsNullOrWhiteSpace(_updateProgressDetail))
+                return _updateProgressDetail;
+            if (!string.IsNullOrWhiteSpace(_updateCheckNote) && !IsUpdateAvailable)
+                return _updateCheckNote;
+            if (_availableUpdate == null)
+                return string.Empty;
+
+            var mb = _availableUpdate.AssetSizeBytes > 0
+                ? string.Format(CultureInfo.InvariantCulture, "{0:0.0} {1}", _availableUpdate.AssetSizeBytes / (1024.0 * 1024.0), LocalizationManager.Pick("MB", "МБ"))
+                : string.Empty;
+            var mode = _availableUpdate.IsIncrementalAppOnly
+                ? LocalizationManager.Pick("Fast app update · preserves settings & models", "Быстрое обновление · сохраняет настройки и модели")
+                : LocalizationManager.Pick("Full update · preserves settings & models", "Полное обновление · сохраняет настройки и модели");
+            return string.IsNullOrEmpty(mb) ? mode : $"{mb} · {mode}";
+        }
+    }
+
+    public string UpdateStatusSummary
+    {
+        get
+        {
+            if (IsCheckingUpdates)
+                return LocalizationManager.Pick("Checking GitHub Releases...", "Проверка обновлений на GitHub...");
+            if (IsDownloadingUpdate && !string.IsNullOrWhiteSpace(_updateProgressDetail))
+                return _updateProgressDetail;
+            if (_availableUpdate != null)
+                return $"{UpdateHeadline} ({UpdateDetailText})";
+            if (!string.IsNullOrWhiteSpace(_updateCheckNote))
+                return _updateCheckNote;
+            return LocalizationManager.Pick(
+                $"Installed version: Relay {CurrentVersionLabel}",
+                $"Установлена версия: Relay {CurrentVersionLabel}");
+        }
+    }
 
     public NavSection ActiveSection
     {
@@ -666,6 +793,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public RelayCommand OpenQuickTranslateCommand { get; }
     public AsyncRelayCommand PreviewOverlayCommand { get; }
     public AsyncRelayCommand TestProviderConnectionCommand { get; }
+    public AsyncRelayCommand CheckForUpdatesCommand { get; }
+    public AsyncRelayCommand InstallUpdateCommand { get; }
+    public RelayCommand CancelUpdateCommand { get; }
+    public RelayCommand DismissUpdateBannerCommand { get; }
+    public RelayCommand OpenReleaseNotesCommand { get; }
 
     public MainViewModel(
         SettingsStore settingsStore,
@@ -678,6 +810,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         GameModeService gameMode,
         ClipboardTextService clipboardService,
         ProcessTelemetryService telemetry,
+        AppUpdateService updateService,
         Dispatcher dispatcher)
     {
         _settingsStore = settingsStore;
@@ -690,6 +823,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         _gameMode = gameMode;
         _clipboardService = clipboardService;
         _telemetry = telemetry;
+        _updateService = updateService;
         _dispatcher = dispatcher;
 
         _settings = _settingsStore.Load();
@@ -733,6 +867,16 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         OpenQuickTranslateCommand = new RelayCommand(OpenQuickTranslatePopup);
         PreviewOverlayCommand = new AsyncRelayCommand(PreviewOverlayAsync);
         TestProviderConnectionCommand = new AsyncRelayCommand(TestProviderConnectionAsync);
+        CheckForUpdatesCommand = new AsyncRelayCommand(() => CheckForUpdatesAsync(silentOnFailure: false));
+        InstallUpdateCommand = new AsyncRelayCommand(InstallAvailableUpdateAsync);
+        CancelUpdateCommand = new RelayCommand(() => _updateDownloadCts?.Cancel());
+        DismissUpdateBannerCommand = new RelayCommand(() =>
+        {
+            _isUpdateBannerDismissed = true;
+            OnPropertyChanged(nameof(IsUpdateBannerVisible));
+            OnPropertyChanged(nameof(IsUpdateTitlebarButtonVisible));
+        });
+        OpenReleaseNotesCommand = new RelayCommand(OpenReleaseNotes);
 
         InitializeIntegrations();
         InitializeHotkeys();
@@ -1608,7 +1752,190 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
         Overlay.RefreshLocalization();
         QuickTranslate.RefreshLocalization();
+        NotifyUpdateProperties();
         _ = RefreshEngineStatusAsync();
+    }
+
+    public async Task CheckForUpdatesOnStartupAsync()
+    {
+        if (!_settings.CheckForUpdatesOnStartup)
+            return;
+
+        await Task.Delay(2400).ConfigureAwait(false);
+        await _dispatcher.InvokeAsync(() => _ = CheckForUpdatesAsync(silentOnFailure: true));
+    }
+
+    public async Task CheckForUpdatesAsync(bool silentOnFailure)
+    {
+        if (IsCheckingUpdates || IsDownloadingUpdate)
+            return;
+
+        IsCheckingUpdates = true;
+        if (!silentOnFailure)
+            _updateCheckNote = string.Empty;
+
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+            var result = await _updateService.CheckForUpdatesAsync(
+                CurrentAppVersion,
+                AppContext.BaseDirectory,
+                cts.Token);
+
+            if (result.IsUpdateAvailable && result.AvailableUpdate != null)
+            {
+                _isUpdateBannerDismissed = false;
+                _updateCheckNote = string.Empty;
+                AvailableUpdate = result.AvailableUpdate;
+            }
+            else if (!string.IsNullOrWhiteSpace(result.ErrorMessage))
+            {
+                if (!silentOnFailure)
+                {
+                    _updateCheckNote = LocalizationManager.Pick(
+                        $"Could not check updates: {result.ErrorMessage}",
+                        $"Не удалось проверить обновления: {result.ErrorMessage}");
+                }
+            }
+            else
+            {
+                AvailableUpdate = null;
+                if (!silentOnFailure)
+                {
+                    _updateCheckNote = LocalizationManager.Pick(
+                        $"You're on the latest version (Relay {CurrentVersionLabel}).",
+                        $"У вас установлена последняя версия (Relay {CurrentVersionLabel}).");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            if (!silentOnFailure)
+            {
+                _updateCheckNote = LocalizationManager.Pick(
+                    $"Could not check updates: {ex.Message}",
+                    $"Не удалось проверить обновления: {ex.Message}");
+            }
+        }
+        finally
+        {
+            IsCheckingUpdates = false;
+            NotifyUpdateProperties();
+        }
+    }
+
+    private async Task InstallAvailableUpdateAsync()
+    {
+        var update = _availableUpdate;
+        if (update == null || IsDownloadingUpdate)
+            return;
+
+        _isUpdateBannerDismissed = false;
+        OnPropertyChanged(nameof(IsUpdateBannerVisible));
+
+        _updateDownloadCts?.Cancel();
+        _updateDownloadCts?.Dispose();
+        _updateDownloadCts = new CancellationTokenSource();
+        var ct = _updateDownloadCts.Token;
+
+        IsDownloadingUpdate = true;
+        UpdateDownloadPercent = 0;
+        _updateProgressDetail = LocalizationManager.Pick("Connecting to GitHub...", "Подключение к GitHub...");
+        NotifyUpdateProperties();
+
+        try
+        {
+            var progress = new Progress<UpdateDownloadProgress>(p =>
+            {
+                _dispatcher.BeginInvoke(() =>
+                {
+                    UpdateDownloadPercent = Math.Round(p.Fraction * 100.0, 1);
+                    if (p.Stage == "extracting")
+                    {
+                        _updateProgressDetail = LocalizationManager.Pick(
+                            "Extracting update and preparing restart...",
+                            "Распаковка обновления и подготовка перезапуска...");
+                    }
+                    else
+                    {
+                        var dlMb = p.BytesDownloaded / (1024.0 * 1024.0);
+                        var totMb = p.TotalBytes / (1024.0 * 1024.0);
+                        var unit = LocalizationManager.Pick("MB", "МБ");
+                        _updateProgressDetail = p.TotalBytes > 0
+                            ? string.Format(
+                                CultureInfo.InvariantCulture,
+                                LocalizationManager.Pick("Downloading {0:0}% · {1:0.0} / {2:0.0} {3}", "Скачивание {0:0}% · {1:0.0} / {2:0.0} {3}"),
+                                p.Fraction * 100.0, dlMb, totMb, unit)
+                            : string.Format(
+                                CultureInfo.InvariantCulture,
+                                LocalizationManager.Pick("Downloading {0:0.0} {1}...", "Скачивание {0:0.0} {1}..."),
+                                dlMb, unit);
+                    }
+                    OnPropertyChanged(nameof(UpdateDetailText));
+                    OnPropertyChanged(nameof(UpdateStatusSummary));
+                });
+            });
+
+            var stagingDir = await _updateService.DownloadAndExtractUpdateAsync(update, progress, ct);
+
+            _localProvider.UnloadAllSessions();
+            AppUpdateService.LaunchUpdateApplier(
+                stagingDir,
+                AppContext.BaseDirectory,
+                update.ParsedVersion.ToString(3),
+                Environment.ProcessId);
+
+            ExitForUpdateRequested?.Invoke();
+        }
+        catch (OperationCanceledException)
+        {
+            _updateProgressDetail = string.Empty;
+            _updateCheckNote = LocalizationManager.Pick("Update cancelled.", "Обновление отменено.");
+        }
+        catch (Exception ex)
+        {
+            _updateProgressDetail = string.Empty;
+            _updateCheckNote = LocalizationManager.Pick(
+                $"Update failed: {ex.Message}",
+                $"Ошибка обновления: {ex.Message}");
+        }
+        finally
+        {
+            IsDownloadingUpdate = false;
+            _updateDownloadCts?.Dispose();
+            _updateDownloadCts = null;
+            NotifyUpdateProperties();
+        }
+    }
+
+    private void OpenReleaseNotes()
+    {
+        var url = _availableUpdate?.ReleasePageUrl ?? "https://github.com/wot3p/relay/releases/latest";
+        try
+        {
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch { }
+    }
+
+    public void SetSimulatedUpdateForAudit(AppUpdateInfo? simulated)
+    {
+        _isUpdateBannerDismissed = false;
+        _updateCheckNote = string.Empty;
+        _updateProgressDetail = string.Empty;
+        AvailableUpdate = simulated;
+    }
+
+    private void NotifyUpdateProperties()
+    {
+        OnPropertyChanged(nameof(IsUpdateAvailable));
+        OnPropertyChanged(nameof(IsUpdateBannerVisible));
+        OnPropertyChanged(nameof(IsUpdateTitlebarButtonVisible));
+        OnPropertyChanged(nameof(CanStartUpdateInstall));
+        OnPropertyChanged(nameof(UpdateHeadline));
+        OnPropertyChanged(nameof(UpdateTitlebarLabel));
+        OnPropertyChanged(nameof(UpdateDetailText));
+        OnPropertyChanged(nameof(UpdateStatusSummary));
     }
 
     private void ApplyAndRegisterHotkeys()
@@ -1713,5 +2040,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         _manualDebounceCts?.Dispose();
         _quickDebounceCts?.Cancel();
         _quickDebounceCts?.Dispose();
+        _updateDownloadCts?.Cancel();
+        _updateDownloadCts?.Dispose();
     }
 }
