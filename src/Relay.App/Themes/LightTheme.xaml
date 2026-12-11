@@ -1,0 +1,99 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Porcelain: Structural Geometry & Typography -->
+    <FontFamily x:Key="ThemeFont">Segoe UI Variable Text, Segoe UI, Arial</FontFamily>
+    <FontFamily x:Key="ThemeDisplayFont">Segoe UI Variable Display, Segoe UI, Arial</FontFamily>
+    <CornerRadius x:Key="CardRadius">12</CornerRadius>
+    <CornerRadius x:Key="ControlRadius">8</CornerRadius>
+    <CornerRadius x:Key="OverlayRadius">12</CornerRadius>
+    <CornerRadius x:Key="NavRadius">9</CornerRadius>
+    <CornerRadius x:Key="BadgeRadius">10</CornerRadius>
+    <CornerRadius x:Key="KeycapRadius">6</CornerRadius>
+    <CornerRadius x:Key="ToggleTrackRadius">11</CornerRadius>
+    <CornerRadius x:Key="ToggleThumbRadius">8</CornerRadius>
+    <CornerRadius x:Key="OverlayDotRadius">3</CornerRadius>
+    <Thickness x:Key="CardBorderThickness">1</Thickness>
+    <sys:Double x:Key="NavIndicatorWidth">3</sys:Double>
+    <sys:Double x:Key="NavIndicatorHeight">16</sys:Double>
+    <CornerRadius x:Key="NavIndicatorRadius">1.5</CornerRadius>
+
+    <!-- Brand Mark Tokens -->
+    <SolidColorBrush x:Key="LogoBgBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="LogoPrimaryStrokeBrush" Color="#10151F"/>
+    <SolidColorBrush x:Key="LogoAccentStrokeBrush" Color="#2B62EA"/>
+
+    <!-- Crisp Porcelain & Cool Graphite Surface Hierarchy (Light Theme) -->
+    <Color x:Key="WindowBgColor">#F2F6F8FB</Color>
+    <Color x:Key="WindowSolidBgColor">#F6F8FB</Color>
+    <Color x:Key="SidebarBgColor">#E6ECEFF6</Color>
+    <Color x:Key="SurfaceBgColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceElevatedColor">#FAFBFD</Color>
+    <Color x:Key="OverlayBgColor">#FAFFFFFF</Color>
+    <Color x:Key="ControlBgColor">#F1F4F9</Color>
+    <Color x:Key="ControlHoverColor">#E6ECF4</Color>
+    <Color x:Key="ControlActiveColor">#DCE3EE</Color>
+    <Color x:Key="InputBgColor">#F8FAFD</Color>
+
+    <!-- Hairline Borders & Subtle Specular Edge -->
+    <Color x:Key="BorderHairlineColor">#DDE3EE</Color>
+    <Color x:Key="BorderStrongColor">#C5CFE0</Color>
+    <Color x:Key="BorderSubtleColor">#E8EDF5</Color>
+    <Color x:Key="SpecularEdgeColor">#B0FFFFFF</Color>
+
+    <!-- Typography Ink -->
+    <Color x:Key="TextPrimaryColor">#10151F</Color>
+    <Color x:Key="TextSecondaryColor">#4E596E</Color>
+    <Color x:Key="TextMutedColor">#768297</Color>
+    <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+
+    <!-- Restrained Precision Signal Blue Accent -->
+    <Color x:Key="AccentColor">#2B62EA</Color>
+    <Color x:Key="AccentHoverColor">#1F53D4</Color>
+    <Color x:Key="AccentPressedColor">#1944B4</Color>
+    <Color x:Key="AccentTintColor">#142B62EA</Color>
+    <Color x:Key="AccentBorderColor">#402B62EA</Color>
+
+    <!-- Semantic States -->
+    <Color x:Key="SuccessColor">#1B9656</Color>
+    <Color x:Key="SuccessTintColor">#171B9656</Color>
+    <Color x:Key="WarningColor">#B87A10</Color>
+    <Color x:Key="WarningTintColor">#17B87A10</Color>
+    <Color x:Key="DangerColor">#C93A45</Color>
+    <Color x:Key="DangerTintColor">#17C93A45</Color>
+
+    <SolidColorBrush x:Key="WindowBgBrush" Color="{StaticResource WindowBgColor}"/>
+    <SolidColorBrush x:Key="WindowSolidBgBrush" Color="{StaticResource WindowSolidBgColor}"/>
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="{StaticResource SidebarBgColor}"/>
+    <SolidColorBrush x:Key="SurfaceBgBrush" Color="{StaticResource SurfaceBgColor}"/>
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}"/>
+    <SolidColorBrush x:Key="OverlayBgBrush" Color="{StaticResource OverlayBgColor}"/>
+    <SolidColorBrush x:Key="ControlBgBrush" Color="{StaticResource ControlBgColor}"/>
+    <SolidColorBrush x:Key="ControlHoverBrush" Color="{StaticResource ControlHoverColor}"/>
+    <SolidColorBrush x:Key="ControlActiveBrush" Color="{StaticResource ControlActiveColor}"/>
+    <SolidColorBrush x:Key="InputBgBrush" Color="{StaticResource InputBgColor}"/>
+
+    <SolidColorBrush x:Key="BorderHairlineBrush" Color="{StaticResource BorderHairlineColor}"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="SpecularEdgeBrush" Color="{StaticResource SpecularEdgeColor}"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource TextOnAccentColor}"/>
+
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}"/>
+    <SolidColorBrush x:Key="AccentTintBrush" Color="{StaticResource AccentTintColor}"/>
+    <SolidColorBrush x:Key="AccentBorderBrush" Color="{StaticResource AccentBorderColor}"/>
+
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="SuccessTintBrush" Color="{StaticResource SuccessTintColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="WarningTintBrush" Color="{StaticResource WarningTintColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerTintBrush" Color="{StaticResource DangerTintColor}"/>
+</ResourceDictionary>

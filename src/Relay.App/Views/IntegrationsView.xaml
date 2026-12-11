@@ -1,0 +1,210 @@
+<UserControl x:Class="Relay.App.Views.IntegrationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{DynamicResource ThemeFont}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="28,22,28,28" MaxWidth="820" HorizontalAlignment="Stretch">
+
+            <!-- Header (Responsive 2-col Grid) -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,14,0">
+                    <TextBlock Text="Integrations &amp; App Profiles"
+                               FontFamily="{DynamicResource ThemeDisplayFont}"
+                               FontSize="20" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="Per-app language, style, and US Slang overrides plus verified Windows Accessibility modes."
+                               TextWrapping="Wrap"
+                               FontSize="12" Margin="0,3,0,0"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource RelayButton}"
+                        Command="{Binding RefreshIntegrationsCommand}" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconRefresh}" Width="13" Height="13" Stretch="Uniform"
+                              Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6" Margin="0,0,7,0"/>
+                        <TextBlock Text="Rescan apps"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Security Boundary Strip -->
+            <Border Background="{DynamicResource AccentTintBrush}"
+                    BorderBrush="{DynamicResource AccentBorderBrush}"
+                    BorderThickness="{DynamicResource CardBorderThickness}"
+                    CornerRadius="{DynamicResource CardRadius}"
+                    Padding="14,11"
+                    Margin="0,0,0,16">
+                <DockPanel>
+                    <Path DockPanel.Dock="Left" Data="{StaticResource IconShield}" Width="16" Height="16" Stretch="Uniform"
+                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.6" Margin="0,1,11,0" VerticalAlignment="Top"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"
+                               Text="Relay never modifies Discord or Steam files, never extracts tokens, never injects DLLs, never logs keystrokes, and never reads chat history in the background."/>
+                </DockPanel>
+            </Border>
+
+            <!-- App Integrations List -->
+            <ItemsControl ItemsSource="{Binding Integrations}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource SurfaceBgBrush}"
+                                BorderBrush="{DynamicResource BorderHairlineBrush}"
+                                BorderThickness="{DynamicResource CardBorderThickness}"
+                                CornerRadius="{DynamicResource CardRadius}"
+                                Padding="18,15"
+                                Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Margin="0,0,16,0">
+                                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="·" Margin="7,0" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Category}" FontSize="12"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+
+                                            <!-- Live Running Status Pill -->
+                                            <Border CornerRadius="{DynamicResource BadgeRadius}" Padding="8,2" Margin="8,2,0,2">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{DynamicResource ControlBgBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                                <Setter Property="Background" Value="{DynamicResource SuccessTintBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Ellipse Width="6" Height="6" Margin="0,0,5,0">
+                                                        <Ellipse.Style>
+                                                            <Style TargetType="Ellipse">
+                                                                <Setter Property="Fill" Value="{DynamicResource TextMutedBrush}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                                        <Setter Property="Fill" Value="{DynamicResource SuccessBrush}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Ellipse.Style>
+                                                    </Ellipse>
+                                                    <TextBlock Text="{Binding RunningStatusLabel}" FontSize="11" FontWeight="Medium">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Active Custom Profile Pill -->
+                                            <Border CornerRadius="{DynamicResource BadgeRadius}" Padding="8,2" Margin="6,2,0,2"
+                                                    Background="{DynamicResource AccentTintBrush}"
+                                                    Visibility="{Binding HasCustomProfile, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock Text="{Binding ProfileSummaryBadge}" FontSize="10.5" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource AccentBrush}"/>
+                                            </Border>
+                                        </WrapPanel>
+
+                                        <!-- Verified Mechanism Tag -->
+                                        <Border HorizontalAlignment="Left" CornerRadius="{DynamicResource KeycapRadius}" Padding="7,2.5" Margin="0,8,0,0"
+                                                Background="{DynamicResource ControlBgBrush}"
+                                                BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1">
+                                            <TextBlock Text="{Binding MechanismLabel}" FontSize="11" FontWeight="Medium"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Enable Integration Toggle -->
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                        <TextBlock Text="Enabled" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <CheckBox Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding Enabled, Mode=TwoWay}"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{Binding CapabilitiesSummary}" TextWrapping="Wrap"
+                                           FontSize="12.5" Margin="0,10,0,0"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                                <TextBlock Text="{Binding TechnicalBoundaryNote}" TextWrapping="Wrap"
+                                           FontSize="11.5" Margin="0,5,0,0"
+                                           Foreground="{DynamicResource TextMutedBrush}"/>
+
+                                <!-- Per-App Profile Overrides (Language · Style · US Slang) -->
+                                <Border Margin="0,12,0,0" Padding="0,10,0,0"
+                                        BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0"
+                                        IsEnabled="{Binding Enabled}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Profile target language" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                            <ComboBox Style="{StaticResource RelayComboBox}" Padding="9,5.5" FontSize="11.5"
+                                                      ItemsSource="{Binding TargetLanguageChoices}"
+                                                      SelectedItem="{Binding SelectedTargetLanguage, Mode=TwoWay}"
+                                                      DisplayMemberPath="Label"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Profile style" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                            <ComboBox Style="{StaticResource RelayComboBox}" Padding="9,5.5" FontSize="11.5"
+                                                      ItemsSource="{Binding StyleChoices}"
+                                                      SelectedItem="{Binding SelectedStyle, Mode=TwoWay}"
+                                                      DisplayMemberPath="Label"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Text="US Slang output" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                            <ComboBox Style="{StaticResource RelayComboBox}" Padding="9,5.5" FontSize="11.5"
+                                                      ItemsSource="{Binding SlangChoices}"
+                                                      SelectedItem="{Binding SelectedSlangMode, Mode=TwoWay}"
+                                                      DisplayMemberPath="Label"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Live UI Automation Sub-toggle (shown honestly when supported) -->
+                                <Border Margin="0,10,0,0" Padding="0,10,0,0"
+                                        BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0"
+                                        Visibility="{Binding SupportsDirectLiveUiAutomation, Converter={StaticResource BoolToVis}}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Allow Live Translation input preview via Windows UI Automation"
+                                                   TextWrapping="Wrap" Margin="0,0,12,0"
+                                                   FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}"
+                                                  IsChecked="{Binding AllowLiveUiAutomation, Mode=TwoWay}"
+                                                  IsEnabled="{Binding Enabled}"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

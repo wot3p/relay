@@ -1,0 +1,169 @@
+<Window x:Class="Relay.App.Windows.FloatingOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Relay Overlay"
+        Width="{Binding OverlayWidth, Mode=OneWay}"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowActivated="False"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        FontFamily="{DynamicResource ThemeFont}"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <!-- Minimal outer margin for soft borderless elevation shadow -->
+    <Grid x:Name="OverlayRoot" Margin="8" Opacity="0">
+        <Grid.RenderTransform>
+            <TranslateTransform x:Name="OverlaySlide" Y="4"/>
+        </Grid.RenderTransform>
+
+        <!-- Frameless compact floating capsule (BorderThickness=0, theme-adaptive silhouette) -->
+        <Border Background="{DynamicResource OverlayBgBrush}"
+                BorderThickness="0"
+                CornerRadius="{DynamicResource OverlayRadius}">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.32" Color="#000000"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <!-- Ultra-slim Header / Drag Strip -->
+                <Grid Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown" Margin="11,7,7,3" Cursor="SizeAll">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Mini Relay Indicator + Route + Style -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="6" Height="6" CornerRadius="{DynamicResource OverlayDotRadius}"
+                                Background="{DynamicResource AccentBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+
+                        <TextBlock FontFamily="{StaticResource AppMonoFont}" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center">
+                            <Run Text="{Binding SourceLangCode, Mode=OneWay}"/>
+                            <Run Text="→" Foreground="{DynamicResource TextMutedBrush}"/>
+                            <Run Text="{Binding TargetLangCode, Mode=OneWay}"/>
+                        </TextBlock>
+
+                        <TextBlock Text="·" Margin="5,0" FontSize="10" Foreground="{DynamicResource TextMutedBrush}"
+                                   Visibility="{Binding StyleLabel, Converter={StaticResource StringNotEmptyToVis}}"/>
+
+                        <TextBlock Text="{Binding StyleLabel}" FontSize="10" FontWeight="Medium"
+                                   Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
+                                   Visibility="{Binding StyleLabel, Converter={StaticResource StringNotEmptyToVis}}"/>
+                    </StackPanel>
+
+                    <!-- Subtle Latency -->
+                    <TextBlock Grid.Column="1" Text="{Binding MetaBadge}"
+                               FontFamily="{StaticResource AppMonoFont}" FontSize="9.5"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="6,0,4,0"
+                               TextTrimming="CharacterEllipsis"/>
+
+                    <!-- Pin + Close -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource RelayGhostButton}" Command="{Binding TogglePinCommand}"
+                                ToolTip="Keep open" Padding="4,3">
+                            <Path Data="{StaticResource IconPin}" Width="10" Height="10" Stretch="Uniform" StrokeThickness="1.6">
+                                <Path.Style>
+                                    <Style TargetType="Path">
+                                        <Setter Property="Stroke" Value="{DynamicResource TextMutedBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsPinned}" Value="True">
+                                                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Path.Style>
+                            </Path>
+                        </Button>
+                        <Button Style="{StaticResource RelayGhostButton}" Command="{Binding DismissCommand}"
+                                ToolTip="Close (Esc)" Padding="4,3">
+                            <Path Data="{StaticResource IconClose}" Width="9.5" Height="9.5" Stretch="Uniform"
+                                  Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.7"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Slim Loading Bar -->
+                <ProgressBar Style="{StaticResource RelayProgressBar}"
+                             IsIndeterminate="True" Height="2" Margin="11,0,11,4"
+                             Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"/>
+
+                <!-- Readable Translation Content -->
+                <StackPanel Margin="11,1,11,7">
+                    <TextBlock Text="{Binding TranslatedText}"
+                               TextWrapping="Wrap"
+                               FontSize="13"
+                               LineHeight="18"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Visibility="{Binding TranslatedText, Converter={StaticResource StringNotEmptyToVis}}"/>
+
+                    <!-- Compact Error State -->
+                    <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap"
+                               FontSize="11.5" Foreground="{DynamicResource DangerBrush}"
+                               Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}"/>
+
+                    <!-- Subtle 1-line Source Preview (hidden in Mini mode) -->
+                    <TextBlock Text="{Binding SourceText}"
+                               TextTrimming="CharacterEllipsis"
+                               MaxHeight="15"
+                               FontSize="10.5"
+                               Margin="0,4,0,0"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               Visibility="{Binding ShowCompactSourcePreview, Converter={StaticResource BoolToVis}}"/>
+                </StackPanel>
+
+                <!-- Sleek Compact Action Bar -->
+                <DockPanel Margin="8,0,8,7">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource RelayGhostButton}"
+                                Command="{Binding UndoCommand}"
+                                ToolTip="Undo replacement"
+                                Padding="7,3.5" Margin="0,0,3,0"
+                                Visibility="{Binding CanUndo, Converter={StaticResource BoolToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconUndo}" Width="11" Height="11" Stretch="Uniform"
+                                      Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6" Margin="0,0,4,0"/>
+                                <TextBlock Text="Undo" FontSize="11"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource RelayGhostButton}"
+                                Command="{Binding CopyCommand}"
+                                ToolTip="Copy translation"
+                                Padding="7,3.5" Margin="0,0,4,0"
+                                Visibility="{Binding TranslatedText, Converter={StaticResource StringNotEmptyToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconCopy}" Width="11" Height="11" Stretch="Uniform"
+                                      Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6" Margin="0,0,4,0"/>
+                                <TextBlock Text="{Binding CopyButtonLabel}" FontSize="11"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource RelayPrimaryButton}"
+                                Command="{Binding ReplaceCommand}"
+                                ToolTip="Replace outgoing text (Alt+G)"
+                                Padding="9,3.5"
+                                Visibility="{Binding CanReplace, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Replace" FontSize="11" FontWeight="SemiBold"/>
+                        </Button>
+                    </StackPanel>
+
+                    <Button Style="{StaticResource RelayGhostButton}"
+                            Command="{Binding OpenInTranslatorCommand}"
+                            ToolTip="Open in Relay"
+                            Padding="6,3.5"
+                            HorizontalAlignment="Left">
+                        <TextBlock Text="Relay" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                    </Button>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

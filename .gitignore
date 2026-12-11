@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+models-cache/
+.vs/
+*.user
+*.suo
+*.log
+*.dpapi
+settings.json

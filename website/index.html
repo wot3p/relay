@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ru" data-theme="obsidian">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relay — Пиши на своём. Тебя поймут везде.</title>
+  <meta name="description" content="Нативный переводчик реального времени для Windows 10/11. Discord, Roblox, Telegram, Steam — офлайн ONNX от 237 мс, 8 структурных дизайнов, Game Mode и безрамочный оверлей." />
+  <link rel="canonical" href="https://wot3p.github.io/Relay/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wot3p.github.io/Relay/" />
+  <meta property="og:title" content="Relay — Пиши на своём. Тебя поймут везде." />
+  <meta property="og:description" content="Нативный переводчик реального времени для Windows 10/11: Discord, Roblox, Telegram, Steam, офлайн ONNX от 237 мс, 8 структурных дизайнов и безрамочный оверлей." />
+  <meta property="og:image" content="https://wot3p.github.io/Relay/assets/screens/overview-obsidian.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#download" data-i18n="skip">Перейти к скачиванию</a>
+
+  <!-- Minimal floating glass header + reading progress hairline -->
+  <header class="site-header" id="top">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Relay">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4.5 9H19L15 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19.5 15H5L9 19" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Relay</span>
+        <span class="brand-ver mono">1.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация">
+        <a href="#live-demo" data-i18n="nav_how">В деле</a>
+        <a href="#themes" data-i18n="nav_themes">8 дизайнов</a>
+        <a href="#shortcuts" data-i18n="nav_keys">Клавиши</a>
+        <a href="#benchmarks" data-i18n="nav_speed">Замеры</a>
+        <a href="#download" data-i18n="nav_download">Скачать</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language">
+          <span class="lang-opt is-active" data-lang-label="ru">RU</span>
+          <span class="lang-opt" data-lang-label="en">EN</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#download">
+          <span class="btn-surface">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="nav_cta">Скачать</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- FIRST VIEWPORT: MONUMENTAL THESIS + INTERACTIVE WINDOWS DESKTOP STAGE -->
+    <section class="hero" id="live-demo">
+      <div class="hero-stage-light" aria-hidden="true"></div>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" data-i18n="hero_title">Пиши на своём.<br><span class="title-dim">Тебя поймут везде.</span></h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Нативный переводчик реального времени для Windows 10/11. Переводит Discord, Roblox, Steam и Telegram прямо поверх поля ввода — от 237 мс офлайн, за &lt;2 мс для частых фраз, с американским сленгом и без перехвата паролей.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary btn-lg btn-shine" id="heroDownloadBtn" href="https://github.com/wot3p/Relay/releases/download/v1.0.0/Relay-1.0.0-win-x64-portable.zip" download="Relay-1.0.0-win-x64-portable.zip">
+              <span class="btn-surface">
+                <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3.5V12.5M10 12.5L6.25 8.75M10 12.5L13.75 8.75M3.5 15.75H16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="hero_dl">Скачать для Windows x64</span>
+              </span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#download">
+              <span class="btn-surface">
+                <span data-i18n="hero_alt">Установщик и SHA-256</span>
+                <svg class="ico ico-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M4.5 9H13.5M13.5 9L9.75 5.25M13.5 9L9.75 12.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <dl class="hero-facts">
+            <div class="fact-item">
+              <dt data-i18n="fact_win_k">Платформа</dt>
+              <dd class="mono">Windows 10/11 · x64</dd>
+            </div>
+            <div class="fact-item">
+              <dt data-i18n="fact_speed_k">Офлайн ONNX</dt>
+              <dd class="mono">237–506 ms</dd>
+            </div>
+            <div class="fact-item">
+              <dt data-i18n="fact_ram_k">В трее</dt>
+              <dd class="mono">36–57 MB RAM</dd>
+            </div>
+            <div class="fact-item">
+              <dt data-i18n="fact_price_k">Лицензия</dt>
+              <dd data-i18n="fact_price_v">Бесплатно · без ключей</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- FOCAL INTERACTIVE 3D STAGE: LAYERED WINDOWS CHAT + FLOATING Z-DEPTH RELAY OVERLAY -->
+        <div class="stage-wrap tilt-scene" id="heroScene">
+          <div class="stage-floor-shadow" aria-hidden="true"></div>
+          <div class="stage-shell spotlight-card tilt-rig" id="stageShell" data-tilt-max="6.5" data-tilt-rest-x="2.6" data-tilt-rest-y="-4.2" aria-label="Интерактивная демонстрация работы Relay">
+            <div class="glare-clip" aria-hidden="true"><div class="tilt-glare"></div></div>
+            <!-- Realistic Windows 11 Titlebar + App Switcher -->
+            <div class="stage-titlebar">
+              <div class="stage-app-tabs" role="tablist" aria-label="Выберите приложение">
+                <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-app="discord">
+                  <span class="app-dot app-dot-discord" aria-hidden="true"></span>Discord
+                </button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-app="roblox">
+                  <span class="app-dot app-dot-roblox" aria-hidden="true"></span>Roblox
+                </button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-app="telegram">
+                  <span class="app-dot app-dot-telegram" aria-hidden="true"></span>Telegram
+                </button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-app="steam">
+                  <span class="app-dot app-dot-steam" aria-hidden="true"></span>Steam
+                </button>
+              </div>
+
+              <div class="stage-win-right">
+                <label class="mini-switch" title="Переводить прямо в американский сленг">
+                  <input type="checkbox" id="demoSlangToggle" checked />
+                  <span class="mini-switch-track"><span class="mini-switch-thumb"></span></span>
+                  <span class="mini-switch-label">US Slang</span>
+                </label>
+                <div class="win-controls" aria-hidden="true">
+                  <span class="win-ctl win-min"></span>
+                  <span class="win-ctl win-max"></span>
+                  <span class="win-ctl win-close"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Channel context bar -->
+            <div class="stage-subbar">
+              <div class="stage-channel-meta">
+                <span class="stage-channel mono" id="stageChannel">#squad-chat</span>
+                <span class="stage-sub-hint" id="stageHint" data-i18n="stage_hint">Нажми на входящее для Alt+T или введи фразу ниже</span>
+              </div>
+              <span class="stage-live-badge mono">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Live · ON</span>
+              </span>
+            </div>
+
+            <div class="stage-chat-area">
+              <!-- Clickable Incoming Messages (demonstrate Alt+T incoming translation!) -->
+              <div class="chat-feed" id="chatFeed">
+                <button type="button" class="chat-msg" data-incoming="yo wyd rn? wanna queue Roblox or CS2?" data-incoming-ru="эй, ты ща чем занят? пойдём в Roblox или CS2?">
+                  <span class="chat-avatar chat-avatar-a" aria-hidden="true">K</span>
+                  <span class="chat-bubble">
+                    <span class="chat-meta">
+                      <strong>kai_plays</strong>
+                      <span class="mono">21:40</span>
+                      <span class="chat-alt-hint mono">Alt+T</span>
+                    </span>
+                    <span class="chat-text">yo wyd rn? wanna queue Roblox or CS2?</span>
+                  </span>
+                </button>
+
+                <button type="button" class="chat-msg" data-incoming="no cap that last round was cooked fr" data-incoming-ru="без шуток, в прошлом раунде нам реально была крышка">
+                  <span class="chat-avatar chat-avatar-b" aria-hidden="true">M</span>
+                  <span class="chat-bubble">
+                    <span class="chat-meta">
+                      <strong>mira</strong>
+                      <span class="mono">21:41</span>
+                      <span class="chat-alt-hint mono">Alt+T</span>
+                    </span>
+                    <span class="chat-text">no cap that last round was cooked fr</span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- FLOATING FRAMELESS RELAY OVERLAY (Authentic Acrylic Z-Depth Elevation) -->
+              <div class="demo-overlay-anchor">
+                <div class="demo-overlay-shadow" aria-hidden="true"></div>
+                <div class="demo-overlay is-visible" id="demoOverlay" aria-live="polite">
+                  <div class="demo-overlay-head">
+                    <div class="demo-overlay-route">
+                      <span class="demo-dot" aria-hidden="true"></span>
+                      <span class="mono" id="demoRoute">RU → EN</span>
+                      <span class="demo-sep">·</span>
+                      <span id="demoStyle">Gaming</span>
+                    </div>
+                    <span class="mono demo-latency" id="demoLatency">Instant · &lt; 2 ms</span>
+                  </div>
+                  <div class="demo-overlay-text" id="demoTranslated">hop on Roblox, btw thx</div>
+                  <div class="demo-overlay-source" id="demoSourceEcho">го в роблокс, кста спс</div>
+                  <div class="demo-overlay-foot">
+                    <span class="demo-brand-mini">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4.5 9H19L15 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19.5 15H5L9 19" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span>Relay</span>
+                    </span>
+                    <div class="demo-overlay-btns">
+                      <button type="button" class="demo-ghost-btn" id="demoUndoBtn" hidden>Undo</button>
+                      <button type="button" class="demo-ghost-btn" id="demoCopyBtn">Copy</button>
+                      <button type="button" class="demo-replace-btn" id="demoReplaceBtn">
+                        <span data-i18n="demo_replace">Заменить</span>
+                        <kbd class="mono">Alt+G</kbd>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- REALISTIC APP INPUT BAR -->
+              <div class="stage-input-bar" id="stageInputBar">
+                <svg class="input-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M9 3.75V14.25M3.75 9H14.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <input
+                  type="text"
+                  id="demoInput"
+                  class="stage-input"
+                  value="го в роблокс, кста спс"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Попробуйте ввести фразу для перевода"
+                />
+                <button type="button" class="stage-status-pill mono" id="stageStatusPill">Alt+G</button>
+              </div>
+            </div>
+
+            <!-- INTERACTIVE PHRASE PRESETS -->
+            <div class="stage-presets">
+              <span class="presets-label" data-i18n="presets_try">Попробуй фразу:</span>
+              <div class="preset-chips" id="presetChips">
+                <button type="button" class="preset-chip is-active" data-phrase="го в роблокс, кста спс">го в роблокс, кста спс</button>
+                <button type="button" class="preset-chip" data-phrase="wyd rn? ngl we're cooked fr">wyd rn? ngl we're cooked fr</button>
+                <button type="button" class="preset-chip" data-phrase="го в роблокс или майнкрафт, у меня есть робуксы">роблокс и робуксы</button>
+                <button type="button" class="preset-chip" data-phrase="Заходи в лобби, начинаем через минуту!">Заходи в лобби…</button>
+                <button type="button" class="preset-chip" data-phrase="чд? хз, ща скоро вернусь">чд? хз, ща бб</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIET ECOSYSTEM COMPATIBILITY RIBBON -->
+      <div class="compat-strip">
+        <div class="container compat-inner">
+          <span class="compat-label" data-i18n="compat_label">Работает поверх</span>
+          <div class="compat-list mono">
+            <span>Discord</span>
+            <span class="compat-dot" aria-hidden="true"></span>
+            <span>Discord Phoenix</span>
+            <span class="compat-dot" aria-hidden="true"></span>
+            <span>Telegram</span>
+            <span class="compat-dot" aria-hidden="true"></span>
+            <span>Steam</span>
+            <span class="compat-dot" aria-hidden="true"></span>
+            <span>Roblox</span>
+            <span class="compat-dot" aria-hidden="true"></span>
+            <span>Minecraft</span>
+            <span class="compat-dot" aria-hidden="true"></span>
+            <span>CS2 &amp; Valorant</span>
+            <span class="compat-dot" aria-hidden="true"></span>
+            <span data-i18n="compat_any">Любое окно Windows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE SECTION: CENTERPIECE 8-DESIGN STUDIO (MORPHS THE ENTIRE WEBSITE) -->
+    <section class="section section-themes reveal-section" id="themes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="themes_title">8 структурных дизайнов — меняется весь характер интерфейса</h2>
+            <p class="section-sub" data-i18n="themes_sub">
+              Нажми на любую тему ниже: прямо сейчас перестроятся шрифты, углы карточек, форма переключателей и палитра этого сайта — вместе с настоящим скриншотом приложения.
+            </p>
+          </div>
+          <div class="theme-live-readout mono" id="themeReadout">Obsidian · 11px · Sans</div>
+        </div>
+
+        <!-- Compact 8-Theme Studio Dock (4x2 crisp tiles above full-stage showcase) -->
+        <div class="theme-dock" role="radiogroup" aria-label="Выберите дизайн Relay">
+          <button type="button" class="theme-card is-active" role="radio" aria-checked="true" data-pick-theme="obsidian">
+            <span class="theme-swatch" style="--sw-bg:#0D1016;--sw-surf:#1B202B;--sw-acc:#5B8AFF;--sw-rad:7px">
+              <span class="sw-rail"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph">Aa</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Obsidian</span>
+              <span class="theme-meta">Graphite · 11px</span>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" role="radio" aria-checked="false" data-pick-theme="midnight">
+            <span class="theme-swatch" style="--sw-bg:#0B1117;--sw-surf:#182430;--sw-acc:#2FD19D;--sw-rad:8px">
+              <span class="sw-rail"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph">Aa</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Midnight</span>
+              <span class="theme-meta">Slate · Emerald</span>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" role="radio" aria-checked="false" data-pick-theme="monolith">
+            <span class="theme-swatch" style="--sw-bg:#060709;--sw-surf:#12151B;--sw-acc:#F4F6FA;--sw-rad:2px">
+              <span class="sw-rail"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph">AA</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Monolith</span>
+              <span class="theme-meta">OLED · Sharp 3px</span>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" role="radio" aria-checked="false" data-pick-theme="terminal">
+            <span class="theme-swatch" style="--sw-bg:#0A0E14;--sw-surf:#131B26;--sw-acc:#38BDF8;--sw-rad:3px">
+              <span class="sw-rail"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph">&gt;_</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Terminal</span>
+              <span class="theme-meta">Mono · Cyan HUD</span>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" role="radio" aria-checked="false" data-pick-theme="espresso">
+            <span class="theme-swatch" style="--sw-bg:#141210;--sw-surf:#26221E;--sw-acc:#E8954A;--sw-rad:10px">
+              <span class="sw-rail"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph" style="font-family:Georgia,serif">Aa</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Espresso</span>
+              <span class="theme-meta">Warm · Serif</span>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" role="radio" aria-checked="false" data-pick-theme="rosewood">
+            <span class="theme-swatch" style="--sw-bg:#130F16;--sw-surf:#241C2B;--sw-acc:#EC7B9F;--sw-rad:12px">
+              <span class="sw-rail sw-rail-dot"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph">Aa</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Rosewood</span>
+              <span class="theme-meta">Plush · 16px Soft</span>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" role="radio" aria-checked="false" data-pick-theme="porcelain">
+            <span class="theme-swatch sw-light" style="--sw-bg:#F6F8FB;--sw-surf:#FFFFFF;--sw-acc:#2B62EA;--sw-rad:8px">
+              <span class="sw-rail"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph">Aa</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Porcelain</span>
+              <span class="theme-meta">Light · Cobalt</span>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" role="radio" aria-checked="false" data-pick-theme="alabaster">
+            <span class="theme-swatch sw-light" style="--sw-bg:#F4F1EA;--sw-surf:#FCFBF8;--sw-acc:#237A5E;--sw-rad:5px">
+              <span class="sw-rail"></span><span class="sw-body"><span class="sw-pill"></span><span class="sw-glyph" style="font-family:Georgia,serif">Aa</span></span>
+            </span>
+            <span class="theme-info">
+              <span class="theme-name">Alabaster</span>
+              <span class="theme-meta">Paper · Serif</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Monumental Real Compiled WPF App Centerpiece (Scroll 3D Unfold + Spring Tilt) -->
+        <div class="app-frame-scene tilt-scene scroll-3d-stage" data-scroll-rx="13">
+          <figure class="app-frame spotlight-card tilt-rig" id="appFrameRig" data-tilt-max="4.2" data-tilt-rest-x="0" data-tilt-rest-y="0">
+            <div class="glare-clip" aria-hidden="true"><div class="tilt-glare"></div></div>
+            <div class="app-frame-ambient" aria-hidden="true"></div>
+            <div class="app-frame-media">
+              <img
+                id="themeScreenshot"
+                src="assets/screens/overview-obsidian.png"
+                alt="Скриншот нативного Windows-приложения Relay в теме Obsidian"
+                width="1040"
+                height="680"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="app-frame-caption">
+              <span class="caption-left">
+                <span class="caption-live-dot" aria-hidden="true"></span>
+                <span id="themeCaptionText" data-i18n="theme_cap_obsidian">Нативный WPF-интерфейс Relay · тема Obsidian (реальный рендер .NET 10)</span>
+              </span>
+              <span class="mono caption-tag" id="themeGeometryTag">11px · Pill · Mica</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SHORTCUT ANATOMY & CAPABILITIES -->
+    <section class="section section-shortcuts reveal-section" id="shortcuts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="keys_title">Управление без отрыва от игры и чата</h2>
+            <p class="section-sub" data-i18n="keys_sub">
+              Пять глобальных комбинаций с проверкой системных конфликтов Windows. Нажми на любую клавишу ниже, чтобы увидеть режим в действии.
+            </p>
+          </div>
+        </div>
+
+        <div class="shortcuts-stage">
+          <div class="shortcut-list" role="tablist" aria-label="Режимы работы Relay">
+            <button type="button" class="shortcut-row is-active" role="tab" aria-selected="true" data-mode="altg">
+              <span class="shortcut-row-inner">
+                <kbd class="keycap mono">Alt + G</kbd>
+                <span class="shortcut-desc">
+                  <strong data-i18n="key_g_t">Перевести и заменить исходящее</strong>
+                  <span data-i18n="key_g_d">Автоматически выделяет черновик (включая чат Roblox, Minecraft и CS2), подменяет текст переводом с Undo и никогда не жмёт Enter сама.</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="shortcut-row" role="tab" aria-selected="false" data-mode="altt">
+              <span class="shortcut-row-inner">
+                <kbd class="keycap mono">Alt + T</kbd>
+                <span class="shortcut-desc">
+                  <strong data-i18n="key_t_t">Перевести выделенное сообщение</strong>
+                  <span data-i18n="key_t_d">Smart Language Detection сам определяет язык сообщения и разворачивает перевод в твой родной язык без ручного свайпа.</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="shortcut-row" role="tab" aria-selected="false" data-mode="altq">
+              <span class="shortcut-row-inner">
+                <kbd class="keycap mono">Alt + Q</kbd>
+                <span class="shortcut-desc">
+                  <strong data-i18n="key_q_t">Quick Translate — мини-бар поверх окон</strong>
+                  <span data-i18n="key_q_d">Лёгкая строка быстрого ввода без открытия главного окна. Enter копирует, Ctrl+Enter вставляет обратно в чат, Esc закрывает.</span>
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="shortcut-row" role="tab" aria-selected="false" data-mode="profiles">
+              <span class="shortcut-row-inner">
+                <kbd class="keycap mono">Profiles</kbd>
+                <span class="shortcut-desc">
+                  <strong data-i18n="key_p_t">App Profiles и Game Mode</strong>
+                  <span data-i18n="key_p_d">Свой язык, стиль и US Slang для Discord, Telegram, Steam и игр. Во время игры Game Mode снижает фон и выгружает RAM через 15 секунд.</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="shortcut-preview-scene tilt-scene">
+            <div class="shortcut-preview spotlight-card tilt-rig" id="shortcutPreview" data-tilt-max="5.2" data-tilt-rest-x="1.5" data-tilt-rest-y="-2">
+              <div class="glare-clip" aria-hidden="true"><div class="tilt-glare"></div></div>
+              <div class="shortcut-preview-visual">
+                <span class="preview-tech-pill mono" id="modeTechBadge">Hardware Scan Codes · Undo</span>
+                <img id="modePreviewImg" src="assets/screens/overlay-clean.png" alt="Компактный безрамочный оверлей Relay" loading="lazy" />
+              </div>
+              <div class="shortcut-preview-meta">
+                <h3 id="modePreviewTitle">Мгновенная замена в играх и мессенджерах</h3>
+                <p id="modePreviewBody">Использует аппаратные скан-коды клавиатуры (MapVirtualKey) и бережное сохранение буфера обмена. Названия игр (Roblox, Robux, Minecraft, Valorant), @упоминания, ссылки и эмодзи защищены на уровне токенов.</p>
+                <ul class="mode-bullets" id="modePreviewBullets">
+                  <li>Zero DLL-injection — безопасно для античитов</li>
+                  <li>Мгновенный возврат оригинала кнопкой Undo</li>
+                  <li>Никогда не отправляет сообщение без твоего Enter</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST MEASURED BENCHMARKS & ENGINE ARCHITECTURE -->
+    <section class="section section-benchmarks reveal-section" id="benchmarks">
+      <div class="container">
+        <div class="bench-layout">
+          <div class="bench-narrative">
+            <h2 data-i18n="bench_title">Быстрый локальный ONNX — или 0 МБ нейросети в Fast Online</h2>
+            <p class="section-sub" data-i18n="bench_sub">
+              Внутри Relay встроен собственный INT8-оптимизатор LM-head для моделей MarianMT: он убрал узкое место деквантования словаря на каждом токене и ускорил локальный офлайн-перевод в 5–6.9× при точном совпадении результата.
+            </p>
+
+            <div class="engine-strip">
+              <div class="engine-item">
+                <div class="engine-item-head">
+                  <strong data-i18n="eng_local_t">Local MarianMT (ONNX)</strong>
+                  <span class="engine-pill mono">100% Offline</span>
+                </div>
+                <span data-i18n="eng_local_d">22 языковые пары, автовыгрузка из RAM через 45 с (15 с в Game Mode), 0 сетевых запросов.</span>
+              </div>
+              <div class="engine-item">
+                <div class="engine-item-head">
+                  <strong data-i18n="eng_fast_t">Fast Online (Бесплатно)</strong>
+                  <span class="engine-pill mono">0 MB Model RAM</span>
+                </div>
+                <span data-i18n="eng_fast_d">Без API-ключа, ~150–300 мс, все языки включая польский и корейский, включается по желанию.</span>
+              </div>
+              <div class="engine-item">
+                <div class="engine-item-head">
+                  <strong data-i18n="eng_cloud_t">Gemini · OpenAI · DeepL · Google Cloud</strong>
+                  <span class="engine-pill mono">DPAPI Vault</span>
+                </div>
+                <span data-i18n="eng_cloud_d">Подключаются по желанию для глубокой стилизации. Ключи шифруются через Windows Credential Manager.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-scene tilt-scene">
+            <div class="bench-panel spotlight-card tilt-rig" data-tilt-max="4.2" data-tilt-rest-x="1.2" data-tilt-rest-y="-1.5" aria-label="Реальные замеры производительности на Windows 11 x64">
+              <div class="glare-clip" aria-hidden="true"><div class="tilt-glare"></div></div>
+            <div class="bench-panel-head">
+              <div>
+                <strong data-i18n="bench_panel_t">Реальные замеры · Windows 11 x64</strong>
+                <span class="bench-panel-sub mono">Release · self-contained · .NET 10</span>
+              </div>
+              <span class="delta-badge mono">5–6.9× faster</span>
+            </div>
+
+            <div class="meter-row" data-meter="2">
+              <div class="meter-labels">
+                <span data-i18n="m_instant">Частые фразы (го в роблокс, чд, хз, wyd rn)</span>
+                <strong class="mono accent-text">&lt; 2 ms · 0 MB</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" style="--target-w: 4%"></div></div>
+            </div>
+
+            <div class="meter-row" data-meter="237">
+              <div class="meter-labels">
+                <span data-i18n="m_onnx_opt">Локальный ONNX (KV-Cache + INT8 LM-Head)</span>
+                <strong class="mono accent-text">237–506 ms</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" style="--target-w: 22%"></div></div>
+            </div>
+
+            <div class="meter-row is-baseline" data-meter="1998">
+              <div class="meter-labels">
+                <span data-i18n="m_onnx_base">Обычный MarianMT без оптимизации LM-Head</span>
+                <span class="mono">~1 998 ms</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill meter-fill-muted" style="--target-w: 100%"></div></div>
+            </div>
+
+            <div class="bench-divider"></div>
+
+            <div class="ram-compare">
+              <div class="ram-stat">
+                <span class="ram-label" data-i18n="ram_idle">В системном трее (простой)</span>
+                <strong class="ram-value mono">36–57 MB</strong>
+                <span class="ram-note" data-i18n="ram_idle_n">Автовыгрузка после 45 с бездействия</span>
+              </div>
+              <div class="ram-stat">
+                <span class="ram-label" data-i18n="ram_active">Активная нейросеть ONNX</span>
+                <div class="ram-value-row">
+                  <strong class="ram-value mono">381 MB</strong>
+                  <span class="ram-prev mono">978 MB</span>
+                </div>
+                <span class="ram-note" data-i18n="ram_active_n">Сброс CPU-арены, макс. 1 сессия</span>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CENTERPIECE (REAL FILES, REAL SHA-256, HONEST PRIVACY) -->
+    <section class="section section-download reveal-section" id="download">
+      <div class="container">
+        <div class="download-scene scroll-3d-stage" data-scroll-rx="9">
+          <div class="download-box spotlight-card">
+          <div class="download-glow" aria-hidden="true"></div>
+          <div class="download-main">
+            <h2 data-i18n="dl_title">Скачать Relay 1.0 для Windows</h2>
+            <p class="section-sub" data-i18n="dl_sub">
+              Полностью автономная сборка на .NET 10 LTS — не нужно ставить рантайм, регистрироваться или покупать ключи. Офлайн-модели Russian ↔ English уже упакованы внутри.
+            </p>
+
+            <div class="dl-cards">
+              <div class="dl-option dl-option-primary">
+                <div class="dl-option-top">
+                  <strong data-i18n="dl_port_t">Portable Edition (ZIP)</strong>
+                  <span class="mono dl-badge dl-badge-accent">213.5 MB · x64</span>
+                </div>
+                <p data-i18n="dl_port_d">Распакуй архив в любую папку и запусти Relay.exe. Настройки хранятся рядом в папке data, никаких следов в реестре.</p>
+                <a class="btn btn-primary btn-full btn-shine" href="https://github.com/wot3p/Relay/releases/download/v1.0.0/Relay-1.0.0-win-x64-portable.zip" download="Relay-1.0.0-win-x64-portable.zip" id="dlPortableBtn">
+                  <span class="btn-surface">
+                    <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span data-i18n="dl_port_btn">Скачать Portable ZIP</span>
+                  </span>
+                </a>
+              </div>
+
+              <div class="dl-option">
+                <div class="dl-option-top">
+                  <strong data-i18n="dl_inst_t">Windows Installer</strong>
+                  <span class="mono dl-badge">Без UAC · Per-User</span>
+                </div>
+                <p data-i18n="dl_inst_d">Распакуй архив и запусти Install-Relay.cmd: поставит Relay в %LOCALAPPDATA%\Programs\Relay, создаст ярлыки и добавит чистое удаление.</p>
+                <a class="btn btn-secondary btn-full" href="https://github.com/wot3p/Relay/releases/download/v1.0.0/Relay-1.0.0-win-x64-installer.zip" download="Relay-1.0.0-win-x64-installer.zip" id="dlInstallerBtn">
+                  <span class="btn-surface">
+                    <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M4 5.5H16V14.5H4V5.5ZM7.5 10L9.5 12L13 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span data-i18n="dl_inst_btn">Скачать Installer ZIP</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div class="checksum-bar">
+              <span class="checksum-label mono">Portable SHA-256</span>
+              <code class="checksum-val mono" id="shaValue">80BCBCCCDE454DA855711731B565BBF693C9887C9C8F135F58C673D6F5EB1B1A</code>
+              <button type="button" class="copy-sha-btn" id="copyShaBtn" data-i18n="copy_sha">Копировать</button>
+            </div>
+          </div>
+
+          <aside class="download-aside">
+            <h3 data-i18n="priv_title">Приватность и честные границы</h3>
+            <ul class="privacy-list">
+              <li>
+                <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="priv_1">Не модифицирует файлы Discord и Steam, не читает токены, не инжектит DLL и не перехватывает трафик.</span>
+              </li>
+              <li>
+                <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="priv_2">Не ведёт глобальный кейлоггинг и автоматически пропускает поля паролей, PIN и 2FA-кодов.</span>
+              </li>
+              <li>
+                <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="priv_3">По умолчанию работает строго офлайн: отправка текста в сеть невозможна без твоего согласия в Privacy.</span>
+              </li>
+              <li>
+                <svg class="ico-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="priv_4">Для игр поверх экрана нужен режим Borderless Windowed — стандартные окна Windows не перекрывают Exclusive Fullscreen без хуков.</span>
+              </li>
+            </ul>
+          </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ANCHORED CLOSE -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4.5 9H19L15 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19.5 15H5L9 19" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Relay</strong>
+          <p data-i18n="footer_slogan">Язык без границ. Нативный переводчик для Windows 10/11.</p>
+        </div>
+      </div>
+      <div class="footer-meta mono">
+        <span>v1.0.0 · .NET 10 LTS · WPF + ONNX Runtime</span>
+        <a href="#top" data-i18n="back_top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
