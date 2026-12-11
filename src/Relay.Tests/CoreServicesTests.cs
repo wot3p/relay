@@ -329,6 +329,38 @@ public sealed class CoreServicesTests
         Assert.False(flippedExp);
     }
 
+    [Fact]
+    public void UiLanguageSetting_PersistsAndSwitchesLanguageCatalogLabels()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), "RelayLangTest_" + Guid.NewGuid().ToString("N"));
+        var prevUseRu = LanguageCatalog.UseRussianDisplayNames;
+        try
+        {
+            var store = new SettingsStore(tempDir);
+            var settings = new RelaySettings { UiLanguage = AppUiLanguage.Russian };
+            store.Save(settings);
+
+            var loaded = store.Load();
+            Assert.Equal(AppUiLanguage.Russian, loaded.UiLanguage);
+
+            LanguageCatalog.UseRussianDisplayNames = true;
+            Assert.Equal("Автоопределение", LanguageCatalog.Auto.DisplayName);
+            Assert.Equal("Русский", LanguageCatalog.FindOrDefault("ru").DisplayName);
+            Assert.Equal("Английский (English)", LanguageCatalog.FindOrDefault("en").DisplayName);
+
+            LanguageCatalog.UseRussianDisplayNames = false;
+            Assert.Equal("Auto-detect", LanguageCatalog.Auto.DisplayName);
+            Assert.Equal("English", LanguageCatalog.FindOrDefault("en").DisplayName);
+            Assert.Equal("Russian (Русский)", LanguageCatalog.FindOrDefault("ru").DisplayName);
+        }
+        finally
+        {
+            LanguageCatalog.UseRussianDisplayNames = prevUseRu;
+            if (Directory.Exists(tempDir))
+                Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
     private sealed class StubProvider : ITranslationProvider
     {
         private readonly int _delayMs;

@@ -68,7 +68,7 @@
                     <!-- Pin + Close -->
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Style="{StaticResource RelayGhostButton}" Command="{Binding TogglePinCommand}"
-                                ToolTip="Keep open" Padding="4,3">
+                                ToolTip="{DynamicResource Str_Overlay_KeepOpen}" Padding="4,3">
                             <Path Data="{StaticResource IconPin}" Width="10" Height="10" Stretch="Uniform" StrokeThickness="1.6">
                                 <Path.Style>
                                     <Style TargetType="Path">
@@ -83,7 +83,7 @@
                             </Path>
                         </Button>
                         <Button Style="{StaticResource RelayGhostButton}" Command="{Binding DismissCommand}"
-                                ToolTip="Close (Esc)" Padding="4,3">
+                                ToolTip="{DynamicResource Str_Overlay_CloseEsc}" Padding="4,3">
                             <Path Data="{StaticResource IconClose}" Width="9.5" Height="9.5" Stretch="Uniform"
                                   Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.7"/>
                         </Button>
@@ -124,19 +124,19 @@
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <Button Style="{StaticResource RelayGhostButton}"
                                 Command="{Binding UndoCommand}"
-                                ToolTip="Undo replacement"
+                                ToolTip="{DynamicResource Str_Overlay_UndoTip}"
                                 Padding="7,3.5" Margin="0,0,3,0"
                                 Visibility="{Binding CanUndo, Converter={StaticResource BoolToVis}}">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="{StaticResource IconUndo}" Width="11" Height="11" Stretch="Uniform"
                                       Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6" Margin="0,0,4,0"/>
-                                <TextBlock Text="Undo" FontSize="11"/>
+                                <TextBlock Text="{DynamicResource Str_Overlay_Undo}" FontSize="11"/>
                             </StackPanel>
                         </Button>
 
                         <Button Style="{StaticResource RelayGhostButton}"
                                 Command="{Binding CopyCommand}"
-                                ToolTip="Copy translation"
+                                ToolTip="{DynamicResource Str_Overlay_CopyTip}"
                                 Padding="7,3.5" Margin="0,0,4,0"
                                 Visibility="{Binding TranslatedText, Converter={StaticResource StringNotEmptyToVis}}">
                             <StackPanel Orientation="Horizontal">
@@ -148,16 +148,16 @@
 
                         <Button Style="{StaticResource RelayPrimaryButton}"
                                 Command="{Binding ReplaceCommand}"
-                                ToolTip="Replace outgoing text (Alt+G)"
+                                ToolTip="{DynamicResource Str_Overlay_ReplaceTip}"
                                 Padding="9,3.5"
                                 Visibility="{Binding CanReplace, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="Replace" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="{DynamicResource Str_Overlay_Replace}" FontSize="11" FontWeight="SemiBold"/>
                         </Button>
                     </StackPanel>
 
                     <Button Style="{StaticResource RelayGhostButton}"
                             Command="{Binding OpenInTranslatorCommand}"
-                            ToolTip="Open in Relay"
+                            ToolTip="{DynamicResource Str_Overlay_OpenInRelay}"
                             Padding="6,3.5"
                             HorizontalAlignment="Left">
                         <TextBlock Text="Relay" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>

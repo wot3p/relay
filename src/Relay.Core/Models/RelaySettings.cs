@@ -1,6 +1,13 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
 
 namespace Relay.Core.Models;
+
+public enum AppUiLanguage
+{
+    English = 0,
+    Russian = 1
+}
 
 public enum AppThemeMode
 {
@@ -140,6 +147,9 @@ public sealed class RelaySettings
     public TranslationProviderKind ActiveProvider { get; set; } = TranslationProviderKind.LocalMarianOnnx;
 
     // Appearance
+    public AppUiLanguage UiLanguage { get; set; } = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ru", StringComparison.OrdinalIgnoreCase)
+        ? AppUiLanguage.Russian
+        : AppUiLanguage.English;
     public AppThemeMode Theme { get; set; } = AppThemeMode.Dark;
     public DesignPreset Design { get; set; } = DesignPreset.Obsidian;
     public OverlaySizeMode OverlaySize { get; set; } = OverlaySizeMode.Compact;

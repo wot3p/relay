@@ -9,18 +9,18 @@
 
             <!-- Header -->
             <StackPanel Margin="0,0,0,18">
-                <TextBlock Text="Settings"
+                <TextBlock Text="{DynamicResource Str_Settings_Title}"
                            FontFamily="{DynamicResource ThemeDisplayFont}"
                            FontSize="20" FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimaryBrush}"/>
-                <TextBlock Text="Structural design themes, overlay sizing, translation engine, shortcuts, and privacy."
+                <TextBlock Text="{DynamicResource Str_Settings_Subtitle}"
                            TextWrapping="Wrap"
                            FontSize="12" Margin="0,3,0,0"
                            Foreground="{DynamicResource TextSecondaryBrush}"/>
             </StackPanel>
 
             <!-- SECTION 1: DESIGN & OVERLAY -->
-            <TextBlock Text="Design &amp; overlay" FontSize="13.5" FontWeight="SemiBold"
+            <TextBlock Text="{DynamicResource Str_Settings_SecDesign}" FontSize="13.5" FontWeight="SemiBold"
                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,0,0,8"/>
 
             <Border Background="{DynamicResource SurfaceBgBrush}"
@@ -29,10 +29,36 @@
                     CornerRadius="{DynamicResource CardRadius}"
                     Margin="0,0,0,20">
                 <StackPanel>
+                    <!-- Interface Language (Instant Live Switch) -->
+                    <Grid Margin="18,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource Str_Settings_UiLanguage}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_UiLanguageDesc}"
+                                       TextWrapping="Wrap" FontSize="11.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="{DynamicResource ControlBgBrush}"
+                                BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1"
+                                CornerRadius="{DynamicResource ControlRadius}" Padding="3">
+                            <UniformGrid Rows="1" Columns="2" Width="188">
+                                <RadioButton GroupName="UiLanguageGroup" Content="Русский" Style="{StaticResource RelaySegmentRadio}"
+                                             IsChecked="{Binding UiLanguage, Converter={StaticResource EnumEquals}, ConverterParameter=Russian}"/>
+                                <RadioButton GroupName="UiLanguageGroup" Content="English" Style="{StaticResource RelaySegmentRadio}"
+                                             IsChecked="{Binding UiLanguage, Converter={StaticResource EnumEquals}, ConverterParameter=English}"/>
+                            </UniformGrid>
+                        </Border>
+                    </Grid>
+
+                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
+
                     <!-- Visual + Structural Design Presets Gallery (8 Distinct Designs) -->
                     <StackPanel Margin="18,15">
-                        <TextBlock Text="Design theme" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                        <TextBlock Text="Changes typography, corner geometry, switch shapes, borders, sidebar style, and floating overlay form."
+                        <TextBlock Text="{DynamicResource Str_Settings_DesignTheme}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{DynamicResource Str_Settings_DesignThemeDesc}"
                                    TextWrapping="Wrap" FontSize="11.5" Margin="0,2,0,12"
                                    Foreground="{DynamicResource TextSecondaryBrush}"/>
 
@@ -60,7 +86,7 @@
                                                     </DockPanel>
                                                 </Border>
                                                 <TextBlock Text="Obsidian" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="Graphite · Soft" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_ObsidianSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -98,8 +124,8 @@
                                                         </Border>
                                                     </DockPanel>
                                                 </Border>
-                                                <TextBlock Text="Midnight" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="Slate · Emerald" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="Midnight" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_MidnightSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -137,8 +163,8 @@
                                                         </Border>
                                                     </DockPanel>
                                                 </Border>
-                                                <TextBlock Text="Monolith" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="OLED · Sharp 3px" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="Monolith" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_MonolithSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -176,8 +202,8 @@
                                                         </Border>
                                                     </DockPanel>
                                                 </Border>
-                                                <TextBlock Text="Terminal" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="Mono · Cyan HUD" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="Terminal" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_TerminalSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -215,8 +241,8 @@
                                                         </Border>
                                                     </DockPanel>
                                                 </Border>
-                                                <TextBlock Text="Espresso" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="Warm · Serif" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="Espresso" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_EspressoSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -254,8 +280,8 @@
                                                         </Border>
                                                     </DockPanel>
                                                 </Border>
-                                                <TextBlock Text="Rosewood" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="Plush · 16px Soft" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="Rosewood" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_RosewoodSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -293,8 +319,8 @@
                                                         </Border>
                                                     </DockPanel>
                                                 </Border>
-                                                <TextBlock Text="Porcelain" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="Light · Cobalt" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="Porcelain" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_PorcelainSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -332,8 +358,8 @@
                                                         </Border>
                                                     </DockPanel>
                                                 </Border>
-                                                <TextBlock Text="Alabaster" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                                <TextBlock Text="Paper · Serif" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
+                                                <TextBlock Text="Alabaster" FontSize="12" FontWeight="SemiBold" Margin="1,7,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{DynamicResource Str_Design_AlabasterSub}" FontSize="10.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}" Margin="1,1,0,0"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
@@ -360,18 +386,18 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                            <TextBlock Text="Floating overlay size" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Compact frameless capsule (316 px) or ultra-minimal Mini popup (268 px)."
+                            <TextBlock Text="{DynamicResource Str_Settings_OverlaySize}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_OverlaySizeDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Background="{DynamicResource ControlBgBrush}"
                                 BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1"
                                 CornerRadius="{DynamicResource ControlRadius}" Padding="3">
-                            <UniformGrid Rows="1" Columns="2" Width="180">
-                                <RadioButton GroupName="OverlaySizeGroup" Content="Compact" Style="{StaticResource RelaySegmentRadio}"
+                            <UniformGrid Rows="1" Columns="2" Width="188">
+                                <RadioButton GroupName="OverlaySizeGroup" Content="{DynamicResource Str_Settings_Compact}" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding OverlaySize, Converter={StaticResource EnumEquals}, ConverterParameter=Compact}"/>
-                                <RadioButton GroupName="OverlaySizeGroup" Content="Mini" Style="{StaticResource RelaySegmentRadio}"
+                                <RadioButton GroupName="OverlaySizeGroup" Content="{DynamicResource Str_Settings_Mini}" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding OverlaySize, Converter={StaticResource EnumEquals}, ConverterParameter=Mini}"/>
                             </UniformGrid>
                         </Border>
@@ -380,7 +406,7 @@
             </Border>
 
             <!-- SECTION 2: TRANSLATION ENGINE -->
-            <TextBlock Text="Translation engine" FontSize="13.5" FontWeight="SemiBold"
+            <TextBlock Text="{DynamicResource Str_Settings_SecEngine}" FontSize="13.5" FontWeight="SemiBold"
                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,0,0,8"/>
 
             <Border Background="{DynamicResource SurfaceBgBrush}"
@@ -391,7 +417,7 @@
                 <StackPanel>
                     <!-- Provider Picker -->
                     <StackPanel Margin="18,16">
-                        <TextBlock Text="Active provider" FontSize="12.5" FontWeight="Medium"
+                        <TextBlock Text="{DynamicResource Str_Settings_ActiveProvider}" FontSize="12.5" FontWeight="Medium"
                                    Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,9"/>
                         <Border Background="{DynamicResource ControlBgBrush}"
                                 BorderBrush="{DynamicResource BorderHairlineBrush}"
@@ -399,9 +425,9 @@
                                 CornerRadius="{DynamicResource ControlRadius}"
                                 Padding="3">
                             <UniformGrid Rows="1" Columns="6">
-                                <RadioButton GroupName="ProviderGroup" Content="Local ONNX" Padding="4,6.5" FontSize="11.5" Style="{StaticResource RelaySegmentRadio}"
+                                <RadioButton GroupName="ProviderGroup" Content="{DynamicResource Str_Settings_ProvLocal}" Padding="4,6.5" FontSize="11.5" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding ActiveProvider, Converter={StaticResource EnumEquals}, ConverterParameter=LocalMarianOnnx}"/>
-                                <RadioButton GroupName="ProviderGroup" Content="Fast Online" Padding="4,6.5" FontSize="11.5" Style="{StaticResource RelaySegmentRadio}"
+                                <RadioButton GroupName="ProviderGroup" Content="{DynamicResource Str_Settings_ProvFastOnline}" Padding="4,6.5" FontSize="11.5" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding ActiveProvider, Converter={StaticResource EnumEquals}, ConverterParameter=MyMemoryFreeOnline}"/>
                                 <RadioButton GroupName="ProviderGroup" Content="Gemini" Padding="4,6.5" FontSize="11.5" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding ActiveProvider, Converter={StaticResource EnumEquals}, ConverterParameter=Gemini}"/>
@@ -425,13 +451,13 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,14,0">
-                                <TextBlock Text="Fast Online (Free · No API key)" FontSize="13" FontWeight="SemiBold"
+                                <TextBlock Text="{DynamicResource Str_Settings_FastOnlineTitle}" FontSize="13" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock Text="Ultra-fast (~150–300 ms) network translation with 0 MB local model RAM, full language support (including Polish &amp; Korean), slang decoding, and instant &lt;1 ms phrase fast-path."
+                                <TextBlock Text="{DynamicResource Str_Settings_FastOnlineDesc}"
                                            TextWrapping="Wrap" FontSize="12" Margin="0,3,0,0"
                                            Foreground="{DynamicResource TextSecondaryBrush}"/>
                             </StackPanel>
-                            <Button Grid.Column="1" Style="{StaticResource RelayButton}" Content="Test speed"
+                            <Button Grid.Column="1" Style="{StaticResource RelayButton}" Content="{DynamicResource Str_Settings_TestSpeed}"
                                     Command="{Binding TestProviderConnectionCommand}" Padding="10,6" VerticalAlignment="Center"/>
                         </Grid>
 
@@ -446,9 +472,9 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Margin="0,0,14,0">
-                                    <TextBlock Text="Allow online requests (Privacy consent)" FontSize="12.5" FontWeight="Medium"
+                                    <TextBlock Text="{DynamicResource Str_Settings_OnlineConsentTitle}" FontSize="12.5" FontWeight="Medium"
                                                Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Required once before Relay sends selected messages to Fast Online. Turn off anytime for strict offline-only mode."
+                                    <TextBlock Text="{DynamicResource Str_Settings_OnlineConsentDesc}"
                                                TextWrapping="Wrap" FontSize="11.5" Margin="0,2,0,0"
                                                Foreground="{DynamicResource TextSecondaryBrush}"/>
                                 </StackPanel>
@@ -469,23 +495,27 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,14,0">
-                                <TextBlock Text="Offline MarianMT (ONNX Runtime)" FontSize="13" FontWeight="SemiBold"
+                                <TextBlock Text="{DynamicResource Str_Settings_LocalOnnxTitle}" FontSize="13" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock Text="Free local neural translation with INT8 LM-head acceleration (~300–500 ms). Models auto-unload on idle to keep background RAM minimal."
+                                <TextBlock Text="{DynamicResource Str_Settings_LocalOnnxDesc}"
                                            TextWrapping="Wrap" FontSize="12" Margin="0,3,0,0"
                                            Foreground="{DynamicResource TextSecondaryBrush}"/>
                             </StackPanel>
                             <Button Grid.Column="1" Style="{StaticResource RelayButton}"
-                                    Content="Unload RAM" Command="{Binding UnloadLocalModelsCommand}"
+                                    Content="{DynamicResource Str_Settings_UnloadRam}" Command="{Binding UnloadLocalModelsCommand}"
                                     Padding="10,6" VerticalAlignment="Center"/>
                         </Grid>
 
-                        <TextBlock FontFamily="{StaticResource AppMonoFont}" FontSize="11"
-                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,10"
-                                   TextTrimming="CharacterEllipsis">
-                            <Run Text="Models folder: "/>
-                            <Run Text="{Binding LocalModelsDirectory, Mode=OneWay}"/>
-                        </TextBlock>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{DynamicResource Str_Settings_ModelsFolder}" FontFamily="{StaticResource AppMonoFont}" FontSize="11"
+                                       Foreground="{DynamicResource TextMutedBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding LocalModelsDirectory, Mode=OneWay}" FontFamily="{StaticResource AppMonoFont}" FontSize="11"
+                                       Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
 
                         <!-- Scrollable Verified Language Packs List -->
                         <Border Background="{DynamicResource InputBgBrush}"
@@ -544,19 +574,19 @@
                                                         <Border CornerRadius="{DynamicResource BadgeRadius}" Padding="8,3" Margin="0,0,8,0"
                                                                 Background="{DynamicResource SuccessTintBrush}"
                                                                 Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
-                                                            <TextBlock Text="Installed" FontSize="11" FontWeight="SemiBold"
+                                                            <TextBlock Text="{DynamicResource Str_Settings_Installed}" FontSize="11" FontWeight="SemiBold"
                                                                        Foreground="{DynamicResource SuccessBrush}"/>
                                                         </Border>
 
-                                                        <Button Style="{StaticResource RelayButton}" Content="Download" Padding="10,4.5"
+                                                        <Button Style="{StaticResource RelayButton}" Content="{DynamicResource Str_Settings_Download}" Padding="10,4.5"
                                                                 Click="DownloadModel_Click"
                                                                 Visibility="{Binding CanDownload, Converter={StaticResource BoolToVis}}"/>
 
-                                                        <Button Style="{StaticResource RelayGhostButton}" Content="Cancel" Padding="9,4.5"
+                                                        <Button Style="{StaticResource RelayGhostButton}" Content="{DynamicResource Str_Settings_Cancel}" Padding="9,4.5"
                                                                 Click="CancelModelDownload_Click"
                                                                 Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}"/>
 
-                                                        <Button Style="{StaticResource RelayGhostButton}" ToolTip="Delete model" Padding="7,5"
+                                                        <Button Style="{StaticResource RelayGhostButton}" ToolTip="{DynamicResource Str_Settings_DeleteModelTip}" Padding="7,5"
                                                                 Click="DeleteModel_Click"
                                                                 Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
                                                             <Path Data="{StaticResource IconTrash}" Width="13" Height="13" Stretch="Uniform"
@@ -605,7 +635,7 @@
 
                         <!-- Gemini Model Selector -->
                         <StackPanel Margin="0,0,0,12" Visibility="{Binding IsGeminiProviderSelected, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="Gemini model (Interactions API v1)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_GeminiModel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                             <ComboBox Style="{StaticResource RelayComboBox}" ItemsSource="{Binding GeminiModels}"
                                       SelectedItem="{Binding SelectedGeminiModel, Mode=TwoWay}" MaxWidth="320" HorizontalAlignment="Left"/>
                         </StackPanel>
@@ -618,12 +648,12 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="OpenAI model" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource Str_Settings_OpenAiModel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                                 <ComboBox Style="{StaticResource RelayComboBox}" ItemsSource="{Binding OpenAiModels}"
                                           SelectedItem="{Binding SelectedOpenAiModel, Mode=TwoWay}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="API Base URL" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock Text="{DynamicResource Str_Settings_ApiBaseUrl}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                                 <TextBox Style="{StaticResource RelayTextBox}" Text="{Binding OpenAiBaseUrl, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"/>
                             </StackPanel>
                         </Grid>
@@ -633,15 +663,15 @@
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource RelayToggleSwitch}"
                                       IsChecked="{Binding DeepLUseProEndpoint, Mode=TwoWay}"/>
                             <StackPanel>
-                                <TextBlock Text="Use DeepL Pro endpoint (api.deepl.com)" FontSize="12.5" FontWeight="Medium"
+                                <TextBlock Text="{DynamicResource Str_Settings_DeepLPro}" FontSize="12.5" FontWeight="Medium"
                                            Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock Text="Keys ending in :fx automatically route to DeepL Free API." FontSize="11.5"
+                                <TextBlock Text="{DynamicResource Str_Settings_DeepLProDesc}" FontSize="11.5"
                                            Foreground="{DynamicResource TextMutedBrush}"/>
                             </StackPanel>
                         </DockPanel>
 
                         <!-- Secure API Key Input -->
-                        <TextBlock Text="API key (stored encrypted, never written to settings.json)" FontSize="12"
+                        <TextBlock Text="{DynamicResource Str_Settings_ApiKeyLabel}" FontSize="12"
                                    Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -652,11 +682,11 @@
                             </Grid.ColumnDefinitions>
 
                             <PasswordBox x:Name="ApiKeyPasswordBox" Grid.Column="0" Style="{StaticResource RelayPasswordBox}"/>
-                            <Button Grid.Column="1" Style="{StaticResource RelayPrimaryButton}" Content="Save key"
+                            <Button Grid.Column="1" Style="{StaticResource RelayPrimaryButton}" Content="{DynamicResource Str_Settings_SaveKey}"
                                     Click="SaveApiKey_Click" Margin="8,0,0,0"/>
-                            <Button Grid.Column="2" Style="{StaticResource RelayButton}" Content="Test"
+                            <Button Grid.Column="2" Style="{StaticResource RelayButton}" Content="{DynamicResource Str_Settings_Test}"
                                     Command="{Binding TestProviderConnectionCommand}" Margin="8,0,0,0"/>
-                            <Button Grid.Column="3" Style="{StaticResource RelayDangerButton}" Content="Clear"
+                            <Button Grid.Column="3" Style="{StaticResource RelayDangerButton}" Content="{DynamicResource Str_Settings_Clear}"
                                     Click="ClearApiKey_Click" Margin="8,0,0,0"/>
                         </Grid>
 
@@ -667,11 +697,11 @@
                 </StackPanel>
             </Border>
 
-            <!-- SECTION 2: HOTKEYS -->
+            <!-- SECTION 3: HOTKEYS -->
             <DockPanel Margin="2,0,0,8">
                 <Button DockPanel.Dock="Right" Style="{StaticResource RelayGhostButton}"
-                        Content="Reset defaults" Command="{Binding ResetHotkeysCommand}" Padding="8,3"/>
-                <TextBlock Text="Keyboard shortcuts" FontSize="13.5" FontWeight="SemiBold"
+                        Content="{DynamicResource Str_Settings_ResetDefaults}" Command="{Binding ResetHotkeysCommand}" Padding="8,3"/>
+                <TextBlock Text="{DynamicResource Str_Settings_SecShortcuts}" FontSize="13.5" FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
             </DockPanel>
 
@@ -693,7 +723,7 @@
                                     <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Medium"
                                                    Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="{Binding Description}" FontSize="11.5" Margin="0,2,0,0"
+                                        <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="11.5" Margin="0,2,0,0"
                                                    Foreground="{DynamicResource TextSecondaryBrush}"/>
                                         <TextBlock Text="{Binding StatusMessage}" FontSize="11" Margin="0,3,0,0"
                                                    Foreground="{DynamicResource DangerBrush}"
@@ -704,7 +734,7 @@
                                         <Border CornerRadius="{DynamicResource BadgeRadius}" Padding="7,2" Margin="0,0,10,0"
                                                 Background="{DynamicResource DangerTintBrush}"
                                                 Visibility="{Binding HasConflict, Converter={StaticResource BoolToVis}}">
-                                            <TextBlock Text="Conflict" FontSize="10.5" FontWeight="SemiBold"
+                                            <TextBlock Text="{DynamicResource Str_Settings_Conflict}" FontSize="10.5" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource DangerBrush}"/>
                                         </Border>
 
@@ -724,8 +754,8 @@
                 </ItemsControl>
             </Border>
 
-            <!-- SECTION 3: BEHAVIOR & WINDOW -->
-            <TextBlock Text="Window &amp; behavior" FontSize="13.5" FontWeight="SemiBold"
+            <!-- SECTION 4: BEHAVIOR & WINDOW -->
+            <TextBlock Text="{DynamicResource Str_Settings_SecBehavior}" FontSize="13.5" FontWeight="SemiBold"
                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,0,0,8"/>
 
             <Border Background="{DynamicResource SurfaceBgBrush}"
@@ -741,20 +771,20 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                            <TextBlock Text="Window material" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Native Windows 11 Mica or Acrylic backdrop with solid fallback."
+                            <TextBlock Text="{DynamicResource Str_Settings_WindowMaterial}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_WindowMaterialDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <Border Grid.Column="1" Background="{DynamicResource ControlBgBrush}"
                                 BorderBrush="{DynamicResource BorderHairlineBrush}" BorderThickness="1"
                                 CornerRadius="{DynamicResource ControlRadius}" Padding="3">
-                            <UniformGrid Rows="1" Columns="3" Width="220">
+                            <UniformGrid Rows="1" Columns="3" Width="228">
                                 <RadioButton GroupName="BackdropGroup" Content="Mica" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding BackdropMode, Converter={StaticResource EnumEquals}, ConverterParameter=Mica}"/>
                                 <RadioButton GroupName="BackdropGroup" Content="Acrylic" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding BackdropMode, Converter={StaticResource EnumEquals}, ConverterParameter=Acrylic}"/>
-                                <RadioButton GroupName="BackdropGroup" Content="Solid" Style="{StaticResource RelaySegmentRadio}"
+                                <RadioButton GroupName="BackdropGroup" Content="{DynamicResource Str_Settings_BackdropSolid}" Style="{StaticResource RelaySegmentRadio}"
                                              IsChecked="{Binding BackdropMode, Converter={StaticResource EnumEquals}, ConverterParameter=Solid}"/>
                             </UniformGrid>
                         </Border>
@@ -769,13 +799,13 @@
                             <ColumnDefinition Width="220"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Live Translation pause delay" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource Str_Settings_LiveDelay}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 <TextBlock Text="{Binding LiveDebounceLabel}" FontFamily="{StaticResource AppMonoFont}"
                                            FontSize="12" FontWeight="SemiBold" Margin="10,0,0,0"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                            </StackPanel>
-                            <TextBlock Text="Wait time after typing stops before requesting a live preview."
+                            </WrapPanel>
+                            <TextBlock Text="{DynamicResource Str_Settings_LiveDelayDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
@@ -793,8 +823,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Smart Language Detection (auto-flip per message)" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Detects every message's language automatically and flips target to your native language when reading incoming foreign messages — no manual swap needed."
+                            <TextBlock Text="{DynamicResource Str_Settings_SmartDetect}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_SmartDetectDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding SmartLanguageDetection, Mode=TwoWay}"/>
@@ -809,8 +839,8 @@
                             <ColumnDefinition Width="200"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
-                            <TextBlock Text="Native language (for incoming messages)" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Smart Detection translates incoming messages written in your target language into this language."
+                            <TextBlock Text="{DynamicResource Str_Settings_NativeLang}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_NativeLangDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <ComboBox Grid.Column="1" Style="{StaticResource RelayComboBox}"
@@ -828,8 +858,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Game Mode auto-detection" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Automatically pauses background UIA polling and trims/unloads ONNX RAM after 15 s whenever a PC game (Roblox, CS2, Minecraft, Valorant, etc.) is focused."
+                            <TextBlock Text="{DynamicResource Str_Settings_GameModeAuto}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_GameModeAutoDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding GameModeAutoDetect, Mode=TwoWay}"/>
@@ -844,8 +874,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Use Fast Online (0 MB model RAM) during Game Mode" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Keeps total Relay RAM under ~40 MB while gaming by routing translations through Fast Online (requires enabling Privacy cloud consent below)."
+                            <TextBlock Text="{DynamicResource Str_Settings_GameModeFastOnline}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_GameModeFastOnlineDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding GameModePreferFastOnline, Mode=TwoWay}"/>
@@ -861,12 +891,12 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                             <WrapPanel Orientation="Horizontal">
-                                <TextBlock Text="Auto-unload local ONNX RAM after idle" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="{DynamicResource Str_Settings_IdleUnload}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 <TextBlock Text="{Binding LocalModelIdleUnloadLabel}" FontFamily="{StaticResource AppMonoFont}"
                                            FontSize="12" FontWeight="SemiBold" Margin="10,0,0,0"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             </WrapPanel>
-                            <TextBlock Text="Automatically frees ~300 MB of local neural weights back to ~25 MB when you stop translating."
+                            <TextBlock Text="{DynamicResource Str_Settings_IdleUnloadDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <Slider Grid.Column="1" Style="{StaticResource RelaySlider}"
@@ -876,15 +906,15 @@
 
                     <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
 
-                    <!-- Slang & Abbreviation Expansion -->
+                    <!-- US Slang Output -->
                     <Grid Margin="18,14">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Output English in American slang &amp; abbreviations" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Converts RU → EN translations directly into US chat shorthand (wyd, rn, idk, tbh, ngl, brb, thx, btw, lmk, rdy, tmrw, u, ur, gonna, hop on)."
+                            <TextBlock Text="{DynamicResource Str_Settings_UsSlangOutput}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_UsSlangOutputDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding UseEnglishSlangOutput, Mode=TwoWay}"/>
@@ -892,96 +922,6 @@
 
                     <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
 
-                    <!-- Smart Language Detection & Native Language -->
-                    <Grid Margin="18,14">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Smart Language Detection (auto-flip per message)" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Detects every message's language automatically and flips target to your native language when reading incoming foreign messages — no manual swap needed."
-                                       TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
-                        <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding SmartLanguageDetection, Mode=TwoWay}"/>
-                    </Grid>
-
-                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
-
-                    <!-- Native Language for Smart Detection -->
-                    <Grid Margin="18,14">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="200"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
-                            <TextBlock Text="Native language (for incoming messages)" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Smart Detection translates incoming messages written in your target language into this language."
-                                       TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
-                        <ComboBox Grid.Column="1" Style="{StaticResource RelayComboBox}"
-                                  ItemsSource="{Binding TargetLanguages}"
-                                  SelectedItem="{Binding SelectedNativeLanguage, Mode=TwoWay}"
-                                  DisplayMemberPath="DisplayName"/>
-                    </Grid>
-
-                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
-
-                    <!-- Game Mode Auto-Detect -->
-                    <Grid Margin="18,14">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Game Mode auto-detection" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Automatically pauses background UIA polling and trims/unloads ONNX RAM after 15 s whenever a PC game (Roblox, CS2, Minecraft, Valorant, etc.) is focused."
-                                       TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
-                        <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding GameModeAutoDetect, Mode=TwoWay}"/>
-                    </Grid>
-
-                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
-
-                    <!-- Game Mode Prefer Fast Online -->
-                    <Grid Margin="18,14">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Use Fast Online (0 MB model RAM) during Game Mode" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Keeps total Relay RAM under ~40 MB while gaming by routing translations through Fast Online (requires enabling Privacy cloud consent below)."
-                                       TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
-                        <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding GameModePreferFastOnline, Mode=TwoWay}"/>
-                    </Grid>
-
-                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
-
-                    <!-- Idle ONNX Auto-Unload Timer -->
-                    <Grid Margin="18,14">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="200"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                            <WrapPanel Orientation="Horizontal">
-                                <TextBlock Text="Auto-unload local ONNX RAM after idle" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock Text="{Binding LocalModelIdleUnloadLabel}" FontFamily="{StaticResource AppMonoFont}"
-                                           FontSize="12" FontWeight="SemiBold" Margin="10,0,0,0"
-                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                            </WrapPanel>
-                            <TextBlock Text="Automatically frees ~300 MB of local neural weights back to ~25 MB when you stop translating."
-                                       TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
-                        <Slider Grid.Column="1" Style="{StaticResource RelaySlider}"
-                                Minimum="15" Maximum="300" TickFrequency="15" IsSnapToTickEnabled="True"
-                                Value="{Binding LocalModelIdleUnloadSeconds, Mode=TwoWay}"/>
-                    </Grid>
-
-                    <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="18,0"/>
-
                     <!-- Slang & Abbreviation Expansion -->
                     <Grid Margin="18,14">
                         <Grid.ColumnDefinitions>
@@ -989,8 +929,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Translate American &amp; chat slang / abbreviations" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Decodes texting shorthand and slang (wyd, rn, ngl, tbh, fr fr, no cap, cooked, lowkey, sus, brb, gg, хз, го) for accurate meaning (skipped in Literal mode)."
+                            <TextBlock Text="{DynamicResource Str_Settings_DecodeSlang}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_DecodeSlangDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding ExpandSlangAndAbbreviations, Mode=TwoWay}"/>
@@ -1005,8 +945,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Position floating overlay near active input" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Automatically anchors beside the input field or caret and clamps within multi-monitor bounds."
+                            <TextBlock Text="{DynamicResource Str_Settings_AutoPosition}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_AutoPositionDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
@@ -1022,8 +962,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Start Relay with Windows" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Launches minimized to the system tray on sign-in."
+                            <TextBlock Text="{DynamicResource Str_Settings_Autostart}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_AutostartDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
@@ -1039,8 +979,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Keep running in system tray on close" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Closing the window hides it to the tray while keeping shortcuts active."
+                            <TextBlock Text="{DynamicResource Str_Settings_MinimizeTray}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_MinimizeTrayDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
@@ -1049,8 +989,8 @@
                 </StackPanel>
             </Border>
 
-            <!-- SECTION 4: PRIVACY & SECURITY -->
-            <TextBlock Text="Privacy &amp; security" FontSize="13.5" FontWeight="SemiBold"
+            <!-- SECTION 5: PRIVACY & SECURITY -->
+            <TextBlock Text="{DynamicResource Str_Settings_SecPrivacy}" FontSize="13.5" FontWeight="SemiBold"
                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,0,0,8"/>
 
             <Border Background="{DynamicResource SurfaceBgBrush}"
@@ -1064,8 +1004,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Allow cloud translation providers" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Required before Relay sends text to Gemini, OpenAI, DeepL, or Google Cloud. Leave off for strict offline-only mode."
+                            <TextBlock Text="{DynamicResource Str_Settings_AllowCloud}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_AllowCloudDesc}"
                                        TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
                         <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding AllowCloudProviders, Mode=TwoWay}"/>
@@ -1079,8 +1019,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Exclude password and sensitive input fields" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Skips password boxes, PIN prompts, OTP fields, and security controls automatically."
+                            <TextBlock Text="{DynamicResource Str_Settings_IgnorePasswords}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_IgnorePasswordsDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
@@ -1095,8 +1035,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Restore clipboard after translation shortcuts" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Preserves your previous clipboard contents after Alt+T or Alt+G."
+                            <TextBlock Text="{DynamicResource Str_Settings_RestoreClipboard}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_RestoreClipboardDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
@@ -1111,8 +1051,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="Store translation history" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="Off by default. Relay keeps only a volatile in-memory LRU cache that clears on exit."
+                            <TextBlock Text="{DynamicResource Str_Settings_StoreHistory}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Str_Settings_StoreHistoryDesc}"
                                        TextWrapping="Wrap" FontSize="11.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
@@ -1127,15 +1067,10 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                            <TextBlock Text="In-memory translation cache" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}">
-                                <Run Text="Currently holding "/>
-                                <Run Text="{Binding CacheEntries, Mode=OneWay}"/>
-                                <Run Text=" recent translations in RAM · Credentials stored in "/>
-                                <Run Text="{Binding SecretStorageBackendName, Mode=OneWay}"/>
-                            </TextBlock>
+                            <TextBlock Text="{DynamicResource Str_Settings_MemoryCache}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding CacheStatusSummary}" TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </StackPanel>
-                        <Button Grid.Column="1" Style="{StaticResource RelayButton}" Content="Clear cache"
+                        <Button Grid.Column="1" Style="{StaticResource RelayButton}" Content="{DynamicResource Str_Settings_ClearCache}"
                                 Command="{Binding ClearCacheCommand}"/>
                     </Grid>
                 </StackPanel>

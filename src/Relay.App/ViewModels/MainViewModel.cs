@@ -54,12 +54,13 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private string _translatorMeta = string.Empty;
     private string _translatorError = string.Empty;
     private string _translatorStyleNote = string.Empty;
+    private TranslationResult? _lastWorkspaceResult;
     private bool _isManualTranslating;
     private bool _translatorJustCopied;
     private bool _autoTranslateInWorkspace = true;
 
     // Engine status & telemetry
-    private string _activeEngineStatusText = "Checking engine...";
+    private string _activeEngineStatusText = LocalizationManager.Pick("Checking engine...", "Проверка движка...");
     private bool _activeEngineReady;
     private double _workingSetMb;
     private double _privateMemoryMb;
@@ -72,12 +73,15 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private bool _isTestingProvider;
     private bool _hasSavedKeyForSelectedProvider;
 
+    private IReadOnlyList<LanguageInfo> _sourceLanguages = LanguageCatalog.All.ToArray();
+    private IReadOnlyList<LanguageInfo> _targetLanguages = LanguageCatalog.TargetLanguages.ToArray();
+
     public RelaySettings Settings => _settings;
     public FloatingOverlayViewModel Overlay { get; } = new();
     public QuickTranslateViewModel QuickTranslate { get; } = new();
 
-    public IReadOnlyList<LanguageInfo> SourceLanguages => LanguageCatalog.All;
-    public IReadOnlyList<LanguageInfo> TargetLanguages => LanguageCatalog.TargetLanguages;
+    public IReadOnlyList<LanguageInfo> SourceLanguages => _sourceLanguages;
+    public IReadOnlyList<LanguageInfo> TargetLanguages => _targetLanguages;
     public IReadOnlyList<TranslationStyleInfo> Styles => TranslationStyleCatalog.All;
     public IReadOnlyList<string> GeminiModels => GeminiTranslationProvider.SupportedModels;
     public IReadOnlyList<string> OpenAiModels => OpenAiTranslationProvider.SupportedModels;
@@ -139,9 +143,28 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
     }
 
+    public AppUiLanguage UiLanguage
+    {
+        get => _settings.UiLanguage;
+        set
+        {
+            if (_settings.UiLanguage == value) return;
+            _settings.UiLanguage = value;
+            LocalizationManager.ApplyLanguage(value);
+            SaveSettings();
+            RefreshAllLocalizedProperties();
+        }
+    }
+
+    public string UiLanguageBadge => UiLanguage == AppUiLanguage.Russian ? "RU" : "EN";
+
     public string GlobalStatusBadge => !IsEnabled
-        ? "Paused"
-        : (_isGameModeActive ? "Game Mode" : (LiveTranslationEnabled ? "Live Active" : "Ready"));
+        ? LocalizationManager.Pick("Paused", "Пауза")
+        : (_isGameModeActive
+            ? LocalizationManager.Pick("Game Mode", "Игровой режим")
+            : (LiveTranslationEnabled
+                ? LocalizationManager.Pick("Live Active", "Live активен")
+                : LocalizationManager.Pick("Ready", "Готов")));
 
     public bool IsGameModeActive
     {
@@ -157,8 +180,10 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     }
 
     public string GameModeStatusBadge => !IsGameModeActive
-        ? "Off"
-        : (string.IsNullOrWhiteSpace(_activeGameName) ? "Active" : $"Active · {_activeGameName}");
+        ? LocalizationManager.Pick("Off", "Выкл")
+        : (string.IsNullOrWhiteSpace(_activeGameName)
+            ? LocalizationManager.Pick("Active", "Активен")
+            : $"{LocalizationManager.Pick("Active", "Активен")} · {_activeGameName}");
 
     public LanguageInfo SelectedSourceLanguage
     {
@@ -204,19 +229,21 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
     }
 
-    public string SelectedStyleDescription => TranslationStyleCatalog.Get(SelectedStyle).ShortDescription;
+    public string SelectedStyleDescription => LocalizationManager.StyleDescription(SelectedStyle);
     public string SelectedStyleExample => SelectedStyle switch
     {
         TranslationStyle.Gaming => "«го в роблокс, кста спс» → \"let's play Roblox, btw thanks\"",
         TranslationStyle.Casual => "«wyd rn? no cap» → \"что делаешь прямо сейчас? серьёзно\"",
         TranslationStyle.Professional => "«lmk when u rdy» → \"Please let me know once you are ready.\"",
-        TranslationStyle.Literal => "Direct word-for-word rendering without slang rewriting.",
+        TranslationStyle.Literal => LocalizationManager.Pick(
+            "Direct word-for-word rendering without slang rewriting.",
+            "Дословный перевод без замены сленга и вольной переформулировки."),
         _ => "«Привет, во что сегодня будем играть?» → \"Hey, what are we playing today?\""
     };
 
     public string ActiveRouteBadge => UseEnglishSlangOutput && _settings.TargetLanguageCode.Equals("en", StringComparison.OrdinalIgnoreCase)
-        ? $"{SelectedSourceLanguage.ShortLabel} → {SelectedTargetLanguage.ShortLabel} · {SelectedStyle} · US Slang"
-        : $"{SelectedSourceLanguage.ShortLabel} → {SelectedTargetLanguage.ShortLabel} · {SelectedStyle}";
+        ? $"{SelectedSourceLanguage.ShortLabel} → {SelectedTargetLanguage.ShortLabel} · {LocalizationManager.StyleName(SelectedStyle)} · {LocalizationManager.Pick("US Slang", "US-сленг")}"
+        : $"{SelectedSourceLanguage.ShortLabel} → {SelectedTargetLanguage.ShortLabel} · {LocalizationManager.StyleName(SelectedStyle)}";
     public bool HasLoadedOnnxSessions => LoadedOnnxSessions > 0;
 
     public TranslationProviderKind ActiveProvider
@@ -243,16 +270,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
     }
 
-    public string ActiveProviderDisplayName => ActiveProvider switch
-    {
-        TranslationProviderKind.LocalMarianOnnx => "Local MarianMT (ONNX)",
-        TranslationProviderKind.MyMemoryFreeOnline => "Fast Online (Free)",
-        TranslationProviderKind.Gemini => "Gemini API",
-        TranslationProviderKind.OpenAi => "OpenAI API",
-        TranslationProviderKind.DeepL => "DeepL API",
-        TranslationProviderKind.GoogleCloud => "Google Cloud Translation",
-        _ => ActiveProvider.ToString()
-    };
+    public string ActiveProviderDisplayName => LocalizationManager.ProviderDisplayName(ActiveProvider);
 
     public bool IsLocalProviderSelected => ActiveProvider == TranslationProviderKind.LocalMarianOnnx;
     public bool IsFastOnlineProviderSelected => ActiveProvider == TranslationProviderKind.MyMemoryFreeOnline;
@@ -364,7 +382,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
     }
 
-    public string LiveDebounceLabel => $"{LiveTranslationDebounceMs} ms";
+    public string LiveDebounceLabel => $"{LiveTranslationDebounceMs} {LocalizationManager.Pick("ms", "мс")}";
 
     public bool AutoPositionOverlayNearInput
     {
@@ -479,8 +497,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     }
 
     public string LocalModelIdleUnloadLabel => LocalModelIdleUnloadSeconds >= 60
-        ? $"{LocalModelIdleUnloadSeconds / 60}m {(LocalModelIdleUnloadSeconds % 60 > 0 ? $"{LocalModelIdleUnloadSeconds % 60}s" : "")}".Trim()
-        : $"{LocalModelIdleUnloadSeconds} s";
+        ? $"{LocalModelIdleUnloadSeconds / 60}{LocalizationManager.Pick("m", "м")} {(LocalModelIdleUnloadSeconds % 60 > 0 ? $"{LocalModelIdleUnloadSeconds % 60}{LocalizationManager.Pick("s", "с")}" : "")}".Trim()
+        : $"{LocalModelIdleUnloadSeconds} {LocalizationManager.Pick("s", "с")}";
 
     public bool StartWithWindows
     {
@@ -549,6 +567,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 if (string.IsNullOrWhiteSpace(value))
                 {
                     _orchestrator.CancelChannel(TranslationChannel.ManualTranslator);
+                    _lastWorkspaceResult = null;
                     TranslatorOutput = string.Empty;
                     TranslatorError = string.Empty;
                     TranslatorDetectedBadge = string.Empty;
@@ -563,7 +582,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
     }
 
-    public string TranslatorCharCount => $"{_translatorInput.Length} chars";
+    public string TranslatorCharCount => $"{_translatorInput.Length} {LocalizationManager.Pick("chars", "симв.")}";
     public string TranslatorOutput { get => _translatorOutput; set => SetProperty(ref _translatorOutput, value); }
     public string TranslatorDetectedBadge { get => _translatorDetectedBadge; set => SetProperty(ref _translatorDetectedBadge, value); }
     public string TranslatorMeta { get => _translatorMeta; set => SetProperty(ref _translatorMeta, value); }
@@ -576,7 +595,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         get => _translatorJustCopied;
         set { if (SetProperty(ref _translatorJustCopied, value)) OnPropertyChanged(nameof(TranslatorCopyLabel)); }
     }
-    public string TranslatorCopyLabel => TranslatorJustCopied ? "Copied" : "Copy result";
+    public string TranslatorCopyLabel => TranslatorJustCopied
+        ? LocalizationManager.Pick("Copied", "Скопировано")
+        : LocalizationManager.Pick("Copy result", "Копировать");
 
     // --- Engine & Telemetry ---
     public string ActiveEngineStatusText { get => _activeEngineStatusText; set => SetProperty(ref _activeEngineStatusText, value); }
@@ -584,8 +605,22 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public double WorkingSetMb { get => _workingSetMb; set { if (SetProperty(ref _workingSetMb, value)) OnPropertyChanged(nameof(TelemetrySummary)); } }
     public double PrivateMemoryMb { get => _privateMemoryMb; set => SetProperty(ref _privateMemoryMb, value); }
     public double CpuPercent { get => _cpuPercent; set { if (SetProperty(ref _cpuPercent, value)) OnPropertyChanged(nameof(TelemetrySummary)); } }
-    public int CacheEntries { get => _cacheEntries; set { if (SetProperty(ref _cacheEntries, value)) OnPropertyChanged(nameof(CacheEntriesLabel)); } }
-    public string CacheEntriesLabel => CacheEntries == 1 ? "1 item" : $"{CacheEntries} items";
+    public int CacheEntries
+    {
+        get => _cacheEntries;
+        set
+        {
+            if (SetProperty(ref _cacheEntries, value))
+            {
+                OnPropertyChanged(nameof(CacheEntriesLabel));
+                OnPropertyChanged(nameof(CacheStatusSummary));
+            }
+        }
+    }
+    public string CacheEntriesLabel => LocalizationManager.FormatCacheCount(CacheEntries);
+    public string CacheStatusSummary => LocalizationManager.Pick(
+        $"Currently holding {CacheEntries} recent translations in RAM · Credentials stored in {SecretStorageBackendName}",
+        $"Сейчас в RAM хранится {CacheEntries} недавних переводов · Ключи хранятся в {SecretStorageBackendName}");
     public int LoadedOnnxSessions
     {
         get => _loadedOnnxSessions;
@@ -595,7 +630,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 OnPropertyChanged(nameof(HasLoadedOnnxSessions));
         }
     }
-    public string TelemetrySummary => string.Format(CultureInfo.InvariantCulture, "{0:0.0} MB RAM · {1:0.0}% CPU", WorkingSetMb, CpuPercent);
+    public string TelemetrySummary => string.Format(
+        CultureInfo.InvariantCulture,
+        LocalizationManager.Pick("{0:0.0} MB RAM · {1:0.0}% CPU", "{0:0.0} МБ RAM · {1:0.0}% CPU"),
+        WorkingSetMb,
+        CpuPercent);
 
     // --- Settings API Key ---
     public string ApiKeyStatusMessage { get => _apiKeyStatusMessage; set => SetProperty(ref _apiKeyStatusMessage, value); }
@@ -606,8 +645,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         set { if (SetProperty(ref _hasSavedKeyForSelectedProvider, value)) OnPropertyChanged(nameof(SavedKeyBadgeText)); }
     }
     public string SavedKeyBadgeText => HasSavedKeyForSelectedProvider
-        ? $"Stored securely in {SecretStorageBackendName}"
-        : "No key stored";
+        ? LocalizationManager.Pick($"Stored securely in {SecretStorageBackendName}", $"Защищённо хранится в {SecretStorageBackendName}")
+        : LocalizationManager.Pick("No key stored", "Ключ не сохранён");
 
     // --- Commands ---
     public RelayCommand SwapLanguagesCommand { get; }
@@ -615,6 +654,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public RelayCommand ClearWorkspaceCommand { get; }
     public RelayCommand CopyWorkspaceResultCommand { get; }
     public RelayCommand ToggleQuickThemeCommand { get; }
+    public RelayCommand ToggleUiLanguageCommand { get; }
     public RelayCommand NavigateToSettingsCommand { get; }
     public RelayCommand NavigateToTranslatorCommand { get; }
     public RelayCommand RefreshIntegrationsCommand { get; }
@@ -661,6 +701,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         CopyWorkspaceResultCommand = new RelayCommand(CopyWorkspaceResult);
         ToggleQuickThemeCommand = new RelayCommand(() =>
             ThemeMode = IsDarkThemeActive ? AppThemeMode.Light : AppThemeMode.Dark);
+        ToggleUiLanguageCommand = new RelayCommand(() =>
+            UiLanguage = UiLanguage == AppUiLanguage.Russian ? AppUiLanguage.English : AppUiLanguage.Russian);
         NavigateToSettingsCommand = new RelayCommand(() => ActiveSection = NavSection.Settings);
         NavigateToTranslatorCommand = new RelayCommand(() => ActiveSection = NavSection.Translator);
         RefreshIntegrationsCommand = new RelayCommand(RefreshRunningIntegrations);
@@ -791,13 +833,15 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         var trimmed = rawKey.Trim();
         if (string.IsNullOrEmpty(trimmed))
         {
-            ApiKeyStatusMessage = "Enter a valid API key before saving.";
+            ApiKeyStatusMessage = LocalizationManager.Pick("Enter a valid API key before saving.", "Введите корректный API-ключ перед сохранением.");
             return;
         }
 
         _secretStore.SetSecret(secretKey, trimmed);
         HasSavedKeyForSelectedProvider = true;
-        ApiKeyStatusMessage = $"Saved securely via {_secretStore.StorageBackendName}.";
+        ApiKeyStatusMessage = LocalizationManager.Pick(
+            $"Saved securely via {_secretStore.StorageBackendName}.",
+            $"Защищённо сохранено через {_secretStore.StorageBackendName}.");
         _ = RefreshEngineStatusAsync();
     }
 
@@ -808,7 +852,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
         _secretStore.DeleteSecret(secretKey);
         HasSavedKeyForSelectedProvider = false;
-        ApiKeyStatusMessage = "API key removed from secure storage.";
+        ApiKeyStatusMessage = LocalizationManager.Pick(
+            "API key removed from secure storage.",
+            "API-ключ удалён из защищённого хранилища.");
         _ = RefreshEngineStatusAsync();
     }
 
@@ -843,7 +889,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             await _dispatcher.InvokeAsync(() =>
             {
                 item.EndDownload();
-                item.DownloadStatus = "Cancelled";
+                item.DownloadStatus = LocalizationManager.Pick("Cancelled", "Отменено");
             });
         }
         catch (Exception ex)
@@ -851,7 +897,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             await _dispatcher.InvokeAsync(() =>
             {
                 item.EndDownload();
-                item.DownloadStatus = $"Failed: {ex.Message}";
+                item.DownloadStatus = $"{LocalizationManager.Pick("Failed", "Ошибка")}: {ex.Message}";
             });
         }
     }
@@ -893,8 +939,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         {
             // Smart swap when source is Auto: flip target between EN and RU (or detected language)
             var currentTarget = _settings.TargetLanguageCode;
-            var fallbackSource = !string.IsNullOrWhiteSpace(TranslatorDetectedBadge)
-                ? LanguageCatalog.FindOrDefault(TranslatorDetectedBadge.Split(' ')[0].ToLowerInvariant(), LanguageCatalog.FindOrDefault("ru"))
+            var fallbackSource = _lastWorkspaceResult != null
+                ? LanguageCatalog.FindOrDefault(_lastWorkspaceResult.DetectedSourceLanguage, LanguageCatalog.FindOrDefault("ru"))
                 : LanguageCatalog.FindOrDefault(currentTarget == "en" ? "ru" : "en");
 
             _settings.SourceLanguageCode = currentTarget;
@@ -971,12 +1017,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 UseEnglishSlangOutput: _settings.UseEnglishSlangOutput);
 
             var res = await _orchestrator.TranslateAsync(req, TranslationChannel.ManualTranslator, ct);
+            _lastWorkspaceResult = res;
             TranslatorOutput = res.TranslatedText;
-            TranslatorDetectedBadge = $"Detected {LanguageCatalog.FindOrDefault(res.DetectedSourceLanguage).EnglishName} → {res.TargetLanguage.ToUpperInvariant()}";
-            TranslatorMeta = res.FromCache
-                ? $"{res.ProviderName} · Cached"
-                : $"{res.ProviderName} · {res.LatencyMs} ms";
-            TranslatorStyleNote = res.StyleNote ?? string.Empty;
+            UpdateWorkspaceResultBadges(res);
             CacheEntries = _orchestrator.CacheEntryCount;
             LoadedOnnxSessions = _localProvider.LoadedSessionCount;
         }
@@ -1038,7 +1081,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private async Task TestProviderConnectionAsync()
     {
         IsTestingProvider = true;
-        ApiKeyStatusMessage = "Testing translation engine...";
+        ApiKeyStatusMessage = LocalizationManager.Pick("Testing translation engine...", "Проверка движка перевода...");
         try
         {
             var req = new TranslationRequest(
@@ -1050,7 +1093,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 "Connection Test");
 
             var res = await _orchestrator.TranslateAsync(req, TranslationChannel.ManualTranslator);
-            ApiKeyStatusMessage = $"Connected · \"{res.TranslatedText}\" ({res.LatencyMs} ms)";
+            ApiKeyStatusMessage = LocalizationManager.Pick(
+                $"Connected · \"{res.TranslatedText}\" ({res.LatencyMs} ms)",
+                $"Подключено · «{res.TranslatedText}» ({res.LatencyMs} мс)");
         }
         catch (Exception ex)
         {
@@ -1088,10 +1133,14 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         {
             LiveTranslationEnabled = !LiveTranslationEnabled;
             Overlay.ShowStatusNotice(
-                LiveTranslationEnabled ? "LIVE ON" : "LIVE OFF",
                 LiveTranslationEnabled
-                    ? "Live Translation active — pause briefly while typing to preview translations."
-                    : "Live Translation paused.");
+                    ? LocalizationManager.Pick("LIVE ON", "LIVE ВКЛ")
+                    : LocalizationManager.Pick("LIVE OFF", "LIVE ВЫКЛ"),
+                LiveTranslationEnabled
+                    ? LocalizationManager.Pick(
+                        "Live Translation active — pause briefly while typing to preview translations.",
+                        "Live-перевод включён — сделайте короткую паузу при наборе для предпросмотра.")
+                    : LocalizationManager.Pick("Live Translation paused.", "Live-перевод приостановлен."));
             ShowOverlayRequested?.Invoke(null);
             await Task.Delay(1800);
             if (Overlay.Mode == OverlayMode.StatusNotice)
@@ -1117,7 +1166,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             var selected = await _clipboardService.CaptureSelectedTextAsync(_settings.RestoreClipboardAfterAction);
             if (string.IsNullOrWhiteSpace(selected))
             {
-                Overlay.ShowStatusNotice("SELECT TEXT", "Highlight a message first, then press your translate shortcut.");
+                Overlay.ShowStatusNotice(
+                    LocalizationManager.Pick("SELECT TEXT", "ВЫДЕЛИТЕ ТЕКСТ"),
+                    LocalizationManager.Pick(
+                        "Highlight a message first, then press your translate shortcut.",
+                        "Сначала выделите сообщение, затем нажмите горячую клавишу перевода."));
                 ShowOverlayRequested?.Invoke(anchor);
                 return;
             }
@@ -1166,7 +1219,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
             if (string.IsNullOrWhiteSpace(selected))
             {
-                Overlay.ShowStatusNotice("TYPE OR SELECT", "Type in a chat box or highlight text, then press Alt+G to translate & replace.");
+                Overlay.ShowStatusNotice(
+                    LocalizationManager.Pick("TYPE OR SELECT", "ВВЕДИТЕ ТЕКСТ"),
+                    LocalizationManager.Pick(
+                        "Type in a chat box or highlight text, then press Alt+G to translate & replace.",
+                        "Введите сообщение в чате или выделите текст, затем нажмите Alt+G для замены."));
                 ShowOverlayRequested?.Invoke(anchor);
                 return;
             }
@@ -1400,7 +1457,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         if (await _clipboardService.UndoLastReplacementAsync(_settings.RestoreClipboardAfterAction))
         {
             Overlay.CanUndo = false;
-            Overlay.ShowStatusNotice("UNDONE", "Restored original text.");
+            Overlay.ShowStatusNotice(
+                LocalizationManager.Pick("UNDONE", "ОТМЕНЕНО"),
+                LocalizationManager.Pick("Restored original text.", "Исходный текст восстановлен."));
             await Task.Delay(1200);
             if (Overlay.Mode == OverlayMode.StatusNotice)
                 HideOverlayRequested?.Invoke();
@@ -1451,12 +1510,83 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private void InitializeHotkeys()
     {
         Hotkeys.Clear();
-        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.TranslateSelection, "Translate selection", "Translate highlighted incoming text in the floating overlay.", _settings.GetHotkey(HotkeyAction.TranslateSelection)));
-        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.TranslateAndReplaceSelection, "Translate & replace outgoing", "Translate and replace selected outgoing text or live preview without sending.", _settings.GetHotkey(HotkeyAction.TranslateAndReplaceSelection)));
-        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.OpenRelayWindow, "Open Relay window", "Show and focus Relay from anywhere.", _settings.GetHotkey(HotkeyAction.OpenRelayWindow)));
-        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.QuickTranslatePopup, "Quick Translate popup", "Open compact floating input bar without opening the main app.", _settings.GetHotkey(HotkeyAction.QuickTranslatePopup)));
-        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.ToggleLiveTranslation, "Toggle Live Translation", "Enable or pause real-time outgoing preview.", _settings.GetHotkey(HotkeyAction.ToggleLiveTranslation)));
-        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.DismissOverlay, "Dismiss overlay", "Close the floating translation overlay (active only while shown).", _settings.GetHotkey(HotkeyAction.DismissOverlay)));
+        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.TranslateSelection, _settings.GetHotkey(HotkeyAction.TranslateSelection)));
+        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.TranslateAndReplaceSelection, _settings.GetHotkey(HotkeyAction.TranslateAndReplaceSelection)));
+        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.OpenRelayWindow, _settings.GetHotkey(HotkeyAction.OpenRelayWindow)));
+        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.QuickTranslatePopup, _settings.GetHotkey(HotkeyAction.QuickTranslatePopup)));
+        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.ToggleLiveTranslation, _settings.GetHotkey(HotkeyAction.ToggleLiveTranslation)));
+        Hotkeys.Add(new HotkeyItemViewModel(HotkeyAction.DismissOverlay, _settings.GetHotkey(HotkeyAction.DismissOverlay)));
+    }
+
+    private void UpdateWorkspaceResultBadges(TranslationResult res)
+    {
+        var detectedName = LanguageCatalog.FindOrDefault(res.DetectedSourceLanguage).LocalizedName;
+        TranslatorDetectedBadge = $"{LocalizationManager.Pick("Detected", "Определён")} {detectedName} → {res.TargetLanguage.ToUpperInvariant()}";
+
+        var provider = LocalizationManager.ProviderDisplayName(res.ProviderKind);
+        if (res.ProviderName.Contains("Instant", StringComparison.OrdinalIgnoreCase))
+            provider = LocalizationManager.Pick("Local Instant", "Мгновенный словарь");
+
+        TranslatorMeta = res.FromCache
+            ? $"{provider} · {LocalizationManager.Pick("Cached", "Кэш")}"
+            : $"{provider} · {res.LatencyMs} {LocalizationManager.Pick("ms", "мс")}";
+
+        if (string.IsNullOrWhiteSpace(res.StyleNote))
+        {
+            TranslatorStyleNote = string.Empty;
+        }
+        else if (LocalizationManager.IsRussian)
+        {
+            TranslatorStyleNote = res.ProviderKind == TranslationProviderKind.LocalMarianOnnx
+                ? $"Локальный ONNX · для стиля «{LocalizationManager.StyleName(res.Style)}» используйте Gemini или OpenAI"
+                : $"Нейроперевод · для стиля «{LocalizationManager.StyleName(res.Style)}» используйте Gemini или OpenAI";
+        }
+        else
+        {
+            TranslatorStyleNote = res.StyleNote;
+        }
+    }
+
+    private void RefreshAllLocalizedProperties()
+    {
+        _sourceLanguages = LanguageCatalog.All.ToArray();
+        _targetLanguages = LanguageCatalog.TargetLanguages.ToArray();
+
+        OnPropertyChanged(nameof(UiLanguage));
+        OnPropertyChanged(nameof(UiLanguageBadge));
+        OnPropertyChanged(nameof(SourceLanguages));
+        OnPropertyChanged(nameof(TargetLanguages));
+        OnPropertyChanged(nameof(SelectedSourceLanguage));
+        OnPropertyChanged(nameof(SelectedTargetLanguage));
+        OnPropertyChanged(nameof(SelectedNativeLanguage));
+        OnPropertyChanged(nameof(GlobalStatusBadge));
+        OnPropertyChanged(nameof(GameModeStatusBadge));
+        OnPropertyChanged(nameof(SelectedStyleDescription));
+        OnPropertyChanged(nameof(SelectedStyleExample));
+        OnPropertyChanged(nameof(ActiveRouteBadge));
+        OnPropertyChanged(nameof(ActiveProviderDisplayName));
+        OnPropertyChanged(nameof(LiveDebounceLabel));
+        OnPropertyChanged(nameof(LocalModelIdleUnloadLabel));
+        OnPropertyChanged(nameof(TranslatorCharCount));
+        OnPropertyChanged(nameof(TranslatorCopyLabel));
+        OnPropertyChanged(nameof(CacheEntriesLabel));
+        OnPropertyChanged(nameof(CacheStatusSummary));
+        OnPropertyChanged(nameof(TelemetrySummary));
+        OnPropertyChanged(nameof(SavedKeyBadgeText));
+
+        if (_lastWorkspaceResult != null && !string.IsNullOrWhiteSpace(TranslatorOutput))
+            UpdateWorkspaceResultBadges(_lastWorkspaceResult);
+
+        foreach (var hotkey in Hotkeys)
+            hotkey.RefreshLocalization();
+        foreach (var integration in Integrations)
+            integration.RefreshLocalization();
+        foreach (var model in LocalModels)
+            model.RefreshLocalization();
+
+        Overlay.RefreshLocalization();
+        QuickTranslate.RefreshLocalization();
+        _ = RefreshEngineStatusAsync();
     }
 
     private void ApplyAndRegisterHotkeys()
@@ -1511,10 +1641,18 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         {
             var provider = _orchestrator.GetProvider(_settings.ActiveProvider);
             var status = await provider.GetStatusAsync();
+            var installedLocalCount = _modelManager.ListModels().Count(m => m.IsInstalled);
+            var formatted = LocalizationManager.FormatEngineStatus(
+                _settings.ActiveProvider,
+                status,
+                installedLocalCount,
+                _localProvider.LoadedSessionCount,
+                _settings.GeminiModel,
+                _settings.OpenAiModel);
             await _dispatcher.InvokeAsync(() =>
             {
                 ActiveEngineReady = status.IsReady;
-                ActiveEngineStatusText = status.StatusSummary;
+                ActiveEngineStatusText = formatted;
             });
         }
         catch (Exception ex)

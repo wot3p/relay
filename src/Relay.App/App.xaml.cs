@@ -97,6 +97,7 @@ public partial class App : Application
         var telemetry = new ProcessTelemetryService();
 
         ThemeManager.ApplyDesign(initialSettings.Design, initialSettings.Theme, initialSettings.Backdrop);
+        LocalizationManager.ApplyLanguage(initialSettings.UiLanguage);
 
         _mainViewModel = new MainViewModel(
             settingsStore,
@@ -128,6 +129,8 @@ public partial class App : Application
         // System tray icon & menu
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "relay.ico");
         _trayIcon = new TrayIconService(BuildTrayMenu(), iconPath);
+        _trayIcon.UpdateTooltip(LocalizationManager.Pick("Relay — Real-time Desktop Translator", "Relay — Переводчик реального времени"));
+        LocalizationManager.LanguageChanged += OnUiLanguageChanged;
         _trayIcon.OpenRequested += () => _mainWindow.RestoreAndFocus();
 
         MainWindow = _mainWindow;
@@ -154,45 +157,59 @@ public partial class App : Application
         }
     }
 
+    private void OnUiLanguageChanged()
+    {
+        _trayIcon?.UpdateTooltip(LocalizationManager.Pick(
+            "Relay — Real-time Desktop Translator",
+            "Relay — Переводчик реального времени"));
+    }
+
     private ContextMenu BuildTrayMenu()
     {
         var menu = new ContextMenu { Style = (Style)FindResource("RelayContextMenu") };
 
-        var openItem = new MenuItem { Header = "Open Relay", InputGestureText = "Alt+R" };
+        var openItem = new MenuItem { InputGestureText = "Alt+R" };
+        openItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Open");
         openItem.Click += (_, _) => _mainWindow?.RestoreAndFocus();
 
-        var quickItem = new MenuItem { Header = "Quick Translate", InputGestureText = "Alt+Q" };
+        var quickItem = new MenuItem { InputGestureText = "Alt+Q" };
+        quickItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Quick");
         quickItem.Click += (_, _) => _mainViewModel?.OpenQuickTranslateCommand.Execute(null);
 
-        var translatorItem = new MenuItem { Header = "Full Translator" };
+        var translatorItem = new MenuItem();
+        translatorItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Translator");
         translatorItem.Click += (_, _) =>
         {
             if (_mainViewModel != null) _mainViewModel.ActiveSection = NavSection.Translator;
             _mainWindow?.RestoreAndFocus();
         };
 
-        var liveItem = new MenuItem { Header = "Toggle Live Translation", InputGestureText = "Alt+L" };
+        var liveItem = new MenuItem { InputGestureText = "Alt+L" };
+        liveItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Live");
         liveItem.Click += (_, _) =>
         {
             if (_mainViewModel != null)
                 _mainViewModel.LiveTranslationEnabled = !_mainViewModel.LiveTranslationEnabled;
         };
 
-        var gameItem = new MenuItem { Header = "Toggle Game Mode" };
+        var gameItem = new MenuItem();
+        gameItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_GameMode");
         gameItem.Click += (_, _) =>
         {
             if (_mainViewModel != null)
                 _mainViewModel.GameModeManualEnabled = !_mainViewModel.GameModeManualEnabled;
         };
 
-        var pauseItem = new MenuItem { Header = "Pause / Resume Relay" };
+        var pauseItem = new MenuItem();
+        pauseItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Pause");
         pauseItem.Click += (_, _) =>
         {
             if (_mainViewModel != null)
                 _mainViewModel.IsEnabled = !_mainViewModel.IsEnabled;
         };
 
-        var exitItem = new MenuItem { Header = "Exit Relay" };
+        var exitItem = new MenuItem();
+        exitItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Tray_Exit");
         exitItem.Click += (_, _) => ExitApplication();
 
         menu.Items.Add(openItem);
@@ -228,6 +245,7 @@ public partial class App : Application
                 return;
 
             // Use Solid backdrop for deterministic offscreen bitmap rendering while keeping full styling
+            _mainViewModel.UiLanguage = AppUiLanguage.English;
             _mainViewModel.BackdropMode = BackdropStyle.Solid;
             _mainViewModel.ThemeMode = AppThemeMode.Dark;
             _mainWindow.Show();
@@ -387,6 +405,76 @@ public partial class App : Application
             await Task.Delay(220);
             SaveVisualPng(_mainWindow, Path.Combine(outDir, "17-narrow-settings-terminal.png"));
 
+            // 7. Full Russian UI visual audit (Obsidian 1040x680 + Overlay + Quick Translate + Narrow 860x560 Terminal)
+            _mainWindow.Width = 1040;
+            _mainWindow.Height = 680;
+            _mainViewModel.ActiveDesign = DesignPreset.Obsidian;
+            _mainViewModel.UiLanguage = AppUiLanguage.Russian;
+            await Task.Delay(260);
+
+            _mainViewModel.ActiveSection = NavSection.Overview;
+            await Task.Delay(240);
+            SaveVisualPng(_mainWindow, Path.Combine(outDir, "18-ru-overview-obsidian.png"));
+
+            _mainViewModel.ActiveSection = NavSection.Translator;
+            await Task.Delay(240);
+            SaveVisualPng(_mainWindow, Path.Combine(outDir, "19-ru-translator-obsidian.png"));
+
+            _mainViewModel.ActiveSection = NavSection.Integrations;
+            await Task.Delay(240);
+            SaveVisualPng(_mainWindow, Path.Combine(outDir, "20-ru-integrations-obsidian.png"));
+
+            _mainViewModel.ActiveSection = NavSection.Settings;
+            await Task.Delay(240);
+            SaveVisualPng(_mainWindow, Path.Combine(outDir, "21-ru-settings-obsidian.png"));
+
+            // Russian Overlay & Quick Translate
+            _mainViewModel.Overlay.ShowResult(
+                new TranslationResult(
+                    resultText,
+                    "ru",
+                    "en",
+                    TranslationStyle.Gaming,
+                    _mainViewModel.ActiveProviderDisplayName,
+                    _mainViewModel.ActiveProvider,
+                    warmMs),
+                OverlayMode.LiveOutgoing,
+                _mainViewModel.TranslatorInput,
+                canReplace: true,
+                canUndo: true);
+            _overlayWindow.ShowAtAnchor(null);
+            await Task.Delay(280);
+            SaveVisualPng(_overlayWindow, Path.Combine(outDir, "22-ru-overlay-obsidian.png"));
+            _overlayWindow.DismissAnimated();
+
+            _mainViewModel.QuickTranslate.ResetForSession("en", TranslationStyle.Gaming, true, "Discord");
+            _mainViewModel.QuickTranslate.SetPreviewForAudit(
+                "wyd rn? wanna hop on Roblox?",
+                new TranslationResult(
+                    "Что делаешь сейчас? Погнали в Roblox?",
+                    "en",
+                    "ru",
+                    TranslationStyle.Gaming,
+                    _mainViewModel.ActiveProviderDisplayName,
+                    TranslationProviderKind.LocalMarianOnnx,
+                    warmMs));
+            _quickTranslateWindow.OpenCenteredNearCursor();
+            await Task.Delay(240);
+            SaveVisualPng(_quickTranslateWindow, Path.Combine(outDir, "23-ru-quick-translate.png"));
+            _quickTranslateWindow.ClosePopup();
+
+            // Narrow 860x560 Terminal stress test in Russian
+            _mainViewModel.ActiveDesign = DesignPreset.Terminal;
+            _mainWindow.Width = 860;
+            _mainWindow.Height = 560;
+            _mainViewModel.ActiveSection = NavSection.Overview;
+            await Task.Delay(260);
+            SaveVisualPng(_mainWindow, Path.Combine(outDir, "24-ru-narrow-overview-terminal.png"));
+
+            _mainViewModel.ActiveSection = NavSection.Settings;
+            await Task.Delay(240);
+            SaveVisualPng(_mainWindow, Path.Combine(outDir, "25-ru-narrow-settings-terminal.png"));
+
             // Restore defaults cleanly
             _mainWindow.Width = 1040;
             _mainWindow.Height = 680;
@@ -433,6 +521,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        LocalizationManager.LanguageChanged -= OnUiLanguageChanged;
         _quickTranslateWindow?.Close();
         _trayIcon?.Dispose();
         _gameModeService?.Dispose();

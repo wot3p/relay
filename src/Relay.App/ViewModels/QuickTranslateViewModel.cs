@@ -1,3 +1,4 @@
+using Relay.App.Services;
 using Relay.Core.Models;
 
 namespace Relay.App.ViewModels;
@@ -14,6 +15,7 @@ public sealed class QuickTranslateViewModel : ViewModelBase
     private bool _useEnglishSlang;
     private bool _justCopied;
     private TranslationStyle _style = TranslationStyle.Natural;
+    private TranslationResult? _lastResult;
 
     public bool HasOutput => !string.IsNullOrWhiteSpace(OutputText);
     public bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
@@ -45,7 +47,9 @@ public sealed class QuickTranslateViewModel : ViewModelBase
     public string AppContextLabel { get => _appContextLabel; set { if (SetProperty(ref _appContextLabel, value)) OnPropertyChanged(nameof(HasAppContext)); } }
     public bool IsTranslating { get => _isTranslating; set => SetProperty(ref _isTranslating, value); }
     public bool JustCopied { get => _justCopied; set { if (SetProperty(ref _justCopied, value)) OnPropertyChanged(nameof(CopyLabel)); } }
-    public string CopyLabel => JustCopied ? "Copied" : "Copy (Enter)";
+    public string CopyLabel => JustCopied
+        ? LocalizationManager.Pick("Copied", "Скопировано")
+        : LocalizationManager.Pick("Copy (Enter)", "Копировать (Enter)");
 
     public bool UseEnglishSlang
     {
@@ -70,7 +74,23 @@ public sealed class QuickTranslateViewModel : ViewModelBase
         }
     }
 
-    public string StyleLabel => Style.ToString();
+    public string StyleLabel => LocalizationManager.StyleName(Style);
+
+    public void RefreshLocalization()
+    {
+        OnPropertyChanged(nameof(CopyLabel));
+        OnPropertyChanged(nameof(StyleLabel));
+        if (_lastResult != null)
+        {
+            MetaBadge = FormatMeta(_lastResult);
+        }
+        else
+        {
+            MetaBadge = LocalizationManager.Pick(
+                "Type or paste · Enter copies · Ctrl+Enter pastes",
+                "Введите текст · Enter копирует · Ctrl+Enter вставляет");
+        }
+    }
 
     public event Action<string>? InputChanged;
     public event Action? OptionsChanged;
@@ -112,12 +132,15 @@ public sealed class QuickTranslateViewModel : ViewModelBase
 
     public void ResetForSession(string targetLangCode, TranslationStyle style, bool useSlang, string appContextLabel)
     {
+        _lastResult = null;
         _inputText = string.Empty;
         OnPropertyChanged(nameof(InputText));
         OutputText = string.Empty;
         ErrorMessage = string.Empty;
-        RouteBadge = $"AUTO → {targetLangCode.ToUpperInvariant()}";
-        MetaBadge = "Type or paste · Enter copies · Ctrl+Enter pastes";
+        RouteBadge = $"{LocalizationManager.Pick("AUTO", "АВТО")} → {targetLangCode.ToUpperInvariant()}";
+        MetaBadge = LocalizationManager.Pick(
+            "Type or paste · Enter copies · Ctrl+Enter pastes",
+            "Введите текст · Enter копирует · Ctrl+Enter вставляет");
         AppContextLabel = appContextLabel;
         _style = style;
         OnPropertyChanged(nameof(Style));
@@ -137,12 +160,31 @@ public sealed class QuickTranslateViewModel : ViewModelBase
 
     public void SetResult(TranslationResult res)
     {
+        _lastResult = res;
         OutputText = res.TranslatedText;
         ErrorMessage = string.Empty;
         RouteBadge = $"{res.DetectedSourceLanguage.ToUpperInvariant()} → {res.TargetLanguage.ToUpperInvariant()}";
-        MetaBadge = res.FromCache
-            ? $"{res.ProviderName} · Cached"
-            : $"{res.ProviderName} · {res.LatencyMs} ms";
+        MetaBadge = FormatMeta(res);
         IsTranslating = false;
+    }
+
+    private static string FormatMeta(TranslationResult res)
+    {
+        var provider = res.ProviderName.Contains("Instant", StringComparison.OrdinalIgnoreCase)
+            ? LocalizationManager.Pick("Instant", "Словарь")
+            : res.ProviderKind switch
+            {
+                TranslationProviderKind.LocalMarianOnnx => "ONNX",
+                TranslationProviderKind.MyMemoryFreeOnline => LocalizationManager.Pick("Fast Online", "Онлайн"),
+                TranslationProviderKind.Gemini => "Gemini",
+                TranslationProviderKind.OpenAi => "OpenAI",
+                TranslationProviderKind.DeepL => "DeepL",
+                TranslationProviderKind.GoogleCloud => "Cloud",
+                _ => res.ProviderName
+            };
+
+        return res.FromCache
+            ? $"{provider} · {LocalizationManager.Pick("Cached", "Кэш")}"
+            : $"{provider} · {res.LatencyMs} {LocalizationManager.Pick("ms", "мс")}";
     }
 }

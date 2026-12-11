@@ -38,7 +38,7 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Width="7" Height="7" CornerRadius="{DynamicResource OverlayDotRadius}"
                                 Background="{DynamicResource AccentBrush}" Margin="0,0,7,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="Quick Translate" FontFamily="{DynamicResource ThemeDisplayFont}"
+                        <TextBlock Text="{DynamicResource Str_Quick_Title}" FontFamily="{DynamicResource ThemeDisplayFont}"
                                    FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                         <Border CornerRadius="{DynamicResource KeycapRadius}" Padding="6,1.5" Margin="8,0,0,0"
                                 Background="{DynamicResource ControlBgBrush}">
@@ -55,13 +55,13 @@
 
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Style="{StaticResource RelayGhostButton}" Command="{Binding CycleStyleCommand}"
-                                ToolTip="Click to switch style" Padding="6,3" Margin="0,0,3,0">
+                                ToolTip="{DynamicResource Str_Quick_StyleTip}" Padding="6,3" Margin="0,0,3,0">
                             <TextBlock Text="{Binding StyleLabel}" FontSize="10.5" FontWeight="Medium"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
                         </Button>
                         <Button Style="{StaticResource RelayGhostButton}" Command="{Binding ToggleSlangCommand}"
-                                ToolTip="Toggle American slang output" Padding="6,3" Margin="0,0,3,0">
-                            <TextBlock Text="US Slang" FontSize="10.5" FontWeight="SemiBold">
+                                ToolTip="{DynamicResource Str_Quick_SlangTip}" Padding="6,3" Margin="0,0,3,0">
+                            <TextBlock Text="{DynamicResource Str_Translator_UsSlang}" FontSize="10.5" FontWeight="SemiBold">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
@@ -75,7 +75,7 @@
                             </TextBlock>
                         </Button>
                         <Button Style="{StaticResource RelayGhostButton}" Command="{Binding DismissCommand}"
-                                ToolTip="Close (Esc)" Padding="5,4">
+                                ToolTip="{DynamicResource Str_Overlay_CloseEsc}" Padding="5,4">
                             <Path Data="{StaticResource IconClose}" Width="10" Height="10" Stretch="Uniform"
                                   Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.7"/>
                         </Button>
@@ -90,7 +90,7 @@
                              FontSize="13.5"
                              Padding="11,9"
                              AcceptsReturn="False"/>
-                    <TextBlock Text="Type in any language — Smart Detection routes automatically..."
+                    <TextBlock Text="{DynamicResource Str_Quick_Placeholder}"
                                FontSize="12.5" Margin="13,0,12,0" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextMutedBrush}" IsHitTestVisible="False">
                         <TextBlock.Style>
@@ -140,7 +140,7 @@
                         <Button Style="{StaticResource RelayButton}" Content="{Binding CopyLabel}"
                                 Command="{Binding CopyCommand}" Padding="9,4.5" FontSize="11.5" Margin="0,0,6,0"
                                 Visibility="{Binding HasOutput, Converter={StaticResource BoolToVis}}"/>
-                        <Button Style="{StaticResource RelayPrimaryButton}" Content="Paste (Ctrl+Enter)"
+                        <Button Style="{StaticResource RelayPrimaryButton}" Content="{DynamicResource Str_Quick_Paste}"
                                 Command="{Binding PasteCommand}" Padding="10,4.5" FontSize="11.5"
                                 Visibility="{Binding HasOutput, Converter={StaticResource BoolToVis}}"/>
                     </StackPanel>

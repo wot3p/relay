@@ -1,4 +1,5 @@
 using System.Windows;
+using Relay.App.Services;
 using Relay.Core.Models;
 using Relay.Windows.Automation;
 
@@ -83,14 +84,29 @@ public sealed class FloatingOverlayViewModel : ViewModelBase
 
     public bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
     public bool HasSourcePreview => !string.IsNullOrWhiteSpace(SourceText) && Mode != OverlayMode.StatusNotice;
-    public string CopyButtonLabel => JustCopied ? "Copied" : "Copy";
+    public string CopyButtonLabel => JustCopied
+        ? LocalizationManager.Pick("Copied", "Скопировано")
+        : LocalizationManager.Pick("Copy", "Копировать");
     public string ModeHeaderLabel => Mode switch
     {
-        OverlayMode.LiveOutgoing => "Live Preview",
-        OverlayMode.ReplacedFeedback => "Replaced",
+        OverlayMode.LiveOutgoing => LocalizationManager.Pick("Live Preview", "Live-предпросмотр"),
+        OverlayMode.ReplacedFeedback => LocalizationManager.Pick("Replaced", "Заменено"),
         OverlayMode.StatusNotice => "Relay",
-        _ => "Translation"
+        _ => LocalizationManager.Pick("Translation", "Перевод")
     };
+
+    private TranslationStyle? _lastStyle;
+    private TranslationResult? _lastResult;
+
+    public void RefreshLocalization()
+    {
+        OnPropertyChanged(nameof(CopyButtonLabel));
+        OnPropertyChanged(nameof(ModeHeaderLabel));
+        if (_lastStyle.HasValue)
+            StyleLabel = LocalizationManager.StyleName(_lastStyle.Value);
+        if (_lastResult != null)
+            MetaBadge = FormatMetaBadge(_lastResult);
+    }
 
     public event Action? ReplaceRequested;
     public event Action? UndoRequested;
@@ -117,14 +133,16 @@ public sealed class FloatingOverlayViewModel : ViewModelBase
 
     public void ShowLoading(OverlayMode mode, string sourceText, string targetCode, TranslationStyle style, string appName, LiveInputSnapshot? liveSnapshot = null)
     {
+        _lastStyle = style;
+        _lastResult = null;
         Mode = mode;
         SourceText = sourceText;
         TranslatedText = string.Empty;
         SourceLangCode = "...";
         TargetLangCode = targetCode.ToUpperInvariant();
-        StyleLabel = style.ToString();
+        StyleLabel = LocalizationManager.StyleName(style);
         AppContextName = appName;
-        MetaBadge = "Translating...";
+        MetaBadge = LocalizationManager.Pick("Translating...", "Перевод...");
         ErrorMessage = string.Empty;
         StyleNote = string.Empty;
         IsLoading = true;
@@ -141,15 +159,15 @@ public sealed class FloatingOverlayViewModel : ViewModelBase
         bool canReplace,
         bool canUndo)
     {
+        _lastStyle = result.Style;
+        _lastResult = result;
         Mode = mode;
         SourceText = sourceText;
         TranslatedText = result.TranslatedText;
         SourceLangCode = result.DetectedSourceLanguage.ToUpperInvariant();
         TargetLangCode = result.TargetLanguage.ToUpperInvariant();
-        StyleLabel = result.Style.ToString();
-        MetaBadge = result.FromCache
-            ? $"{ShortProvider(result.ProviderName)} · Cached"
-            : $"{ShortProvider(result.ProviderName)} · {result.LatencyMs} ms";
+        StyleLabel = LocalizationManager.StyleName(result.Style);
+        MetaBadge = FormatMetaBadge(result);
         StyleNote = result.StyleNote ?? string.Empty;
         ErrorMessage = string.Empty;
         IsLoading = false;
@@ -158,18 +176,25 @@ public sealed class FloatingOverlayViewModel : ViewModelBase
         JustCopied = false;
     }
 
+    private static string FormatMetaBadge(TranslationResult result) => result.FromCache
+        ? $"{ShortProvider(result.ProviderName, result.ProviderKind)} · {LocalizationManager.Pick("Cached", "Кэш")}"
+        : $"{ShortProvider(result.ProviderName, result.ProviderKind)} · {result.LatencyMs} {LocalizationManager.Pick("ms", "мс")}";
+
     public void ShowError(string message, string? sourceText = null)
     {
+        _lastResult = null;
         if (sourceText != null) SourceText = sourceText;
         TranslatedText = string.Empty;
         ErrorMessage = message;
-        MetaBadge = "Unavailable";
+        MetaBadge = LocalizationManager.Pick("Unavailable", "Недоступно");
         IsLoading = false;
         CanReplace = false;
     }
 
     public void ShowStatusNotice(string title, string detail)
     {
+        _lastStyle = null;
+        _lastResult = null;
         Mode = OverlayMode.StatusNotice;
         SourceText = string.Empty;
         TranslatedText = detail;
@@ -199,15 +224,19 @@ public sealed class FloatingOverlayViewModel : ViewModelBase
         OnPropertyChanged(nameof(ShowCompactSourcePreview));
     }
 
-    private static string ShortProvider(string providerName)
+    private static string ShortProvider(string providerName, TranslationProviderKind kind)
     {
-        if (providerName.StartsWith("Local Instant", StringComparison.OrdinalIgnoreCase)) return "Instant";
-        if (providerName.StartsWith("Local MarianMT", StringComparison.OrdinalIgnoreCase)) return "ONNX";
-        if (providerName.StartsWith("Fast Online", StringComparison.OrdinalIgnoreCase)) return "Fast Online";
-        if (providerName.StartsWith("Gemini", StringComparison.OrdinalIgnoreCase)) return "Gemini";
-        if (providerName.StartsWith("OpenAI", StringComparison.OrdinalIgnoreCase)) return "OpenAI";
-        if (providerName.StartsWith("DeepL", StringComparison.OrdinalIgnoreCase)) return "DeepL";
-        if (providerName.StartsWith("Google Cloud", StringComparison.OrdinalIgnoreCase)) return "Cloud";
-        return providerName;
+        if (providerName.Contains("Instant", StringComparison.OrdinalIgnoreCase))
+            return LocalizationManager.Pick("Instant", "Словарь");
+        return kind switch
+        {
+            TranslationProviderKind.LocalMarianOnnx => "ONNX",
+            TranslationProviderKind.MyMemoryFreeOnline => LocalizationManager.Pick("Fast Online", "Онлайн"),
+            TranslationProviderKind.Gemini => "Gemini",
+            TranslationProviderKind.OpenAi => "OpenAI",
+            TranslationProviderKind.DeepL => "DeepL",
+            TranslationProviderKind.GoogleCloud => "Cloud",
+            _ => providerName
+        };
     }
 }

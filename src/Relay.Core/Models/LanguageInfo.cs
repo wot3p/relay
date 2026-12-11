@@ -5,36 +5,59 @@ public sealed record LanguageInfo(
     string EnglishName,
     string NativeName,
     string DeepLTargetCode,
-    bool IsAuto = false)
+    bool IsAuto = false,
+    string RussianName = "")
 {
-    public string DisplayName => IsAuto ? "Auto-detect" : $"{EnglishName} ({NativeName})";
-    public string ShortLabel => IsAuto ? "Auto" : Code.ToUpperInvariant();
+    public string LocalizedName => LanguageCatalog.UseRussianDisplayNames && !string.IsNullOrEmpty(RussianName)
+        ? RussianName
+        : EnglishName;
+
+    public string DisplayName
+    {
+        get
+        {
+            if (IsAuto)
+                return LanguageCatalog.UseRussianDisplayNames ? "Автоопределение" : "Auto-detect";
+
+            var primary = LocalizedName;
+            return string.Equals(primary, NativeName, StringComparison.OrdinalIgnoreCase)
+                ? primary
+                : $"{primary} ({NativeName})";
+        }
+    }
+
+    public string ShortLabel => IsAuto
+        ? (LanguageCatalog.UseRussianDisplayNames ? "Авто" : "Auto")
+        : Code.ToUpperInvariant();
+
     public override string ToString() => DisplayName;
 }
 
 public static class LanguageCatalog
 {
-    public static readonly LanguageInfo Auto = new("auto", "Auto-detect", "Auto", "", IsAuto: true);
+    public static bool UseRussianDisplayNames { get; set; }
+
+    public static readonly LanguageInfo Auto = new("auto", "Auto-detect", "Auto", "", IsAuto: true, RussianName: "Автоопределение");
 
     public static readonly IReadOnlyList<LanguageInfo> All =
     [
         Auto,
-        new("en", "English", "English", "EN-US"),
-        new("ru", "Russian", "Русский", "RU"),
-        new("uk", "Ukrainian", "Українська", "UK"),
-        new("pl", "Polish", "Polski", "PL"),
-        new("de", "German", "Deutsch", "DE"),
-        new("fr", "French", "Français", "FR"),
-        new("es", "Spanish", "Español", "ES"),
-        new("ja", "Japanese", "日本語", "JA"),
-        new("ko", "Korean", "한국어", "KO"),
-        new("it", "Italian", "Italiano", "IT"),
-        new("pt", "Portuguese", "Português", "PT-BR"),
-        new("nl", "Dutch", "Nederlands", "NL"),
-        new("cs", "Czech", "Čeština", "CS"),
-        new("tr", "Turkish", "Türkçe", "TR"),
-        new("zh", "Chinese", "中文", "ZH-HANS"),
-        new("sv", "Swedish", "Svenska", "SV")
+        new("en", "English", "English", "EN-US", RussianName: "Английский"),
+        new("ru", "Russian", "Русский", "RU", RussianName: "Русский"),
+        new("uk", "Ukrainian", "Українська", "UK", RussianName: "Украинский"),
+        new("pl", "Polish", "Polski", "PL", RussianName: "Польский"),
+        new("de", "German", "Deutsch", "DE", RussianName: "Немецкий"),
+        new("fr", "French", "Français", "FR", RussianName: "Французский"),
+        new("es", "Spanish", "Español", "ES", RussianName: "Испанский"),
+        new("ja", "Japanese", "日本語", "JA", RussianName: "Японский"),
+        new("ko", "Korean", "한국어", "KO", RussianName: "Корейский"),
+        new("it", "Italian", "Italiano", "IT", RussianName: "Итальянский"),
+        new("pt", "Portuguese", "Português", "PT-BR", RussianName: "Португальский"),
+        new("nl", "Dutch", "Nederlands", "NL", RussianName: "Нидерландский"),
+        new("cs", "Czech", "Čeština", "CS", RussianName: "Чешский"),
+        new("tr", "Turkish", "Türkçe", "TR", RussianName: "Турецкий"),
+        new("zh", "Chinese", "中文", "ZH-HANS", RussianName: "Китайский"),
+        new("sv", "Swedish", "Svenska", "SV", RussianName: "Шведский")
     ];
 
     public static readonly IReadOnlyList<LanguageInfo> TargetLanguages =

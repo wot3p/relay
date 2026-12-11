@@ -13,11 +13,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Margin="0,0,14,0">
-                    <TextBlock Text="Integrations &amp; App Profiles"
+                    <TextBlock Text="{DynamicResource Str_Integrations_Title}"
                                FontFamily="{DynamicResource ThemeDisplayFont}"
                                FontSize="20" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextPrimaryBrush}"/>
-                    <TextBlock Text="Per-app language, style, and US Slang overrides plus verified Windows Accessibility modes."
+                    <TextBlock Text="{DynamicResource Str_Integrations_Subtitle}"
                                TextWrapping="Wrap"
                                FontSize="12" Margin="0,3,0,0"
                                Foreground="{DynamicResource TextSecondaryBrush}"/>
@@ -27,7 +27,7 @@
                     <StackPanel Orientation="Horizontal">
                         <Path Data="{StaticResource IconRefresh}" Width="13" Height="13" Stretch="Uniform"
                               Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6" Margin="0,0,7,0"/>
-                        <TextBlock Text="Rescan apps"/>
+                        <TextBlock Text="{DynamicResource Str_Integrations_Rescan}"/>
                     </StackPanel>
                 </Button>
             </Grid>
@@ -43,7 +43,7 @@
                     <Path DockPanel.Dock="Left" Data="{StaticResource IconShield}" Width="16" Height="16" Stretch="Uniform"
                           Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.6" Margin="0,1,11,0" VerticalAlignment="Top"/>
                     <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"
-                               Text="Relay never modifies Discord or Steam files, never extracts tokens, never injects DLLs, never logs keystrokes, and never reads chat history in the background."/>
+                               Text="{DynamicResource Str_Integrations_SecurityBanner}"/>
                 </DockPanel>
             </Border>
 
@@ -132,7 +132,7 @@
 
                                     <!-- Enable Integration Toggle -->
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                                        <TextBlock Text="Enabled" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                                        <TextBlock Text="{DynamicResource Str_Integrations_Enabled}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
                                                    VerticalAlignment="Center" Margin="0,0,8,0"/>
                                         <CheckBox Style="{StaticResource RelayToggleSwitch}" IsChecked="{Binding Enabled, Mode=TwoWay}"/>
                                     </StackPanel>
@@ -159,21 +159,21 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0">
-                                            <TextBlock Text="Profile target language" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                            <TextBlock Text="{DynamicResource Str_Integrations_ProfileLang}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
                                             <ComboBox Style="{StaticResource RelayComboBox}" Padding="9,5.5" FontSize="11.5"
                                                       ItemsSource="{Binding TargetLanguageChoices}"
                                                       SelectedItem="{Binding SelectedTargetLanguage, Mode=TwoWay}"
                                                       DisplayMemberPath="Label"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2">
-                                            <TextBlock Text="Profile style" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                            <TextBlock Text="{DynamicResource Str_Integrations_ProfileStyle}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
                                             <ComboBox Style="{StaticResource RelayComboBox}" Padding="9,5.5" FontSize="11.5"
                                                       ItemsSource="{Binding StyleChoices}"
                                                       SelectedItem="{Binding SelectedStyle, Mode=TwoWay}"
                                                       DisplayMemberPath="Label"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="4">
-                                            <TextBlock Text="US Slang output" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
+                                            <TextBlock Text="{DynamicResource Str_Integrations_ProfileSlang}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4"/>
                                             <ComboBox Style="{StaticResource RelayComboBox}" Padding="9,5.5" FontSize="11.5"
                                                       ItemsSource="{Binding SlangChoices}"
                                                       SelectedItem="{Binding SelectedSlangMode, Mode=TwoWay}"
@@ -191,7 +191,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Text="Allow Live Translation input preview via Windows UI Automation"
+                                        <TextBlock Text="{DynamicResource Str_Integrations_AllowLiveUia}"
                                                    TextWrapping="Wrap" Margin="0,0,12,0"
                                                    FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                                         <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}"

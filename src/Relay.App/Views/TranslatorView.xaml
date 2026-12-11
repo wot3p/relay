@@ -18,26 +18,26 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Margin="0,0,16,0">
-                <TextBlock Text="Translator"
+                <TextBlock Text="{DynamicResource Str_Translator_Title}"
                            FontFamily="{DynamicResource ThemeDisplayFont}"
                            FontSize="20" FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimaryBrush}"/>
-                <TextBlock Text="Smart per-message language detection, slang handling, and formatting preservation."
+                <TextBlock Text="{DynamicResource Str_Translator_Subtitle}"
                            TextWrapping="Wrap"
                            FontSize="12" Margin="0,3,0,0"
                            Foreground="{DynamicResource TextSecondaryBrush}"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="US Slang" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                <TextBlock Text="{DynamicResource Str_Translator_UsSlang}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
                            VerticalAlignment="Center" Margin="0,0,6,0"
-                           ToolTip="Translate directly into American chat slang &amp; abbreviations (wyd, rn, idk, tbh, brb, thx)"/>
+                           ToolTip="{DynamicResource Str_Translator_UsSlangTip}"/>
                 <CheckBox Style="{StaticResource RelayToggleSwitch}"
                           IsChecked="{Binding UseEnglishSlangOutput, Mode=TwoWay}"
                           Margin="0,0,12,0"/>
 
-                <TextBlock Text="Auto" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                <TextBlock Text="{DynamicResource Str_Translator_Auto}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
                            VerticalAlignment="Center" Margin="0,0,6,0"
-                           ToolTip="Auto-translate after short typing pause"/>
+                           ToolTip="{DynamicResource Str_Translator_AutoTip}"/>
                 <CheckBox Style="{StaticResource RelayToggleSwitch}"
                           IsChecked="{Binding AutoTranslateInWorkspace, Mode=TwoWay}"/>
             </StackPanel>
@@ -66,7 +66,7 @@
 
                     <Button Grid.Column="1" Style="{StaticResource RelayButton}"
                             Command="{Binding SwapLanguagesCommand}"
-                            ToolTip="Swap languages" Margin="10,0" Padding="10,7">
+                            ToolTip="{DynamicResource Str_Overview_SwapTip}" Margin="10,0" Padding="10,7">
                         <Path Data="{StaticResource IconSwap}" Width="14" Height="14" Stretch="Uniform"
                               Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6"/>
                     </Button>
@@ -85,15 +85,15 @@
                         Padding="3"
                         Margin="0,11,0,0">
                     <UniformGrid Rows="1" Columns="5">
-                        <RadioButton GroupName="TranslatorStyle" Content="Natural" Style="{StaticResource RelaySegmentRadio}"
+                        <RadioButton GroupName="TranslatorStyle" Content="{DynamicResource Str_Style_Natural}" Style="{StaticResource RelaySegmentRadio}"
                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Natural}"/>
-                        <RadioButton GroupName="TranslatorStyle" Content="Casual" Style="{StaticResource RelaySegmentRadio}"
+                        <RadioButton GroupName="TranslatorStyle" Content="{DynamicResource Str_Style_Casual}" Style="{StaticResource RelaySegmentRadio}"
                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Casual}"/>
-                        <RadioButton GroupName="TranslatorStyle" Content="Gaming" Style="{StaticResource RelaySegmentRadio}"
+                        <RadioButton GroupName="TranslatorStyle" Content="{DynamicResource Str_Style_Gaming}" Style="{StaticResource RelaySegmentRadio}"
                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Gaming}"/>
-                        <RadioButton GroupName="TranslatorStyle" Content="Pro" ToolTip="Professional" Style="{StaticResource RelaySegmentRadio}"
+                        <RadioButton GroupName="TranslatorStyle" Content="{DynamicResource Str_Style_Pro}" ToolTip="{DynamicResource Str_Style_ProFull}" Style="{StaticResource RelaySegmentRadio}"
                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Professional}"/>
-                        <RadioButton GroupName="TranslatorStyle" Content="Literal" Style="{StaticResource RelaySegmentRadio}"
+                        <RadioButton GroupName="TranslatorStyle" Content="{DynamicResource Str_Style_Literal}" Style="{StaticResource RelaySegmentRadio}"
                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Literal}"/>
                     </UniformGrid>
                 </Border>
@@ -128,7 +128,7 @@
                             <TextBlock Text="{Binding TranslatorDetectedBadge}" FontSize="11" FontWeight="Medium"
                                        Foreground="{DynamicResource AccentBrush}"/>
                         </Border>
-                        <TextBlock Text="Original" FontSize="12" FontWeight="SemiBold"
+                        <TextBlock Text="{DynamicResource Str_Translator_Original}" FontSize="12" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                     </DockPanel>
 
@@ -159,7 +159,7 @@
                                 </Style.Triggers>
                             </Style>
                         </StackPanel.Style>
-                        <TextBlock Text="Type or paste a message — game names, American slang, mentions, URLs, and emojis are preserved."
+                        <TextBlock Text="{DynamicResource Str_Translator_Placeholder}"
                                    FontSize="13" TextWrapping="Wrap"
                                    Foreground="{DynamicResource TextMutedBrush}"
                                    IsHitTestVisible="False"/>
@@ -176,9 +176,9 @@
                     <Border Grid.Row="2" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="12,9">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Style="{StaticResource RelayGhostButton}" Content="Clear"
+                                <Button Style="{StaticResource RelayGhostButton}" Content="{DynamicResource Str_Translator_Clear}"
                                         Command="{Binding ClearWorkspaceCommand}" Margin="0,0,6,0"/>
-                                <Button Style="{StaticResource RelayPrimaryButton}" Content="Translate"
+                                <Button Style="{StaticResource RelayPrimaryButton}" Content="{DynamicResource Str_Translator_Translate}"
                                         Command="{Binding TranslateWorkspaceCommand}"/>
                             </StackPanel>
                             <TextBlock Text="{Binding TranslatorCharCount}" FontFamily="{StaticResource AppMonoFont}"
@@ -207,7 +207,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Translation" FontSize="12" FontWeight="SemiBold"
+                        <TextBlock Text="{DynamicResource Str_Translator_Output}" FontSize="12" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <TextBlock Grid.Column="1" Text="{Binding TranslatorMeta}" HorizontalAlignment="Right"
                                    FontFamily="{StaticResource AppMonoFont}" FontSize="10.5" TextTrimming="CharacterEllipsis"
@@ -254,7 +254,7 @@
                                        FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
                                        Margin="0,0,10,0"/>
                             <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                <Button Style="{StaticResource RelayGhostButton}" Content="Overlay"
+                                <Button Style="{StaticResource RelayGhostButton}" Content="{DynamicResource Str_Overview_OverlayBtn}"
                                         Command="{Binding PreviewOverlayCommand}" Margin="0,0,6,0"/>
                                 <Button Style="{StaticResource RelayButton}" Command="{Binding CopyWorkspaceResultCommand}">
                                     <StackPanel Orientation="Horizontal">
@@ -272,6 +272,6 @@
 
         <!-- Keyboard tip -->
         <TextBlock Grid.Row="3" Margin="2,10,0,0" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}"
-                   Text="Tip: Press Ctrl + Enter inside Original to force an immediate translation."/>
+                   Text="{DynamicResource Str_Translator_Tip}"/>
     </Grid>
 </UserControl>

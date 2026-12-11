@@ -1,4 +1,5 @@
 using System.Globalization;
+using Relay.App.Services;
 using Relay.Core.Models;
 using Relay.Core.Providers.LocalOnnx;
 using Relay.Windows.Automation;
@@ -17,45 +18,59 @@ public sealed class IntegrationItemViewModel : ViewModelBase
     private bool _isRunning;
     private bool _enabled;
     private bool _allowLiveUiAutomation;
+    private IReadOnlyList<ProfileChoice<string?>> _targetLanguageChoices;
+    private IReadOnlyList<ProfileChoice<TranslationStyle?>> _styleChoices;
+    private IReadOnlyList<ProfileChoice<bool?>> _slangChoices;
     private ProfileChoice<string?> _selectedTargetLanguage;
     private ProfileChoice<TranslationStyle?> _selectedStyle;
     private ProfileChoice<bool?> _selectedSlangMode;
 
-    public static IReadOnlyList<ProfileChoice<string?>> TargetLanguageChoices { get; } = BuildTargetLanguageChoices();
-
-    public static IReadOnlyList<ProfileChoice<TranslationStyle?>> StyleChoices { get; } =
-    [
-        new("Global default", null),
-        new("Natural", TranslationStyle.Natural),
-        new("Casual", TranslationStyle.Casual),
-        new("Gaming", TranslationStyle.Gaming),
-        new("Professional", TranslationStyle.Professional),
-        new("Literal", TranslationStyle.Literal)
-    ];
-
-    public static IReadOnlyList<ProfileChoice<bool?>> SlangChoices { get; } =
-    [
-        new("Global default", null),
-        new("US Slang On", true),
-        new("US Slang Off", false)
-    ];
+    public IReadOnlyList<ProfileChoice<string?>> TargetLanguageChoices => _targetLanguageChoices;
+    public IReadOnlyList<ProfileChoice<TranslationStyle?>> StyleChoices => _styleChoices;
+    public IReadOnlyList<ProfileChoice<bool?>> SlangChoices => _slangChoices;
 
     private static IReadOnlyList<ProfileChoice<string?>> BuildTargetLanguageChoices()
     {
-        var list = new List<ProfileChoice<string?>> { new("Global default", null) };
+        var list = new List<ProfileChoice<string?>> { new(LocalizationManager.Pick("Global default", "По умолчанию"), null) };
         foreach (var lang in LanguageCatalog.TargetLanguages)
-            list.Add(new ProfileChoice<string?>(lang.EnglishName, lang.Code));
+            list.Add(new ProfileChoice<string?>(lang.LocalizedName, lang.Code));
         return list;
     }
 
+    private static IReadOnlyList<ProfileChoice<TranslationStyle?>> BuildStyleChoices() =>
+    [
+        new(LocalizationManager.Pick("Global default", "По умолчанию"), null),
+        new(LocalizationManager.StyleName(TranslationStyle.Natural), TranslationStyle.Natural),
+        new(LocalizationManager.StyleName(TranslationStyle.Casual), TranslationStyle.Casual),
+        new(LocalizationManager.StyleName(TranslationStyle.Gaming), TranslationStyle.Gaming),
+        new(LocalizationManager.StyleName(TranslationStyle.Professional), TranslationStyle.Professional),
+        new(LocalizationManager.StyleName(TranslationStyle.Literal), TranslationStyle.Literal)
+    ];
+
+    private static IReadOnlyList<ProfileChoice<bool?>> BuildSlangChoices() =>
+    [
+        new(LocalizationManager.Pick("Global default", "По умолчанию"), null),
+        new(LocalizationManager.Pick("US Slang On", "US-сленг вкл."), true),
+        new(LocalizationManager.Pick("US Slang Off", "US-сленг выкл."), false)
+    ];
+
     public AppIntegrationDescriptor Descriptor { get; }
 
+    private (string Name, string Category, string Mechanism, string Capabilities, string Boundary) Meta =>
+        LocalizationManager.IntegrationMeta(
+            Descriptor.Id,
+            Descriptor.Name,
+            Descriptor.Category,
+            Descriptor.MechanismLabel,
+            Descriptor.CapabilitiesSummary,
+            Descriptor.TechnicalBoundaryNote);
+
     public string Id => Descriptor.Id;
-    public string Name => Descriptor.Name;
-    public string Category => Descriptor.Category;
-    public string MechanismLabel => Descriptor.MechanismLabel;
-    public string CapabilitiesSummary => Descriptor.CapabilitiesSummary;
-    public string TechnicalBoundaryNote => Descriptor.TechnicalBoundaryNote;
+    public string Name => Meta.Name;
+    public string Category => Meta.Category;
+    public string MechanismLabel => Meta.Mechanism;
+    public string CapabilitiesSummary => Meta.Capabilities;
+    public string TechnicalBoundaryNote => Meta.Boundary;
     public bool SupportsDirectLiveUiAutomation => Descriptor.SupportsDirectLiveUiAutomation;
 
     public bool IsRunning
@@ -69,8 +84,10 @@ public sealed class IntegrationItemViewModel : ViewModelBase
     }
 
     public string RunningStatusLabel => Id == "universal"
-        ? "Always available"
-        : (IsRunning ? "Running" : "Not running");
+        ? LocalizationManager.Pick("Always available", "Всегда доступен")
+        : (IsRunning
+            ? LocalizationManager.Pick("Running", "Запущено")
+            : LocalizationManager.Pick("Not running", "Не запущено"));
 
     public bool Enabled
     {
@@ -148,12 +165,12 @@ public sealed class IntegrationItemViewModel : ViewModelBase
             if (!string.IsNullOrWhiteSpace(SelectedTargetLanguage.Value))
                 parts.Add($"→ {SelectedTargetLanguage.Value.ToUpperInvariant()}");
             if (SelectedStyle.Value.HasValue)
-                parts.Add(SelectedStyle.Value.Value.ToString());
+                parts.Add(LocalizationManager.StyleName(SelectedStyle.Value.Value));
             if (SelectedSlangMode.Value == true)
-                parts.Add("US Slang");
+                parts.Add(LocalizationManager.Pick("US Slang", "US-сленг"));
             else if (SelectedSlangMode.Value == false)
-                parts.Add("Standard EN");
-            return parts.Count > 0 ? string.Join(" · ", parts) : "Global defaults";
+                parts.Add(LocalizationManager.Pick("Standard EN", "Обычный EN"));
+            return parts.Count > 0 ? string.Join(" · ", parts) : LocalizationManager.Pick("Global defaults", "По умолчанию");
         }
     }
 
@@ -169,10 +186,44 @@ public sealed class IntegrationItemViewModel : ViewModelBase
         _isRunning = isRunning;
         _onChanged = onChanged;
 
-        _selectedTargetLanguage = TargetLanguageChoices.FirstOrDefault(c =>
-            string.Equals(c.Value, setting.OverrideTargetLanguage, StringComparison.OrdinalIgnoreCase)) ?? TargetLanguageChoices[0];
-        _selectedStyle = StyleChoices.FirstOrDefault(c => c.Value == setting.OverrideStyle) ?? StyleChoices[0];
-        _selectedSlangMode = SlangChoices.FirstOrDefault(c => c.Value == setting.OverrideUseEnglishSlang) ?? SlangChoices[0];
+        _targetLanguageChoices = BuildTargetLanguageChoices();
+        _styleChoices = BuildStyleChoices();
+        _slangChoices = BuildSlangChoices();
+
+        _selectedTargetLanguage = _targetLanguageChoices.FirstOrDefault(c =>
+            string.Equals(c.Value, setting.OverrideTargetLanguage, StringComparison.OrdinalIgnoreCase)) ?? _targetLanguageChoices[0];
+        _selectedStyle = _styleChoices.FirstOrDefault(c => c.Value == setting.OverrideStyle) ?? _styleChoices[0];
+        _selectedSlangMode = _slangChoices.FirstOrDefault(c => c.Value == setting.OverrideUseEnglishSlang) ?? _slangChoices[0];
+    }
+
+    public void RefreshLocalization()
+    {
+        var langVal = _selectedTargetLanguage.Value;
+        var styleVal = _selectedStyle.Value;
+        var slangVal = _selectedSlangMode.Value;
+
+        _targetLanguageChoices = BuildTargetLanguageChoices();
+        _styleChoices = BuildStyleChoices();
+        _slangChoices = BuildSlangChoices();
+
+        _selectedTargetLanguage = _targetLanguageChoices.FirstOrDefault(c =>
+            string.Equals(c.Value, langVal, StringComparison.OrdinalIgnoreCase)) ?? _targetLanguageChoices[0];
+        _selectedStyle = _styleChoices.FirstOrDefault(c => c.Value == styleVal) ?? _styleChoices[0];
+        _selectedSlangMode = _slangChoices.FirstOrDefault(c => c.Value == slangVal) ?? _slangChoices[0];
+
+        OnPropertyChanged(nameof(Name));
+        OnPropertyChanged(nameof(Category));
+        OnPropertyChanged(nameof(MechanismLabel));
+        OnPropertyChanged(nameof(CapabilitiesSummary));
+        OnPropertyChanged(nameof(TechnicalBoundaryNote));
+        OnPropertyChanged(nameof(RunningStatusLabel));
+        OnPropertyChanged(nameof(TargetLanguageChoices));
+        OnPropertyChanged(nameof(StyleChoices));
+        OnPropertyChanged(nameof(SlangChoices));
+        OnPropertyChanged(nameof(SelectedTargetLanguage));
+        OnPropertyChanged(nameof(SelectedStyle));
+        OnPropertyChanged(nameof(SelectedSlangMode));
+        OnPropertyChanged(nameof(ProfileSummaryBadge));
     }
 
     public void ApplyTo(AppIntegrationSetting setting)
@@ -193,8 +244,8 @@ public sealed class HotkeyItemViewModel : ViewModelBase
     private bool _isRecording;
 
     public HotkeyAction Action { get; }
-    public string Title { get; }
-    public string Description { get; }
+    public string Title => LocalizationManager.HotkeyMeta(Action).Title;
+    public string Description => LocalizationManager.HotkeyMeta(Action).Description;
 
     public HotkeyBinding Binding
     {
@@ -206,7 +257,9 @@ public sealed class HotkeyItemViewModel : ViewModelBase
         }
     }
 
-    public string GestureDisplay => IsRecording ? "Press keys..." : Binding.GestureDisplay;
+    public string GestureDisplay => IsRecording
+        ? LocalizationManager.Pick("Press keys...", "Нажмите клавиши...")
+        : Binding.GestureDisplay;
 
     public HotkeyRegistrationState State
     {
@@ -240,12 +293,17 @@ public sealed class HotkeyItemViewModel : ViewModelBase
     public bool HasConflict => State is HotkeyRegistrationState.DuplicateConflict or HotkeyRegistrationState.SystemConflict or HotkeyRegistrationState.InvalidBinding;
     public bool IsActive => State is HotkeyRegistrationState.Registered or HotkeyRegistrationState.OnDemandWhenOverlayVisible;
 
-    public HotkeyItemViewModel(HotkeyAction action, string title, string description, HotkeyBinding binding)
+    public HotkeyItemViewModel(HotkeyAction action, HotkeyBinding binding)
     {
         Action = action;
-        Title = title;
-        Description = description;
         _binding = binding.Clone();
+    }
+
+    public void RefreshLocalization()
+    {
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(Description));
+        OnPropertyChanged(nameof(GestureDisplay));
     }
 
     public void ApplyStatus(HotkeyRegistrationStatus status)
@@ -266,11 +324,14 @@ public sealed class LocalModelItemViewModel : ViewModelBase
 
     public MarianModelSpec Spec { get; }
     public string PairId => Spec.PairId;
-    public string DisplayName => Spec.DisplayName;
+    public string DisplayName => LocalizationManager.LocalModelDisplayName(Spec.SourceCode, Spec.TargetCode, Spec.DisplayName);
     public string RepoName => Spec.HuggingFaceRepo;
     public string EstimatedSizeLabel => IsInstalled && SizeOnDiskBytes > 0
-        ? string.Format(CultureInfo.InvariantCulture, "{0:0.0} MB on disk", SizeOnDiskBytes / (1024.0 * 1024.0))
-        : $"~{Spec.EstimatedSizeMb} MB quantized ONNX";
+        ? string.Format(
+            CultureInfo.InvariantCulture,
+            LocalizationManager.Pick("{0:0.0} MB on disk", "{0:0.0} МБ на диске"),
+            SizeOnDiskBytes / (1024.0 * 1024.0))
+        : LocalizationManager.Pick($"~{Spec.EstimatedSizeMb} MB quantized ONNX", $"~{Spec.EstimatedSizeMb} МБ ONNX");
 
     public bool IsInstalled
     {
@@ -326,6 +387,12 @@ public sealed class LocalModelItemViewModel : ViewModelBase
         _sizeOnDiskBytes = info.SizeOnDiskBytes;
     }
 
+    public void RefreshLocalization()
+    {
+        OnPropertyChanged(nameof(DisplayName));
+        OnPropertyChanged(nameof(EstimatedSizeLabel));
+    }
+
     public CancellationToken BeginDownload()
     {
         _downloadCts?.Cancel();
@@ -333,7 +400,7 @@ public sealed class LocalModelItemViewModel : ViewModelBase
         _downloadCts = new CancellationTokenSource();
         IsDownloading = true;
         DownloadPercent = 0;
-        DownloadStatus = "Connecting...";
+        DownloadStatus = LocalizationManager.Pick("Connecting...", "Подключение...");
         return _downloadCts.Token;
     }
 

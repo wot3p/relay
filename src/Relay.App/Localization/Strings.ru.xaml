@@ -1,0 +1,196 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Navigation & Window Chrome -->
+    <sys:String x:Key="Str_Nav_Overview">Обзор</sys:String>
+    <sys:String x:Key="Str_Nav_Translator">Переводчик</sys:String>
+    <sys:String x:Key="Str_Nav_Integrations">Интеграции</sys:String>
+    <sys:String x:Key="Str_Nav_Settings">Настройки</sys:String>
+    <sys:String x:Key="Str_Tip_ToggleLanguage">Сменить язык интерфейса (RU / EN)</sys:String>
+    <sys:String x:Key="Str_Tip_ToggleTheme">Светлая / тёмная тема</sys:String>
+    <sys:String x:Key="Str_Tip_HideToTray">Свернуть в трей (освобождает RAM)</sys:String>
+    <sys:String x:Key="Str_Tip_Minimize">Свернуть</sys:String>
+    <sys:String x:Key="Str_Tip_Maximize">Развернуть / Восстановить</sys:String>
+    <sys:String x:Key="Str_Tip_Close">Закрыть</sys:String>
+
+    <!-- Overview -->
+    <sys:String x:Key="Str_Overview_Title">Обзор</sys:String>
+    <sys:String x:Key="Str_Overview_Subtitle">Управление переводом в реальном времени, направление языков и замер ресурсов.</sys:String>
+    <sys:String x:Key="Str_Overview_QuickBtn">Быстрый (Alt+Q)</sys:String>
+    <sys:String x:Key="Str_Overview_QuickTip">Открыть мини-окно быстрого перевода (Alt+Q)</sys:String>
+    <sys:String x:Key="Str_Overview_OverlayBtn">Оверлей</sys:String>
+    <sys:String x:Key="Str_Overview_LivePreview">Live-перевод</sys:String>
+    <sys:String x:Key="Str_Overview_LiveSub">Alt+L · По паузе</sys:String>
+    <sys:String x:Key="Str_Overview_GameMode">Игровой режим</sys:String>
+    <sys:String x:Key="Str_Overview_GameModeTip">Снижает фоновую нагрузку CPU/RAM во время игр (также включается сам при запуске игры)</sys:String>
+    <sys:String x:Key="Str_Overview_LanguageRoute">Направление перевода</sys:String>
+    <sys:String x:Key="Str_Overview_Source">Исходный</sys:String>
+    <sys:String x:Key="Str_Overview_Target">Целевой</sys:String>
+    <sys:String x:Key="Str_Overview_SwapTip">Поменять языки местами</sys:String>
+    <sys:String x:Key="Str_Overview_TranslationStyle">Стиль перевода</sys:String>
+    <sys:String x:Key="Str_Style_Natural">Естеств.</sys:String>
+    <sys:String x:Key="Str_Style_Casual">Разг.</sys:String>
+    <sys:String x:Key="Str_Style_Gaming">Игровой</sys:String>
+    <sys:String x:Key="Str_Style_Pro">Деловой</sys:String>
+    <sys:String x:Key="Str_Style_ProFull">Деловой стиль</sys:String>
+    <sys:String x:Key="Str_Style_Literal">Точный</sys:String>
+    <sys:String x:Key="Str_Overview_UsSlang">US-сленг и сокращения</sys:String>
+    <sys:String x:Key="Str_Overview_OpenTranslator">Переводчик →</sys:String>
+    <sys:String x:Key="Str_Overview_FreeRam">Сброс</sys:String>
+    <sys:String x:Key="Str_Overview_FreeRamTip">Выгрузить локальную модель ONNX из RAM</sys:String>
+    <sys:String x:Key="Str_Overview_EngineBtn">Движок</sys:String>
+    <sys:String x:Key="Str_Overview_WorkingSet">Память RAM</sys:String>
+    <sys:String x:Key="Str_Overview_UnitMb">МБ</sys:String>
+    <sys:String x:Key="Str_Overview_CpuUsage">Нагрузка CPU</sys:String>
+    <sys:String x:Key="Str_Overview_MemoryCache">Кэш в памяти</sys:String>
+    <sys:String x:Key="Str_Overview_OnnxSessions">Сессии ONNX</sys:String>
+    <sys:String x:Key="Str_Overview_LoadedSuffix">загруж.</sys:String>
+    <sys:String x:Key="Str_Overview_Shortcuts">Горячие клавиши</sys:String>
+    <sys:String x:Key="Str_Overview_Edit">Изм.</sys:String>
+
+    <!-- Translator -->
+    <sys:String x:Key="Str_Translator_Title">Переводчик</sys:String>
+    <sys:String x:Key="Str_Translator_Subtitle">Умное определение языка, понимание сленга и сохранение форматирования.</sys:String>
+    <sys:String x:Key="Str_Translator_UsSlang">US-сленг</sys:String>
+    <sys:String x:Key="Str_Translator_UsSlangTip">Переводить сразу в американский сленг и сокращения (wyd, rn, idk, tbh, brb, thx)</sys:String>
+    <sys:String x:Key="Str_Translator_Auto">Авто</sys:String>
+    <sys:String x:Key="Str_Translator_AutoTip">Автоматически переводить после короткой паузы в наборе</sys:String>
+    <sys:String x:Key="Str_Translator_Original">Оригинал</sys:String>
+    <sys:String x:Key="Str_Translator_Placeholder">Введите или вставьте сообщение — названия игр, американский сленг, @упоминания, ссылки и эмодзи сохраняются.</sys:String>
+    <sys:String x:Key="Str_Translator_Clear">Очистить</sys:String>
+    <sys:String x:Key="Str_Translator_Translate">Перевести</sys:String>
+    <sys:String x:Key="Str_Translator_Output">Перевод</sys:String>
+    <sys:String x:Key="Str_Translator_Tip">Совет: нажмите Ctrl + Enter в поле «Оригинал» для мгновенного перевода.</sys:String>
+
+    <!-- Integrations -->
+    <sys:String x:Key="Str_Integrations_Title">Интеграции и профили</sys:String>
+    <sys:String x:Key="Str_Integrations_Subtitle">Отдельные настройки языка, стиля и US-сленга для каждого приложения и безопасные режимы Windows Accessibility.</sys:String>
+    <sys:String x:Key="Str_Integrations_Rescan">Обновить</sys:String>
+    <sys:String x:Key="Str_Integrations_SecurityBanner">Relay не изменяет файлы Discord и Steam, не читает токены, не инжектит DLL, не ведёт кейлоггинг и не читает историю переписки в фоне.</sys:String>
+    <sys:String x:Key="Str_Integrations_Enabled">Включено</sys:String>
+    <sys:String x:Key="Str_Integrations_ProfileLang">Целевой язык профиля</sys:String>
+    <sys:String x:Key="Str_Integrations_ProfileStyle">Стиль профиля</sys:String>
+    <sys:String x:Key="Str_Integrations_ProfileSlang">Вывод US-сленга</sys:String>
+    <sys:String x:Key="Str_Integrations_AllowLiveUia">Разрешить предпросмотр Live-перевода через Windows UI Automation</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Str_Settings_Title">Настройки</sys:String>
+    <sys:String x:Key="Str_Settings_Subtitle">Язык интерфейса, 8 структурных дизайнов, размер оверлея, движок перевода, клавиши и приватность.</sys:String>
+    <sys:String x:Key="Str_Settings_SecDesign">Внешний вид и оверлей</sys:String>
+    <sys:String x:Key="Str_Settings_UiLanguage">Язык интерфейса</sys:String>
+    <sys:String x:Key="Str_Settings_UiLanguageDesc">Мгновенно переключает все разделы Relay, настройки, оверлей и меню в трее без перезапуска.</sys:String>
+    <sys:String x:Key="Str_Settings_DesignTheme">Тема оформления</sys:String>
+    <sys:String x:Key="Str_Settings_DesignThemeDesc">Меняет шрифты, геометрию углов, форму тумблеров, рамки, стиль меню и внешний вид оверлея.</sys:String>
+    <sys:String x:Key="Str_Design_ObsidianSub">Графит · Мягкий</sys:String>
+    <sys:String x:Key="Str_Design_MidnightSub">Сланец · Изумруд</sys:String>
+    <sys:String x:Key="Str_Design_MonolithSub">OLED · Чёткий 3px</sys:String>
+    <sys:String x:Key="Str_Design_TerminalSub">Моно · Cyan HUD</sys:String>
+    <sys:String x:Key="Str_Design_EspressoSub">Тёплый · Антиква</sys:String>
+    <sys:String x:Key="Str_Design_RosewoodSub">Плюш · 16px</sys:String>
+    <sys:String x:Key="Str_Design_PorcelainSub">Светлый · Кобальт</sys:String>
+    <sys:String x:Key="Str_Design_AlabasterSub">Бумага · Антиква</sys:String>
+    <sys:String x:Key="Str_Settings_BackdropSolid">Плотный</sys:String>
+    <sys:String x:Key="Str_Settings_OverlaySize">Размер плавающего оверлея</sys:String>
+    <sys:String x:Key="Str_Settings_OverlaySizeDesc">Компактная безрамочная капсула (316 px) или ультра-минимальное Мини-окно (268 px).</sys:String>
+    <sys:String x:Key="Str_Settings_Compact">Компакт</sys:String>
+    <sys:String x:Key="Str_Settings_Mini">Мини</sys:String>
+
+    <sys:String x:Key="Str_Settings_SecEngine">Движок перевода</sys:String>
+    <sys:String x:Key="Str_Settings_ActiveProvider">Активный провайдер</sys:String>
+    <sys:String x:Key="Str_Settings_ProvLocal">Локальный</sys:String>
+    <sys:String x:Key="Str_Settings_ProvFastOnline">Онлайн</sys:String>
+    <sys:String x:Key="Str_Settings_FastOnlineTitle">Fast Online (Бесплатно · Без API-ключа)</sys:String>
+    <sys:String x:Key="Str_Settings_FastOnlineDesc">Очень быстрый (~150–300 мс) сетевой перевод с 0 МБ нейросети в RAM, полной поддержкой языков (включая польский и корейский), расшифровкой сленга и &lt;1 мс словарём частых фраз.</sys:String>
+    <sys:String x:Key="Str_Settings_TestSpeed">Тест скорости</sys:String>
+    <sys:String x:Key="Str_Settings_OnlineConsentTitle">Разрешить онлайн-запросы (Приватность)</sys:String>
+    <sys:String x:Key="Str_Settings_OnlineConsentDesc">Нужно включить один раз, чтобы Relay мог отправлять текст в Fast Online. В любой момент можно выключить для строгого офлайн-режима.</sys:String>
+    <sys:String x:Key="Str_Settings_LocalOnnxTitle">Офлайн MarianMT (ONNX Runtime)</sys:String>
+    <sys:String x:Key="Str_Settings_LocalOnnxDesc">Бесплатный локальный нейроперевод с INT8 LM-head ускорением (~240–500 мс). Модели сами выгружаются при простое для экономии памяти.</sys:String>
+    <sys:String x:Key="Str_Settings_UnloadRam">Выгрузить RAM</sys:String>
+    <sys:String x:Key="Str_Settings_ModelsFolder">Папка моделей: </sys:String>
+    <sys:String x:Key="Str_Settings_Installed">Установлена</sys:String>
+    <sys:String x:Key="Str_Settings_Download">Скачать</sys:String>
+    <sys:String x:Key="Str_Settings_Cancel">Отмена</sys:String>
+    <sys:String x:Key="Str_Settings_DeleteModelTip">Удалить модель</sys:String>
+    <sys:String x:Key="Str_Settings_GeminiModel">Модель Gemini (Interactions API v1)</sys:String>
+    <sys:String x:Key="Str_Settings_OpenAiModel">Модель OpenAI</sys:String>
+    <sys:String x:Key="Str_Settings_ApiBaseUrl">Базовый URL API</sys:String>
+    <sys:String x:Key="Str_Settings_DeepLPro">Использовать DeepL Pro (api.deepl.com)</sys:String>
+    <sys:String x:Key="Str_Settings_DeepLProDesc">Ключи с окончанием :fx автоматически направляются в DeepL Free API.</sys:String>
+    <sys:String x:Key="Str_Settings_ApiKeyLabel">API-ключ (шифруется системой, никогда не сохраняется в settings.json)</sys:String>
+    <sys:String x:Key="Str_Settings_SaveKey">Сохранить</sys:String>
+    <sys:String x:Key="Str_Settings_Test">Тест</sys:String>
+    <sys:String x:Key="Str_Settings_Clear">Удалить</sys:String>
+
+    <sys:String x:Key="Str_Settings_SecShortcuts">Горячие клавиши</sys:String>
+    <sys:String x:Key="Str_Settings_ResetDefaults">Сбросить</sys:String>
+    <sys:String x:Key="Str_Settings_Conflict">Конфликт</sys:String>
+
+    <sys:String x:Key="Str_Settings_SecBehavior">Окно и поведение</sys:String>
+    <sys:String x:Key="Str_Settings_WindowMaterial">Материал окна</sys:String>
+    <sys:String x:Key="Str_Settings_WindowMaterialDesc">Нативный эффект Windows 11 Mica или Acrylic с запасным плотным фоном.</sys:String>
+    <sys:String x:Key="Str_Settings_LiveDelay">Задержка Live-перевода</sys:String>
+    <sys:String x:Key="Str_Settings_LiveDelayDesc">Пауза после остановки набора текста перед показом предпросмотра.</sys:String>
+    <sys:String x:Key="Str_Settings_SmartDetect">Умное определение языка (авторазворот)</sys:String>
+    <sys:String x:Key="Str_Settings_SmartDetectDesc">Автоматически определяет язык каждого сообщения и переводит входящие иностранные сообщения на ваш родной язык без ручного свайпа.</sys:String>
+    <sys:String x:Key="Str_Settings_NativeLang">Родной язык (для входящих сообщений)</sys:String>
+    <sys:String x:Key="Str_Settings_NativeLangDesc">Умное определение переводит входящие сообщения на вашем целевом языке обратно на этот язык.</sys:String>
+    <sys:String x:Key="Str_Settings_GameModeAuto">Автоопределение Игрового режима</sys:String>
+    <sys:String x:Key="Str_Settings_GameModeAutoDesc">Приостанавливает фоновый UIA-опрос и выгружает веса ONNX через 15 с при активной игре (Roblox, CS2, Minecraft, Valorant и др.).</sys:String>
+    <sys:String x:Key="Str_Settings_GameModeFastOnline">Использовать Fast Online (0 МБ RAM) в Игровом режиме</sys:String>
+    <sys:String x:Key="Str_Settings_GameModeFastOnlineDesc">Удерживает общую память Relay ниже ~40 МБ во время игр (требуется согласие на сетевые запросы ниже).</sys:String>
+    <sys:String x:Key="Str_Settings_IdleUnload">Автовыгрузка локальной ONNX при простое</sys:String>
+    <sys:String x:Key="Str_Settings_IdleUnloadDesc">Автоматически освобождает ~300 МБ весов нейросети обратно до ~35 МБ, когда вы не переводите.</sys:String>
+    <sys:String x:Key="Str_Settings_UsSlangOutput">Переводить на английский в американский сленг</sys:String>
+    <sys:String x:Key="Str_Settings_UsSlangOutputDesc">Сразу преобразует RU → EN перевод в живой американский сленг и сокращения (wyd, rn, idk, tbh, ngl, brb, thx, btw, lmk, rdy, tmrw, u, ur, gonna, hop on).</sys:String>
+    <sys:String x:Key="Str_Settings_DecodeSlang">Расшифровывать сленг и сокращения</sys:String>
+    <sys:String x:Key="Str_Settings_DecodeSlangDesc">Понимает американские и русские чат-сокращения (wyd, rn, ngl, tbh, fr fr, no cap, cooked, lowkey, sus, brb, gg, хз, го) для точного перевода (выкл. в Точном стиле).</sys:String>
+    <sys:String x:Key="Str_Settings_AutoPosition">Позиционировать оверлей рядом с полем ввода</sys:String>
+    <sys:String x:Key="Str_Settings_AutoPositionDesc">Автоматически привязывает оверлей рядом с полем ввода или курсором в пределах границ монитора.</sys:String>
+    <sys:String x:Key="Str_Settings_Autostart">Запускать Relay вместе с Windows</sys:String>
+    <sys:String x:Key="Str_Settings_AutostartDesc">Запускается свёрнутым в системный трей при входе в Windows.</sys:String>
+    <sys:String x:Key="Str_Settings_MinimizeTray">Сворачивать в трей при закрытии окна</sys:String>
+    <sys:String x:Key="Str_Settings_MinimizeTrayDesc">Кнопка закрытия скрывает окно в трей, оставляя горячие клавиши активными.</sys:String>
+
+    <sys:String x:Key="Str_Settings_SecPrivacy">Приватность и безопасность</sys:String>
+    <sys:String x:Key="Str_Settings_AllowCloud">Разрешить облачные и сетевые провайдеры</sys:String>
+    <sys:String x:Key="Str_Settings_AllowCloudDesc">Требуется перед отправкой текста в Fast Online, Gemini, OpenAI, DeepL или Google Cloud. Оставьте выключенным для строгого офлайн-режима.</sys:String>
+    <sys:String x:Key="Str_Settings_IgnorePasswords">Исключать поля паролей и конфиденциальные поля</sys:String>
+    <sys:String x:Key="Str_Settings_IgnorePasswordsDesc">Автоматически пропускает поля паролей, PIN-кодов, OTP и защищённые поля ввода.</sys:String>
+    <sys:String x:Key="Str_Settings_RestoreClipboard">Восстанавливать буфер обмена после перевода</sys:String>
+    <sys:String x:Key="Str_Settings_RestoreClipboardDesc">Сохраняет и возвращает прежнее содержимое буфера обмена после Alt+T и Alt+G.</sys:String>
+    <sys:String x:Key="Str_Settings_StoreHistory">Сохранять историю переводов</sys:String>
+    <sys:String x:Key="Str_Settings_StoreHistoryDesc">По умолчанию выключено. Relay хранит только временный LRU-кэш в RAM, очищаемый при выходе.</sys:String>
+    <sys:String x:Key="Str_Settings_MemoryCache">Кэш переводов в оперативной памяти</sys:String>
+    <sys:String x:Key="Str_Settings_CacheHoldingPrefix">Сейчас в RAM хранится </sys:String>
+    <sys:String x:Key="Str_Settings_CacheHoldingMid"> недавних переводов · Ключи хранятся в </sys:String>
+    <sys:String x:Key="Str_Settings_ClearCache">Очистить кэш</sys:String>
+
+    <!-- Floating Overlay -->
+    <sys:String x:Key="Str_Overlay_KeepOpen">Закрепить окно</sys:String>
+    <sys:String x:Key="Str_Overlay_CloseEsc">Закрыть (Esc)</sys:String>
+    <sys:String x:Key="Str_Overlay_Undo">Отменить</sys:String>
+    <sys:String x:Key="Str_Overlay_UndoTip">Вернуть исходный текст</sys:String>
+    <sys:String x:Key="Str_Overlay_CopyTip">Скопировать перевод</sys:String>
+    <sys:String x:Key="Str_Overlay_Replace">Заменить</sys:String>
+    <sys:String x:Key="Str_Overlay_ReplaceTip">Заменить исходящий текст (Alt+G)</sys:String>
+    <sys:String x:Key="Str_Overlay_OpenInRelay">Открыть в Relay</sys:String>
+
+    <!-- Quick Translate -->
+    <sys:String x:Key="Str_Quick_Title">Быстрый перевод</sys:String>
+    <sys:String x:Key="Str_Quick_StyleTip">Нажмите для смены стиля</sys:String>
+    <sys:String x:Key="Str_Quick_SlangTip">Вкл/выкл вывод американского сленга</sys:String>
+    <sys:String x:Key="Str_Quick_Placeholder">Введите текст на любом языке — направление определится само...</sys:String>
+    <sys:String x:Key="Str_Quick_Paste">Вставить (Ctrl+Enter)</sys:String>
+
+    <!-- Tray Menu -->
+    <sys:String x:Key="Str_Tray_Open">Открыть Relay</sys:String>
+    <sys:String x:Key="Str_Tray_Quick">Быстрый перевод</sys:String>
+    <sys:String x:Key="Str_Tray_Translator">Полный переводчик</sys:String>
+    <sys:String x:Key="Str_Tray_Live">Вкл/выкл Live-перевод</sys:String>
+    <sys:String x:Key="Str_Tray_GameMode">Вкл/выкл Игровой режим</sys:String>
+    <sys:String x:Key="Str_Tray_Pause">Пауза / Возобновить Relay</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Выйти из Relay</sys:String>
+
+</ResourceDictionary>

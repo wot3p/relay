@@ -13,11 +13,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Margin="0,0,14,0">
-                    <TextBlock Text="Overview"
+                    <TextBlock Text="{DynamicResource Str_Overview_Title}"
                                FontFamily="{DynamicResource ThemeDisplayFont}"
                                FontSize="20" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextPrimaryBrush}"/>
-                    <TextBlock Text="Real-time translation controls, active language route, and measured footprint."
+                    <TextBlock Text="{DynamicResource Str_Overview_Subtitle}"
                                TextWrapping="Wrap"
                                FontSize="12" Margin="0,2,0,0"
                                Foreground="{DynamicResource TextSecondaryBrush}"/>
@@ -25,9 +25,9 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Style="{StaticResource RelayButton}"
                             Command="{Binding OpenQuickTranslateCommand}"
-                            ToolTip="Open floating Quick Translate bar (Alt+Q)"
+                            ToolTip="{DynamicResource Str_Overview_QuickTip}"
                             Padding="10,6" Margin="0,0,8,0">
-                        <TextBlock Text="Quick (Alt+Q)" FontSize="12"/>
+                        <TextBlock Text="{DynamicResource Str_Overview_QuickBtn}" FontSize="12"/>
                     </Button>
                     <Button Style="{StaticResource RelayButton}"
                             Command="{Binding PreviewOverlayCommand}"
@@ -35,7 +35,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource IconOverlay}" Width="13" Height="13" Stretch="Uniform"
                                   Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6" Margin="0,0,6,0"/>
-                            <TextBlock Text="Overlay" FontSize="12"/>
+                            <TextBlock Text="{DynamicResource Str_Overview_OverlayBtn}" FontSize="12"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -84,9 +84,9 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Margin="0,0,8,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Live preview" FontSize="13" FontWeight="SemiBold"
+                                    <TextBlock Text="{DynamicResource Str_Overview_LivePreview}" FontSize="13" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Text="Alt+L · Pause-based" FontSize="11" Margin="0,2,0,0"
+                                    <TextBlock Text="{DynamicResource Str_Overview_LiveSub}" FontSize="11" Margin="0,2,0,0"
                                                Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                                 <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}"
@@ -103,7 +103,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Margin="0,0,8,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Game Mode" FontSize="13" FontWeight="SemiBold"
+                                    <TextBlock Text="{DynamicResource Str_Overview_GameMode}" FontSize="13" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock Text="{Binding GameModeStatusBadge}" FontSize="11" Margin="0,2,0,0"
                                                TextTrimming="CharacterEllipsis">
@@ -121,7 +121,7 @@
                                 </StackPanel>
                                 <CheckBox Grid.Column="1" Style="{StaticResource RelayToggleSwitch}"
                                           IsChecked="{Binding GameModeManualEnabled, Mode=TwoWay}"
-                                          ToolTip="Reduces background CPU/RAM during games (also auto-activates when a game is focused)"/>
+                                          ToolTip="{DynamicResource Str_Overview_GameModeTip}"/>
                             </Grid>
                         </Border>
                     </UniformGrid>
@@ -165,7 +165,7 @@
                                                   IsChecked="{Binding UseEnglishSlangOutput, Mode=TwoWay}"
                                                   Margin="0,0,10,0"/>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="US slang &amp; shorthand" FontSize="12" FontWeight="Medium"
+                                            <TextBlock Text="{DynamicResource Str_Overview_UsSlang}" FontSize="12" FontWeight="Medium"
                                                        TextTrimming="CharacterEllipsis"
                                                        Foreground="{DynamicResource TextPrimaryBrush}"/>
                                             <TextBlock Text="wyd, rn, idk, tbh, brb, thx, u…" FontSize="10.5"
@@ -175,7 +175,7 @@
                                     </Grid>
                                     <Button Grid.Column="1" Style="{StaticResource RelayGhostButton}"
                                             Command="{Binding NavigateToTranslatorCommand}" Padding="7,4" VerticalAlignment="Center">
-                                        <TextBlock Text="Translator →" FontSize="11.5" FontWeight="Medium"
+                                        <TextBlock Text="{DynamicResource Str_Overview_OpenTranslator}" FontSize="11.5" FontWeight="Medium"
                                                    Foreground="{DynamicResource AccentBrush}"/>
                                     </Button>
                                 </Grid>
@@ -183,7 +183,7 @@
 
                             <StackPanel Margin="18,16">
                                 <!-- Language Route -->
-                                <TextBlock Text="Language route" FontSize="13" FontWeight="SemiBold"
+                                <TextBlock Text="{DynamicResource Str_Overview_LanguageRoute}" FontSize="13" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
 
                                 <Grid Margin="0,0,0,18">
@@ -194,7 +194,7 @@
                                     </Grid.ColumnDefinitions>
 
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Source" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,5"/>
+                                        <TextBlock Text="{DynamicResource Str_Overview_Source}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,5"/>
                                         <ComboBox Style="{StaticResource RelayComboBox}"
                                                   ItemsSource="{Binding SourceLanguages}"
                                                   SelectedItem="{Binding SelectedSourceLanguage, Mode=TwoWay}"
@@ -204,7 +204,7 @@
                                     <Button Grid.Column="1"
                                             Style="{StaticResource RelayButton}"
                                             Command="{Binding SwapLanguagesCommand}"
-                                            ToolTip="Swap languages"
+                                            ToolTip="{DynamicResource Str_Overview_SwapTip}"
                                             VerticalAlignment="Bottom"
                                             Margin="8,0"
                                             Padding="9,8">
@@ -213,7 +213,7 @@
                                     </Button>
 
                                     <StackPanel Grid.Column="2">
-                                        <TextBlock Text="Target" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,5"/>
+                                        <TextBlock Text="{DynamicResource Str_Overview_Target}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,5"/>
                                         <ComboBox Style="{StaticResource RelayComboBox}"
                                                   ItemsSource="{Binding TargetLanguages}"
                                                   SelectedItem="{Binding SelectedTargetLanguage, Mode=TwoWay}"
@@ -224,7 +224,7 @@
                                 <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,16"/>
 
                                 <!-- Translation Style -->
-                                <TextBlock Text="Translation style" FontSize="13" FontWeight="SemiBold"
+                                <TextBlock Text="{DynamicResource Str_Overview_TranslationStyle}" FontSize="13" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
 
                                 <Border Background="{DynamicResource ControlBgBrush}"
@@ -233,15 +233,15 @@
                                         CornerRadius="{DynamicResource ControlRadius}"
                                         Padding="3">
                                     <UniformGrid Rows="1" Columns="5">
-                                        <RadioButton GroupName="OverviewStyle" Content="Natural" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
+                                        <RadioButton GroupName="OverviewStyle" Content="{DynamicResource Str_Style_Natural}" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
                                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Natural}"/>
-                                        <RadioButton GroupName="OverviewStyle" Content="Casual" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
+                                        <RadioButton GroupName="OverviewStyle" Content="{DynamicResource Str_Style_Casual}" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
                                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Casual}"/>
-                                        <RadioButton GroupName="OverviewStyle" Content="Gaming" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
+                                        <RadioButton GroupName="OverviewStyle" Content="{DynamicResource Str_Style_Gaming}" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
                                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Gaming}"/>
-                                        <RadioButton GroupName="OverviewStyle" Content="Pro" ToolTip="Professional" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
+                                        <RadioButton GroupName="OverviewStyle" Content="{DynamicResource Str_Style_Pro}" ToolTip="{DynamicResource Str_Style_ProFull}" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
                                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Professional}"/>
-                                        <RadioButton GroupName="OverviewStyle" Content="Literal" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
+                                        <RadioButton GroupName="OverviewStyle" Content="{DynamicResource Str_Style_Literal}" Style="{StaticResource RelaySegmentRadio}" Padding="2,6.5" FontSize="11.5"
                                                      IsChecked="{Binding SelectedStyle, Converter={StaticResource EnumEquals}, ConverterParameter=Literal}"/>
                                     </UniformGrid>
                                 </Border>
@@ -305,11 +305,11 @@
                                                        ToolTip="{Binding ActiveProviderDisplayName}"/>
                                         </Grid>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Button Style="{StaticResource RelayGhostButton}" Content="Free"
-                                                    ToolTip="Unload ONNX model from RAM"
+                                            <Button Style="{StaticResource RelayGhostButton}" Content="{DynamicResource Str_Overview_FreeRam}"
+                                                    ToolTip="{DynamicResource Str_Overview_FreeRamTip}"
                                                     Command="{Binding UnloadLocalModelsCommand}" Padding="6,3.5" Margin="0,0,4,0" FontSize="11"
                                                     Visibility="{Binding HasLoadedOnnxSessions, Converter={StaticResource BoolToVis}}"/>
-                                            <Button Style="{StaticResource RelayButton}" Content="Engine"
+                                            <Button Style="{StaticResource RelayButton}" Content="{DynamicResource Str_Overview_EngineBtn}"
                                                     Command="{Binding NavigateToSettingsCommand}" Padding="8,4" FontSize="11"/>
                                         </StackPanel>
                                     </Grid>
@@ -323,15 +323,16 @@
                                 <!-- Tight 2x2 Real Telemetry Grid -->
                                 <UniformGrid Rows="2" Columns="2" Margin="16,11">
                                     <StackPanel Margin="0,0,8,8">
-                                        <TextBlock Text="Working Set" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                        <TextBlock FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold" Margin="0,2,0,0"
-                                                   Foreground="{DynamicResource TextPrimaryBrush}">
-                                            <Run Text="{Binding WorkingSetMb, StringFormat={}{0:0.0}}"/>
-                                            <Run Text=" MB"/>
-                                        </TextBlock>
+                                        <TextBlock Text="{DynamicResource Str_Overview_WorkingSet}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <TextBlock Text="{Binding WorkingSetMb, StringFormat={}{0:0.0}}" FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Text="{DynamicResource Str_Overview_UnitMb}" FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold" Margin="4,0,0,0"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        </StackPanel>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,0,8">
-                                        <TextBlock Text="CPU Usage" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        <TextBlock Text="{DynamicResource Str_Overview_CpuUsage}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
                                         <TextBlock FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold" Margin="0,2,0,0"
                                                    Foreground="{DynamicResource TextPrimaryBrush}">
                                             <Run Text="{Binding CpuPercent, StringFormat={}{0:0.00}}"/>
@@ -339,17 +340,18 @@
                                         </TextBlock>
                                     </StackPanel>
                                     <StackPanel Margin="0,0,8,0">
-                                        <TextBlock Text="Memory Cache" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        <TextBlock Text="{DynamicResource Str_Overview_MemoryCache}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
                                         <TextBlock Text="{Binding CacheEntriesLabel}" FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold" Margin="0,2,0,0"
                                                    Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </StackPanel>
                                     <StackPanel>
-                                        <TextBlock Text="ONNX Sessions" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
-                                        <TextBlock FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold" Margin="0,2,0,0"
-                                                   Foreground="{DynamicResource TextPrimaryBrush}">
-                                            <Run Text="{Binding LoadedOnnxSessions}"/>
-                                            <Run Text=" loaded"/>
-                                        </TextBlock>
+                                        <TextBlock Text="{DynamicResource Str_Overview_OnnxSessions}" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <TextBlock Text="{Binding LoadedOnnxSessions}" FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Text="{DynamicResource Str_Overview_LoadedSuffix}" FontFamily="{StaticResource AppMonoFont}" FontSize="12.5" FontWeight="SemiBold" Margin="4,0,0,0"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </UniformGrid>
                             </StackPanel>
@@ -365,8 +367,8 @@
                         <StackPanel>
                             <DockPanel Margin="0,0,0,8">
                                 <Button DockPanel.Dock="Right" Style="{StaticResource RelayGhostButton}"
-                                        Content="Edit" Command="{Binding NavigateToSettingsCommand}" Padding="7,2"/>
-                                <TextBlock Text="Shortcuts" FontSize="13" FontWeight="SemiBold"
+                                        Content="{DynamicResource Str_Overview_Edit}" Command="{Binding NavigateToSettingsCommand}" Padding="7,2"/>
+                                <TextBlock Text="{DynamicResource Str_Overview_Shortcuts}" FontSize="13" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                             </DockPanel>
                             <ItemsControl ItemsSource="{Binding Hotkeys}">
