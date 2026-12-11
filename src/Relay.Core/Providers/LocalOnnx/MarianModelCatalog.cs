@@ -36,6 +36,8 @@ public static class MarianModelCatalog
     [
         new("ru-en", "ru", "en", "Xenova/opus-mt-ru-en", 110, "Russian → English"),
         new("en-ru", "en", "ru", "Xenova/opus-mt-en-ru", 110, "English → Russian"),
+        new("ru-uk", "ru", "uk", "Xenova/opus-mt-ru-uk", 110, "Russian → Ukrainian"),
+        new("uk-ru", "uk", "ru", "Xenova/opus-mt-uk-ru", 110, "Ukrainian → Russian"),
         new("uk-en", "uk", "en", "Xenova/opus-mt-uk-en", 105, "Ukrainian → English"),
         new("en-uk", "en", "uk", "Xenova/opus-mt-en-uk", 105, "English → Ukrainian"),
         new("pl-en", "pl", "en", "Xenova/opus-mt-pl-en", 102, "Polish → English"),

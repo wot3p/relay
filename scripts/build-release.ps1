@@ -49,13 +49,13 @@ if ($LASTEXITCODE -ne 0) {
 # Mark portable mode
 Set-Content -Path (Join-Path $portableDir "relay.portable") -Value "Portable mode enabled. Settings are stored under .\data\settings.json." -Encoding UTF8
 
-# Optionally bundle offline RU <-> EN quantized MarianMT ONNX models for instant zero-config offline translation
+# Optionally bundle offline RU <-> EN and RU <-> UK quantized MarianMT ONNX models for instant zero-config offline translation
 $modelsCache = Join-Path $repoRoot "models-cache"
 if ($IncludeBundledRuEnModels -and (Test-Path $modelsCache)) {
-    Write-Host "==> Bundling offline quantized RU <-> EN ONNX models..."
+    Write-Host "==> Bundling offline quantized RU <-> EN and RU <-> UK ONNX models..."
     $targetModels = Join-Path $portableDir "models"
     New-Item -ItemType Directory -Force -Path $targetModels | Out-Null
-    foreach ($pair in @("ru-en", "en-ru")) {
+    foreach ($pair in @("ru-en", "en-ru", "ru-uk", "uk-ru")) {
         $src = Join-Path $modelsCache $pair
         if (Test-Path $src) {
             Copy-Item -Recurse -Force $src (Join-Path $targetModels $pair)

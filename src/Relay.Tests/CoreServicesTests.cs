@@ -245,6 +245,18 @@ public sealed class CoreServicesTests
         Assert.Single(direct.Steps);
         Assert.Equal("ru-en", direct.Steps[0].PairId);
 
+        var directRuUk = MarianModelCatalog.ResolvePlan("ru", "uk");
+        Assert.NotNull(directRuUk);
+        Assert.False(directRuUk!.UsesEnglishPivot);
+        Assert.Single(directRuUk.Steps);
+        Assert.Equal("ru-uk", directRuUk.Steps[0].PairId);
+
+        var directUkRu = MarianModelCatalog.ResolvePlan("uk", "ru");
+        Assert.NotNull(directUkRu);
+        Assert.False(directUkRu!.UsesEnglishPivot);
+        Assert.Single(directUkRu.Steps);
+        Assert.Equal("uk-ru", directUkRu.Steps[0].PairId);
+
         var pivot = MarianModelCatalog.ResolvePlan("ru", "de");
         Assert.NotNull(pivot);
         Assert.True(pivot!.UsesEnglishPivot);
@@ -298,6 +310,19 @@ public sealed class CoreServicesTests
 
         Assert.True(InstantChatDictionary.TryTranslate("wyd rn?", "en", "ru", useEnglishSlangOutput: false, out var ruWyd));
         Assert.Equal("Что делаешь прямо сейчас?", ruWyd);
+
+        // Russian <-> Ukrainian instant chat phrases
+        Assert.True(InstantChatDictionary.TryTranslate("привет", "ru", "uk", useEnglishSlangOutput: false, out var ukHi));
+        Assert.Equal("Привіт", ukHi);
+
+        Assert.True(InstantChatDictionary.TryTranslate("го в роблокс", "ru", "uk", useEnglishSlangOutput: false, out var ukRoblox));
+        Assert.Equal("Погнали в Roblox", ukRoblox);
+
+        Assert.True(InstantChatDictionary.TryTranslate("дякую", "uk", "ru", useEnglishSlangOutput: false, out var ruThanks));
+        Assert.Equal("Спасибо", ruThanks);
+
+        Assert.True(InstantChatDictionary.TryTranslate("доброго ранку", "uk", "ru", useEnglishSlangOutput: false, out var ruMorning));
+        Assert.Equal("Доброе утро", ruMorning);
 
         // Longer custom sentences must fall through to ONNX/cloud
         Assert.False(InstantChatDictionary.TryTranslate("Заходи в лобби, начинаем через минуту!", "ru", "en", false, out _));

@@ -127,4 +127,75 @@ public sealed class LocalMarianOnnxTests
         Assert.Contains("thx", ruToUsSlang.TranslatedText, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("tmrw", ruToUsSlang.TranslatedText, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    public async Task LocalMarianOnnx_TranslatesRussianToUkrainianAndBackOffline_WhenModelsInstalled()
+    {
+        var repoModelsDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "models-cache"));
+        var localAppModelsDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Relay",
+            "models");
+        var modelsDir = Directory.Exists(repoModelsDir) ? repoModelsDir : localAppModelsDir;
+
+        var manager = new MarianModelManager(() => modelsDir);
+        var ruUk = MarianModelCatalog.FindDirect("ru", "uk")!;
+        var ukRu = MarianModelCatalog.FindDirect("uk", "ru")!;
+
+        if (!manager.IsInstalled(ruUk) || !manager.IsInstalled(ukRu))
+        {
+            _output.WriteLine($"Local RU<->UK models not installed at {modelsDir}; skipping live inference assertion.");
+            return;
+        }
+
+        using var provider = new LocalMarianProvider(manager);
+
+        var ruToUk = await provider.TranslateAsync(new TranslationRequest(
+            "Привет, во что сегодня будем играть в роблокс? Заходи в лобби через минуту! 🎮 @alex",
+            "ru",
+            "uk",
+            TranslationStyle.Gaming,
+            TranslationProviderKind.LocalMarianOnnx));
+
+        _output.WriteLine($"RU -> UK ({ruToUk.LatencyMs} ms): {ruToUk.TranslatedText}");
+        Assert.Equal("ru", ruToUk.DetectedSourceLanguage);
+        Assert.Equal("uk", ruToUk.TargetLanguage);
+        Assert.Contains("Roblox", ruToUk.TranslatedText);
+        Assert.Contains("🎮", ruToUk.TranslatedText);
+        Assert.Contains("@alex", ruToUk.TranslatedText);
+        Assert.Contains(ruToUk.TranslatedText, c => c is >= '\u0400' and <= '\u04FF');
+
+        var ukToRu = await provider.TranslateAsync(new TranslationRequest(
+            "Привіт, у що сьогодні будемо грати в майнкрафт? Заходь у лобі через хвилину! 🔥 @alex",
+            "uk",
+            "ru",
+            TranslationStyle.Gaming,
+            TranslationProviderKind.LocalMarianOnnx));
+
+        _output.WriteLine($"UK -> RU ({ukToRu.LatencyMs} ms): {ukToRu.TranslatedText}");
+        Assert.Equal("uk", ukToRu.DetectedSourceLanguage);
+        Assert.Equal("ru", ukToRu.TargetLanguage);
+        Assert.Contains("Minecraft", ukToRu.TranslatedText);
+        Assert.Contains("🔥", ukToRu.TranslatedText);
+        Assert.Contains("@alex", ukToRu.TranslatedText);
+        Assert.Contains(ukToRu.TranslatedText, c => c is >= '\u0400' and <= '\u04FF');
+
+        var ruEveryday = await provider.TranslateAsync(new TranslationRequest(
+            "Спасибо большое за помощь, напиши мне когда освободишься!",
+            "ru",
+            "uk",
+            TranslationStyle.Natural,
+            TranslationProviderKind.LocalMarianOnnx));
+        _output.WriteLine($"RU -> UK Everyday ({ruEveryday.LatencyMs} ms): {ruEveryday.TranslatedText}");
+        Assert.Contains(ruEveryday.TranslatedText, c => c is 'і' or 'ї' or 'є' or 'І' or 'Ї' or 'Є');
+
+        var ukEveryday = await provider.TranslateAsync(new TranslationRequest(
+            "Дякую велике за допомогу, напиши мені коли звільнишся!",
+            "uk",
+            "ru",
+            TranslationStyle.Natural,
+            TranslationProviderKind.LocalMarianOnnx));
+        _output.WriteLine($"UK -> RU Everyday ({ukEveryday.LatencyMs} ms): {ukEveryday.TranslatedText}");
+        Assert.Contains("Спасибо", ukEveryday.TranslatedText, StringComparison.OrdinalIgnoreCase);
+    }
 }

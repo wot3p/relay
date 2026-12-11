@@ -221,6 +221,16 @@
                                     </StackPanel>
                                 </Grid>
 
+                                <!-- Quick 1-click language pair presets -->
+                                <WrapPanel Margin="0,-10,0,14">
+                                    <Button Style="{StaticResource RelayChipButton}" Content="RU ↔ EN" Padding="8,3" FontSize="11" Margin="0,0,6,0"
+                                            Command="{Binding SetQuickRouteCommand}" CommandParameter="auto:en"/>
+                                    <Button Style="{StaticResource RelayChipButton}" Content="RU → UK" Padding="8,3" FontSize="11" Margin="0,0,6,0"
+                                            Command="{Binding SetQuickRouteCommand}" CommandParameter="ru:uk"/>
+                                    <Button Style="{StaticResource RelayChipButton}" Content="UK → RU" Padding="8,3" FontSize="11"
+                                            Command="{Binding SetQuickRouteCommand}" CommandParameter="uk:ru"/>
+                                </WrapPanel>
+
                                 <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,16"/>
 
                                 <!-- Translation Style -->

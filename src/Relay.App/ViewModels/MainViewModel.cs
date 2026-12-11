@@ -650,6 +650,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
     // --- Commands ---
     public RelayCommand SwapLanguagesCommand { get; }
+    public RelayCommand SetQuickRouteCommand { get; }
     public AsyncRelayCommand TranslateWorkspaceCommand { get; }
     public RelayCommand ClearWorkspaceCommand { get; }
     public RelayCommand CopyWorkspaceResultCommand { get; }
@@ -696,6 +697,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         Overlay.SizeMode = _settings.OverlaySize;
 
         SwapLanguagesCommand = new RelayCommand(SwapLanguages);
+        SetQuickRouteCommand = new RelayCommand(SetQuickRoute);
         TranslateWorkspaceCommand = new AsyncRelayCommand(() => TranslateWorkspaceAsync());
         ClearWorkspaceCommand = new RelayCommand(() => TranslatorInput = string.Empty);
         CopyWorkspaceResultCommand = new RelayCommand(CopyWorkspaceResult);
@@ -931,6 +933,26 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
         ApplyAndRegisterHotkeys();
         SaveSettings();
+    }
+
+    private void SetQuickRoute(object? param)
+    {
+        if (param is not string route || !route.Contains(':'))
+            return;
+
+        var parts = route.Split(':', 2);
+        var src = parts[0].Trim().ToLowerInvariant();
+        var tgt = parts[1].Trim().ToLowerInvariant();
+        if (string.IsNullOrEmpty(src) || string.IsNullOrEmpty(tgt) || tgt == "auto")
+            return;
+
+        _settings.SourceLanguageCode = src;
+        _settings.TargetLanguageCode = tgt;
+        OnPropertyChanged(nameof(SelectedSourceLanguage));
+        OnPropertyChanged(nameof(SelectedTargetLanguage));
+        OnPropertyChanged(nameof(ActiveRouteBadge));
+        SaveSettings();
+        TriggerWorkspaceAutoTranslate();
     }
 
     private void SwapLanguages()
