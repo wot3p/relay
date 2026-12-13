@@ -12,8 +12,8 @@ const PREVIEW_ONLY = process.argv.includes('--preview-only');
 const POSITIONAL = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const PREVIEW_DIR = POSITIONAL[0] || path.join(OUT_DIR, 'previews');
 const FPS = 60;
-const DURATION_SEC = 34;
-const TOTAL_FRAMES = FPS * DURATION_SEC; // 2,040 frames
+const DURATION_SEC = 30;
+const TOTAL_FRAMES = FPS * DURATION_SEC; // 1,800 frames @ 128 BPM
 const WORKERS = 2; // 2 fully isolated Chrome processes (1 tab each -> zero compositor deadlock)
 
 const CHROME_CANDIDATES = [
@@ -33,21 +33,21 @@ const MIME = {
 };
 
 const AUDIT_FRAMES = new Map([
-  [125,  '01-s1-open-type.png'],
-  [255,  '02-s2-discord-wide.png'],
-  [410,  '03-s2-discord-altt-macro.png'],
-  [620,  '04-s2-discord-typing-live.png'],
-  [685,  '05-s2-discord-altg-swapped.png'],
-  [825,  '06-s2-discord-sent-react.png'],
-  [945,  '07-s3-gallery-ru-uk.png'],
-  [1075, '08-s3-gallery-uk-ru.png'],
-  [1335, '09-s4-theme-porcelain.png'],
-  [1430, '10-s4-3window-stack.png'],
-  [1520, '11-s5-237ms.png'],
-  [1610, '12-s5-36mb-light.png'],
-  [1700, '13-s5-0-injections.png'],
-  [1810, '14-s6-quick-translate.png'],
-  [1980, '15-s6-studio-finale.png']
+  [65,   '01-s1-dark-words.png'],
+  [125,  '02-s1-white-flash.png'],
+  [168,  '03-t12-ztunnel-cut.png'],
+  [330,  '04-s2-discord-altt-gimbal.png'],
+  [575,  '05-s2-discord-altg-blade.png'],
+  [765,  '06-t23-whippan-blur.png'],
+  [850,  '07-s3-gallery-ru-uk.png'],
+  [884,  '08-s3-3d-flip-mid.png'],
+  [1014, '09-t34-portal-expand.png'],
+  [1188, '10-s4-porcelain-flash.png'],
+  [1290, '11-s4-5card-3d-orbit.png'],
+  [1446, '12-t5-curtain-36mb.png'],
+  [1528, '13-t5-diag-slash-0inj.png'],
+  [1645, '14-s6-3d-parallax-altq.png'],
+  [1765, '15-s6-studio-finale.png']
 ]);
 
 function startStaticServer(rootDir) {
@@ -335,7 +335,7 @@ async function main() {
     ]);
 
     await runFfmpeg([
-      '-y', '-ss', '00:00:07.10', '-i', masterMp4,
+      '-y', '-ss', '00:00:05.50', '-i', masterMp4,
       '-vframes', '1', '-q:v', '2',
       posterJpg
     ]);
