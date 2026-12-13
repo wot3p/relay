@@ -1154,6 +1154,7 @@
     ru: {
       skip: "Перейти к скачиванию",
       nav_how: "В деле",
+      nav_video: "Видео",
       nav_themes: "8 дизайнов",
       nav_keys: "Клавиши",
       nav_speed: "Замеры",
@@ -1162,7 +1163,19 @@
       hero_title: 'Пиши на своём.<br><span class="title-dim">Тебя поймут везде.</span>',
       hero_lead: "Нативный переводчик реального времени для Windows 10/11. Переводит Discord, Roblox, Steam и Telegram прямо поверх поля ввода — от 237 мс офлайн, за <2 мс для частых фраз, с американским сленгом и без перехвата паролей.",
       hero_dl: "Скачать для Windows x64",
+      hero_watch: "Смотреть ролик (0:34)",
       hero_alt: "Установщик и SHA-256",
+      vid_title: "Посмотри Relay в действии за 34 секунды",
+      vid_sub: "Живой перевод чата Discord и Roblox, прямой офлайн RU ↔ UK, морфинг всех 8 дизайнов и реальные замеры — в 60 FPS со звуком.",
+      vid_play: "Смотреть промо-ролик",
+      vid_play_sub: "0:34 · 60 FPS · Со звуком",
+      vid_dl_master: "↓ Full HD 1080p60 MP4",
+      ch_1: "Сигнал",
+      ch_2: "Alt+T и Alt+G",
+      ch_3: "RU ↔ UK офлайн",
+      ch_4: "8 дизайнов",
+      ch_5: "Скорость и RAM",
+      ch_6: "Alt+Q и v1.1",
       fact_win_k: "Платформа",
       fact_speed_k: "Офлайн ONNX",
       fact_ram_k: "В трее",
@@ -1222,6 +1235,7 @@
     en: {
       skip: "Skip to download",
       nav_how: "Live demo",
+      nav_video: "Film",
       nav_themes: "8 designs",
       nav_keys: "Shortcuts",
       nav_speed: "Benchmarks",
@@ -1230,7 +1244,19 @@
       hero_title: 'Write in yours.<br><span class="title-dim">Be understood anywhere.</span>',
       hero_lead: "Native real-time desktop translator for Windows 10/11. Works across Discord, Roblox, Steam, and Telegram right beside your input box — from 237 ms offline ONNX (<2 ms for common phrases), native US slang decoding, and zero password capture.",
       hero_dl: "Download for Windows x64",
+      hero_watch: "Watch film (0:34)",
       hero_alt: "Installer & SHA-256",
+      vid_title: "See Relay in action in 34 seconds",
+      vid_sub: "Live Discord & Roblox slang translation, direct offline RU ↔ UK, all 8 structural themes morphing on the beat, and measured benchmarks — 60 FPS with sound.",
+      vid_play: "Watch launch film",
+      vid_play_sub: "0:34 · 60 FPS · With sound",
+      vid_dl_master: "↓ Full HD 1080p60 MP4",
+      ch_1: "Signal",
+      ch_2: "Alt+T & Alt+G",
+      ch_3: "RU ↔ UK Offline",
+      ch_4: "8 Designs",
+      ch_5: "Speed & RAM",
+      ch_6: "Alt+Q & v1.1",
       fact_win_k: "Platform",
       fact_speed_k: "Offline ONNX",
       fact_ram_k: "Tray idle",
@@ -1342,5 +1368,55 @@
     if (heroDl) heroDl.href = portableUrl;
     if (portDl) portDl.href = portableUrl;
     if (instDl) instDl.href = installerUrl;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Official Promo Launch Film Player + Chapter Navigation
+     ------------------------------------------------------------------------ */
+  const promoVideo = document.getElementById("promoVideo");
+  const cinemaPlayBtn = document.getElementById("cinemaPlayBtn");
+  const heroWatchBtn = document.getElementById("heroWatchFilmBtn");
+  const chapterBtns = Array.from(document.querySelectorAll(".chapter-pill[data-seek]"));
+
+  function syncCinemaOverlay() {
+    if (!promoVideo || !cinemaPlayBtn) return;
+    const playing = !promoVideo.paused && !promoVideo.ended;
+    cinemaPlayBtn.classList.toggle("is-hidden", playing || promoVideo.currentTime > 0.25);
+  }
+
+  if (promoVideo) {
+    cinemaPlayBtn?.addEventListener("click", () => {
+      promoVideo.play().catch(() => {});
+    });
+
+    heroWatchBtn?.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      document.getElementById("promo-video")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { promoVideo.play().catch(() => {}); }, 360);
+    });
+
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = parseFloat(btn.getAttribute("data-seek") || "0");
+        promoVideo.currentTime = isFinite(sec) ? sec : 0;
+        promoVideo.play().catch(() => {});
+      });
+    });
+
+    promoVideo.addEventListener("play", syncCinemaOverlay);
+    promoVideo.addEventListener("pause", syncCinemaOverlay);
+    promoVideo.addEventListener("ended", () => {
+      promoVideo.currentTime = 0;
+      syncCinemaOverlay();
+    });
+    promoVideo.addEventListener("timeupdate", () => {
+      const t = promoVideo.currentTime;
+      let activeIdx = 0;
+      chapterBtns.forEach((b, i) => {
+        const start = parseFloat(b.getAttribute("data-seek") || "0");
+        if (t >= start - 0.1) activeIdx = i;
+      });
+      chapterBtns.forEach((b, i) => b.classList.toggle("is-active", i === activeIdx));
+    });
   }
 })();

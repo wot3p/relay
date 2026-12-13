@@ -1,0 +1,12 @@
+{
+  "name": "relay-promo-video",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  }
+}

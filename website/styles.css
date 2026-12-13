@@ -2879,6 +2879,174 @@ h2 {
   transform: translate(-50%, 0);
 }
 
+/* ==========================================================================
+   OFFICIAL PROMO LAUNCH FILM CINEMA PLAYER
+   ========================================================================== */
+.section-video {
+  padding-top: 34px;
+}
+
+.cinema-shell {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  border: var(--border-w) solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.cinema-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: calc(var(--radius-card) - 4px);
+  overflow: hidden;
+  background: #07090F;
+  border: var(--border-w) solid var(--border);
+}
+
+.cinema-viewport video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #07090F;
+}
+
+.cinema-play-overlay {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(circle at 50% 50%, rgba(7, 10, 18, 0.25), rgba(7, 10, 18, 0.62));
+  color: #FFFFFF;
+  transition: opacity 240ms var(--ease-out), background-color 220ms ease;
+}
+
+.cinema-play-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cinema-play-orb {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #38BDF8));
+  color: #FFFFFF;
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.62),
+    0 0 0 10px rgba(91, 138, 255, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+}
+
+.cinema-play-orb svg {
+  width: 30px;
+  height: 30px;
+}
+
+.cinema-play-overlay:hover .cinema-play-orb {
+  transform: scale(1.08);
+  box-shadow:
+    0 24px 62px rgba(0, 0, 0, 0.72),
+    0 0 0 14px rgba(91, 138, 255, 0.26),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
+}
+
+.cinema-play-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(11, 14, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.cinema-play-text strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.cinema-play-text span {
+  font-size: 11.5px;
+  color: #B4C6EA;
+}
+
+.cinema-chapters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 2px 2px;
+}
+
+.chapter-pill {
+  border: var(--border-w) solid var(--border);
+  background: var(--bg-control);
+  color: var(--text-2);
+  border-radius: var(--radius-badge);
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.chapter-pill span.mono {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.chapter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chapter-pill.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.chapter-pill.is-active span.mono {
+  color: var(--accent);
+}
+
+.chapter-dl {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: var(--radius-badge);
+  border: var(--border-w) solid var(--border);
+  background: var(--bg-control);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.chapter-dl:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 @media (max-width: 1180px) {
   .hud-chip {
     display: none;

@@ -38,6 +38,7 @@
 
       <nav class="site-nav" aria-label="Навигация">
         <a href="#live-demo" data-i18n="nav_how">В деле</a>
+        <a href="#promo-video" data-i18n="nav_video">Видео</a>
         <a href="#themes" data-i18n="nav_themes">8 дизайнов</a>
         <a href="#shortcuts" data-i18n="nav_keys">Клавиши</a>
         <a href="#benchmarks" data-i18n="nav_speed">Замеры</a>
@@ -88,12 +89,12 @@
                 <span data-i18n="hero_dl">Скачать для Windows x64</span>
               </span>
             </a>
-            <a class="btn btn-secondary btn-lg" href="#download">
+            <a class="btn btn-secondary btn-lg" href="#promo-video" id="heroWatchFilmBtn">
               <span class="btn-surface">
-                <span data-i18n="hero_alt">Установщик и SHA-256</span>
-                <svg class="ico ico-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                  <path d="M4.5 9H13.5M13.5 9L9.75 5.25M13.5 9L9.75 12.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7 5.2L15.2 10L7 14.8V5.2Z" fill="currentColor"/>
                 </svg>
+                <span data-i18n="hero_watch">Смотреть ролик (0:34)</span>
               </span>
             </a>
           </div>
@@ -377,6 +378,73 @@
               <span class="mq-dst">yo, what we playing today?</span>
               <span class="mq-tag mono">Natural</span>
             </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICIAL PROMO LAUNCH FILM SHOWCASE (60 FPS + SOUND + CHAPTER JUMP) -->
+    <section class="section section-video reveal-section" id="promo-video">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="vid_title">Посмотри Relay в действии за 34 секунды</h2>
+            <p class="section-sub" data-i18n="vid_sub">
+              Живой перевод чата Discord и Roblox, прямой офлайн RU ↔ UK, морфинг всех 8 дизайнов и реальные замеры — в 60 FPS со звуком.
+            </p>
+          </div>
+          <div class="theme-live-readout mono">60 FPS · 1080p Master · Stereo</div>
+        </div>
+
+        <div class="cinema-shell spotlight-card beam-border">
+          <div class="cinema-viewport" id="cinemaViewport">
+            <video id="promoVideo"
+                   src="assets/relay-promo-web.mp4"
+                   poster="assets/relay-promo-poster.jpg"
+                   controls
+                   playsinline
+                   preload="metadata"></video>
+            <button type="button" class="cinema-play-overlay" id="cinemaPlayBtn" aria-label="Запустить рекламный ролик Relay">
+              <span class="cinema-play-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M8.5 6.2L18.5 12L8.5 17.8V6.2Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="cinema-play-text">
+                <strong data-i18n="vid_play">Смотреть промо-ролик</strong>
+                <span class="mono" data-i18n="vid_play_sub">0:34 · 60 FPS · Со звуком</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="cinema-chapters" role="group" aria-label="Главы видео">
+            <button type="button" class="chapter-pill is-active" data-seek="0">
+              <span class="mono">0:00</span>
+              <span data-i18n="ch_1">Сигнал</span>
+            </button>
+            <button type="button" class="chapter-pill" data-seek="4">
+              <span class="mono">0:04</span>
+              <span data-i18n="ch_2">Alt+T и Alt+G</span>
+            </button>
+            <button type="button" class="chapter-pill" data-seek="11.5">
+              <span class="mono">0:11</span>
+              <span data-i18n="ch_3">RU ↔ UK офлайн</span>
+            </button>
+            <button type="button" class="chapter-pill" data-seek="16">
+              <span class="mono">0:16</span>
+              <span data-i18n="ch_4">8 дизайнов</span>
+            </button>
+            <button type="button" class="chapter-pill" data-seek="21.5">
+              <span class="mono">0:21</span>
+              <span data-i18n="ch_5">Скорость и RAM</span>
+            </button>
+            <button type="button" class="chapter-pill" data-seek="26.5">
+              <span class="mono">0:26</span>
+              <span data-i18n="ch_6">Alt+Q и v1.1</span>
+            </button>
+            <a class="chapter-dl mono" id="dlPromoMasterLink" href="https://github.com/wot3p/relay/releases/download/v1.1.0/Relay-Promo-1080p60.mp4" download="Relay-Promo-1080p60.mp4" data-i18n="vid_dl_master">
+              ↓ Full HD 1080p60 MP4
+            </a>
           </div>
         </div>
       </div>
