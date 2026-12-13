@@ -1,2038 +1,2623 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
-<title>Relay Promo Film — 1080p60 Master</title>
-<link rel="stylesheet" href="./assets/fonts/fonts.css" />
+<meta charset="UTF-8">
+<title>Relay — Official Launch Film v2 (1920x1080 @ 60fps)</title>
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1920px;
     height: 1080px;
     overflow: hidden;
-    background: #07090F;
-    color: #F4F7FC;
+    background: #09090B;
+    color: #F4F4F6;
     font-family: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: geometricPrecision;
   }
 
-  .film-frame {
+  #stage {
     position: relative;
     width: 1920px;
     height: 1080px;
     overflow: hidden;
-    background: #07090F;
+    background: #09090B;
   }
 
-  #bgCanvas {
+  /* Soft physical overhead studio softbox (NO neon blobs, NO cyber grid, NO stars) */
+  #studio-bg {
     position: absolute;
     inset: 0;
-    width: 1920px;
-    height: 1080px;
+    background: #09090B;
     z-index: 0;
   }
-
-  /* Subtle film vignette + clean cinema framing */
-  .vignette {
+  #studio-keylight {
     position: absolute;
     inset: 0;
+    background: radial-gradient(ellipse 85% 58% at 50% -14%, rgba(255, 255, 255, 0.068), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  /* Subtle photographic film grain (organic cinema finish) */
+  #film-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.028;
     pointer-events: none;
     z-index: 90;
-    background: radial-gradient(ellipse 84% 78% at 50% 48%, transparent 56%, rgba(3, 5, 10, 0.62) 100%);
+    mix-blend-mode: overlay;
   }
-
-  .fade-curtain {
-    position: absolute;
-    inset: 0;
-    background: #05070C;
-    z-index: 95;
-    pointer-events: none;
-    opacity: 0;
-  }
-
-  .mono { font-family: 'JetBrains Mono', monospace; }
-  .display { font-family: 'Manrope', 'Golos Text', sans-serif; letter-spacing: -0.036em; }
 
   .scene {
     position: absolute;
     inset: 0;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     opacity: 0;
-    pointer-events: none;
-    transform-style: preserve-3d;
-    perspective: 1900px;
+    visibility: hidden;
+    z-index: 10;
+    will-change: transform, opacity;
+  }
+  .scene.is-active {
+    visibility: visible;
   }
 
-  /* =========================================================
-     ACT I: THE SIGNAL (0.0s - 4.0s)
-     ========================================================= */
-  .act1-wrap {
+  /* =====================================================================
+     SCENE 1: COLD OPEN · SWISS EDITORIAL TYPOGRAPHY (0.0s -> 3.5s)
+     ===================================================================== */
+  #s1 {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    transform-style: preserve-3d;
-  }
-
-  .emblem-housing {
-    position: relative;
-    width: 152px;
-    height: 152px;
-    border-radius: 38px;
-    background: linear-gradient(155deg, rgba(28, 35, 54, 0.92), rgba(11, 14, 22, 0.96));
-    border: 1.5px solid rgba(128, 165, 255, 0.34);
-    box-shadow:
-      0 32px 84px rgba(0, 0, 0, 0.7),
-      0 0 80px rgba(91, 138, 255, 0.28),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.26);
-    display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    margin-bottom: 52px;
+    background: #09090B;
   }
-
-  .emblem-sheen {
+  .s1-emblem-wrap {
     position: absolute;
-    top: -40%;
-    left: -90%;
-    width: 70%;
-    height: 200%;
-    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
-    transform: rotate(16deg);
-  }
-
-  .mask-line {
-    overflow: hidden;
-    padding: 6px 14px;
-  }
-
-  .hero-h1 {
-    font-size: 112px;
-    font-weight: 800;
-    line-height: 1.06;
-    text-align: center;
-    color: #F6F8FD;
-  }
-
-  .hero-h1.dim {
-    color: rgba(214, 224, 246, 0.78);
-  }
-
-  .accent-word {
-    background: linear-gradient(110deg, #9FC0FF 0%, #5B8AFF 48%, #5CE1E6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero-pill {
-    margin-top: 40px;
-    padding: 13px 28px;
-    border-radius: 999px;
-    background: rgba(16, 22, 35, 0.78);
-    border: 1px solid rgba(118, 154, 255, 0.28);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #B4C8EE;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .dot-live {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #3EE09E;
-    box-shadow: 0 0 14px rgba(62, 224, 158, 0.9);
-  }
-
-  /* =========================================================
-     SHARED SECTION HEADER
-     ========================================================= */
-  .scene-kicker {
-    position: absolute;
-    top: 58px;
-    left: 0;
-    right: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    z-index: 30;
+    gap: 24px;
   }
-
-  .kicker-pill {
-    padding: 7px 18px;
-    border-radius: 999px;
-    background: rgba(91, 138, 255, 0.14);
-    border: 1px solid rgba(91, 138, 255, 0.34);
-    color: #9EC0FF;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-
-  .scene-title {
-    font-size: 58px;
-    font-weight: 800;
-    line-height: 1.08;
-    color: #F6F8FD;
-  }
-
-  .scene-sub {
-    margin-top: 10px;
-    font-size: 23px;
-    font-weight: 400;
-    color: #9AA7C1;
-  }
-
-  /* =========================================================
-     ACT II: 3D LIVE DISCORD / ROBLOX STAGE (4.0s - 11.5s)
-     ========================================================= */
-  .act2-stage {
-    position: relative;
-    width: 1380px;
-    height: 690px;
-    margin-top: 135px;
-    transform-style: preserve-3d;
-  }
-
-  .discord-window {
-    position: absolute;
-    left: 16px;
-    top: 40px;
-    width: 1050px;
-    height: 610px;
-    border-radius: 26px;
-    background: linear-gradient(165deg, rgba(22, 26, 36, 0.95), rgba(14, 17, 25, 0.97));
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
+  .relay-tile {
+    width: 92px;
+    height: 92px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #17181E 0%, #0E0F13 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
-      0 54px 120px rgba(0, 0, 0, 0.72),
-      0 0 0 1px rgba(91, 138, 255, 0.14),
+      0 26px 64px rgba(0, 0, 0, 0.72),
       inset 0 1px 0 rgba(255, 255, 255, 0.16);
     display: flex;
-    overflow: hidden;
-    transform-style: preserve-3d;
-  }
-
-  .dc-rail {
-    width: 82px;
-    background: rgba(10, 12, 18, 0.92);
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 22px 0;
-    gap: 14px;
-  }
-
-  .dc-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
-    display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
-    font-size: 18px;
-    color: #E8EEFC;
-    background: #1C2232;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
   }
-  .dc-icon.active {
-    background: linear-gradient(145deg, #5B8AFF, #3B64D8);
-    border-radius: 14px;
-    box-shadow: 0 0 26px rgba(91, 138, 255, 0.55);
+  .relay-tile-sheen {
+    position: absolute;
+    inset: -35%;
+    background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.22) 50%, transparent 58%);
+    transform: translateX(-140%);
   }
-
-  .dc-channels {
-    width: 230px;
-    background: rgba(15, 18, 27, 0.95);
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 22px 16px;
-  }
-
-  .dc-srv-title {
-    font-size: 17px;
+  .s1-wordmark {
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
     font-weight: 700;
-    color: #EEF3FC;
-    margin-bottom: 18px;
-    padding-left: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9A9DA8;
   }
 
-  .dc-ch {
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 16px;
-    color: #7D8AA5;
-    margin-bottom: 4px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .dc-ch.active {
-    background: rgba(91, 138, 255, 0.16);
-    color: #F2F6FF;
-    font-weight: 600;
-  }
-
-  .dc-main {
-    flex: 1;
+  .s1-hero-type {
+    position: absolute;
     display: flex;
     flex-direction: column;
-    position: relative;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .type-mask {
+    overflow: hidden;
+    padding: 4px 12px;
+  }
+  .s1-line-1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 98px;
+    font-weight: 800;
+    letter-spacing: -0.048em;
+    line-height: 1.03;
+    color: #F6F6F8;
+  }
+  .s1-line-2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 98px;
+    font-weight: 700;
+    letter-spacing: -0.048em;
+    line-height: 1.03;
+    color: #71747F;
   }
 
-  .dc-topbar {
-    height: 62px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    padding: 0 26px;
+  /* =====================================================================
+     SCENE 2: REAL WINDOWS 11 DESKTOP + PIXEL-ACCURATE DISCORD CLIENT (3.5s -> 14.5s)
+     ===================================================================== */
+  #s2 {
+    background: #0C0D11;
+    overflow: hidden;
+  }
+  #s2-camera {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  /* Calm authentic dark Windows 11 desktop backdrop (zero neon slop) */
+  .win-desktop-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 68% 60% at 24% 82%, rgba(56, 72, 108, 0.22), transparent 65%),
+      radial-gradient(ellipse 62% 55% at 80% 18%, rgba(44, 52, 74, 0.24), transparent 62%),
+      linear-gradient(145deg, #101218 0%, #0A0B0F 55%, #0F1117 100%);
+  }
+
+  /* Pixel-accurate Windows Discord Desktop Window */
+  .dc-window {
+    position: absolute;
+    left: 110px;
+    top: 52px;
+    width: 1700px;
+    height: 976px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1E1F22;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 42px 110px rgba(0, 0, 0, 0.78),
+      0 8px 24px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', 'Golos Text', system-ui, sans-serif;
+    color: #DBDEE1;
+  }
+
+  /* Real Discord Windows Titlebar (24px) */
+  .dc-titlebar {
+    height: 26px;
+    background: #1E1F22;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 0 0 12px;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .dc-wordmark {
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #949BA4;
+  }
+  .dc-win-btns {
+    display: flex;
+    height: 100%;
+  }
+  .dc-win-btn {
+    width: 34px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B5BAC1;
   }
 
-  .dc-topbar-title {
-    font-size: 19px;
-    font-weight: 700;
-    color: #F4F7FC;
-  }
-
-  .dc-topbar-pill {
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(62, 224, 158, 0.14);
-    border: 1px solid rgba(62, 224, 158, 0.34);
-    color: #6AF0B8;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .dc-messages {
+  /* Main 4-Column Discord Shell */
+  .dc-body {
     flex: 1;
-    padding: 28px 28px 18px;
+    display: flex;
+    min-height: 0;
+  }
+
+  /* 1. Server Rail (72px) */
+  .dc-guilds {
+    width: 72px;
+    background: #1E1F22;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    align-items: center;
+    padding: 6px 0 12px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .dc-guild-item {
+    position: relative;
+    width: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dc-pill {
+    position: absolute;
+    left: 0;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: #F2F3F5;
+  }
+  .dc-pill.active { height: 40px; }
+  .dc-pill.unread { height: 8px; }
+  .dc-guild-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #313338;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: #DBDEE1;
+    position: relative;
+  }
+  .dc-guild-icon.is-active {
+    border-radius: 16px;
+    background: #2D313B;
+    color: #FFFFFF;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .dc-guild-sep {
+    width: 32px;
+    height: 2px;
+    border-radius: 1px;
+    background: #35363C;
+    margin: 2px 0;
+  }
+  .dc-badge {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #F23F42;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #1E1F22;
+  }
+
+  /* 2. Channel Sidebar (248px) */
+  .dc-channels {
+    width: 248px;
+    background: #2B2D31;
+    border-top-left-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .dc-server-hdr {
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1F2023;
+    font-size: 15px;
+    font-weight: 700;
+    color: #F2F3F5;
+    flex-shrink: 0;
+  }
+  .dc-chan-list {
+    flex: 1;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dc-cat {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #949BA4;
+    padding: 12px 8px 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-transform: uppercase;
+  }
+  .dc-cat:first-child { padding-top: 2px; }
+  .dc-chan {
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #949BA4;
+  }
+  .dc-chan.active {
+    background: #404249;
+    color: #F2F3F5;
+    font-weight: 600;
+  }
+  .dc-chan.unread {
+    color: #F2F3F5;
+    font-weight: 600;
+  }
+  .dc-voice-users {
+    padding: 2px 0 6px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dc-vuser {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 13.5px;
+    color: #B5BAC1;
+  }
+  .dc-vav {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .dc-vav.speaking {
+    box-shadow: 0 0 0 2px #2B2D31, 0 0 0 4px #23A55A;
+  }
+  .dc-voice-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #80848E;
+    background: #1E1F22;
+    padding: 1px 6px;
+    border-radius: 8px;
+  }
+
+  /* Bottom User Dock (54px) */
+  .dc-user-dock {
+    height: 54px;
+    background: #232428;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .dc-me {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .dc-me-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2D6A4F, #1B4332);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .dc-status-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #23A55A;
+    border: 2.5px solid #232428;
+  }
+  .dc-me-name { font-size: 13.5px; font-weight: 600; color: #F2F3F5; line-height: 1.15; }
+  .dc-me-sub  { font-size: 11.5px; color: #949BA4; line-height: 1.15; }
+  .dc-dock-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #B5BAC1;
+  }
+
+  /* 3. Main Chat Column */
+  .dc-chat {
+    flex: 1;
+    background: #313338;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+  }
+  .dc-chat-hdr {
+    height: 48px;
+    padding: 0 16px;
+    border-bottom: 1px solid #26272B;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .dc-chat-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #F2F3F5;
+  }
+  .dc-chat-div {
+    width: 1px;
+    height: 22px;
+    background: #3F4147;
+    margin: 0 4px;
+  }
+  .dc-chat-topic {
+    font-size: 13.5px;
+    color: #949BA4;
+  }
+  .dc-chat-tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #B5BAC1;
+  }
+  .dc-search-box {
+    width: 148px;
+    height: 25px;
+    border-radius: 4px;
+    background: #1E1F22;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: #949BA4;
+  }
+
+  /* Messages Stream */
+  .dc-messages {
+    flex: 1;
+    padding: 20px 0 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 14px;
+    position: relative;
+  }
+  .dc-date-sep {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 6px;
+    color: #949BA4;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .dc-date-sep::before, .dc-date-sep::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #3F4147;
   }
 
   .dc-msg {
+    position: relative;
     display: flex;
-    gap: 16px;
     align-items: flex-start;
+    gap: 16px;
+    padding: 4px 24px 6px 20px;
+    transition: background-color 120ms ease;
   }
-
-  .dc-avatar {
-    width: 48px;
-    height: 48px;
+  .dc-msg.is-hovered {
+    background: rgba(4, 4, 5, 0.14);
+  }
+  .dc-msg-toolbar {
+    position: absolute;
+    right: 22px;
+    top: -14px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: #2B2D31;
+    border: 1px solid #222428;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #B5BAC1;
+    opacity: 0;
+  }
+  .dc-av {
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     flex-shrink: 0;
+    margin-top: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
-    font-size: 19px;
-    color: #FFF;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
   }
-  .av-kyle { background: linear-gradient(135deg, #F97316, #EC4899); }
-  .av-alex { background: linear-gradient(135deg, #38BDF8, #6366F1); }
-
+  .dc-msg-body {
+    flex: 1;
+    min-width: 0;
+  }
   .dc-msg-meta {
     display: flex;
     align-items: baseline;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .dc-author {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .dc-time {
+    font-size: 12px;
+    color: #949BA4;
+  }
+  .dc-text {
+    font-size: 16px;
+    line-height: 1.42;
+    color: #DBDEE1;
+    position: relative;
+    display: inline-block;
+  }
+  /* Authentic OS text selection highlight driven dynamically */
+  .dc-sel-wrap {
+    position: relative;
+    display: inline;
+  }
+  .dc-sel-bg {
+    position: absolute;
+    left: -2px;
+    top: -1px;
+    bottom: -1px;
+    width: 0%;
+    background: rgba(88, 101, 242, 0.44);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .dc-sel-txt {
+    position: relative;
+    z-index: 1;
+  }
+
+  .dc-reactions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .dc-react {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 7px;
+    background: #2B2D31;
+    border: 1px solid #3C3E44;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #B5BAC1;
+  }
+  .dc-react.mine {
+    background: rgba(88, 101, 242, 0.16);
+    border-color: rgba(88, 101, 242, 0.55);
+    color: #DEE0FC;
+  }
+
+  /* Outgoing message sent into thread at 12.65s */
+  #dc-sent-msg {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Real Discord Composer Area */
+  .dc-composer-wrap {
+    padding: 0 18px 22px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .dc-composer {
+    height: 46px;
+    border-radius: 8px;
+    background: #383A40;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    border: 1px solid transparent;
+  }
+  .dc-composer-text {
+    flex: 1;
+    font-size: 15.5px;
+    color: #DBDEE1;
+    position: relative;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .dc-placeholder {
+    color: #6D6F78;
+    position: absolute;
+    left: 0;
+  }
+  .dc-draft-ru, .dc-draft-en {
+    position: absolute;
+    left: 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+  }
+  .dc-caret {
+    display: inline-block;
+    width: 1.5px;
+    height: 19px;
+    background: #F2F3F5;
+    margin-left: 1px;
+  }
+  .dc-composer-icons {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #B5BAC1;
+  }
+  .dc-typing-hint {
+    position: absolute;
+    left: 22px;
+    bottom: 4px;
+    font-size: 11.5px;
+    color: #949BA4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* 4. Right Members List (240px) */
+  .dc-members {
+    width: 240px;
+    background: #2B2D31;
+    padding: 18px 10px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .dc-mem-cat {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #949BA4;
+    padding: 10px 6px 6px;
+    text-transform: uppercase;
+  }
+  .dc-mem-cat:first-child { padding-top: 2px; }
+  .dc-mem {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px 6px;
+    border-radius: 4px;
+  }
+  .dc-mem.offline { opacity: 0.36; }
+  .dc-mem-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .dc-mem-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2.5px solid #2B2D31;
+    background: #23A55A;
+  }
+  .dc-mem-dot.idle { background: #F0B232; }
+  .dc-mem-name { font-size: 14.5px; font-weight: 500; line-height: 1.15; }
+  .dc-mem-act  { font-size: 11.5px; color: #949BA4; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px; }
+
+  /* =====================================================================
+     AUTHENTIC RELAY WPF FLOATING OVERLAY (PIXEL-MATCHED TO REAL APP)
+     ===================================================================== */
+  .relay-wpf-overlay {
+    position: absolute;
+    width: 472px;
+    border-radius: 14px;
+    background: #111319;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, 0.65),
+      0 2px 8px rgba(0, 0, 0, 0.4);
+    padding: 13px 15px 12px;
+    color: #F4F5F8;
+    font-family: 'Segoe UI', 'Golos Text', sans-serif;
+    z-index: 30;
+    opacity: 0;
+  }
+  .rwo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+  .rwo-route {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #E2E5EE;
+  }
+  .rwo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5B8AFF;
+  }
+  .rwo-style {
+    color: #8E93A4;
+    font-weight: 500;
+  }
+  .rwo-meta {
+    display: flex;
+    align-items: center;
     gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #7D8292;
+  }
+  .rwo-result {
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.38;
+    color: #F7F8FA;
     margin-bottom: 6px;
   }
-  .dc-author { font-size: 18px; font-weight: 700; color: #F2F5FC; }
-  .dc-time { font-size: 14px; color: #6F7C97; }
-
-  .dc-text {
-    font-size: 22px;
-    line-height: 1.45;
-    color: #DDE5F5;
-    padding: 6px 10px;
-    margin-left: -10px;
-    border-radius: 10px;
-    transition: none;
-  }
-  .dc-text.highlighted {
-    background: rgba(91, 138, 255, 0.28);
-    box-shadow: inset 0 0 0 1.5px rgba(122, 165, 255, 0.65);
-    color: #FFFFFF;
-  }
-
-  .dc-input-wrap {
-    padding: 0 26px 26px;
-    position: relative;
-  }
-
-  .dc-input-box {
-    position: relative;
-    min-height: 68px;
-    border-radius: 16px;
-    background: rgba(11, 14, 22, 0.94);
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
-    padding: 18px 22px;
-    font-size: 22px;
-    color: #F4F7FC;
-    display: flex;
-    align-items: center;
+  .rwo-source {
+    font-size: 12.5px;
+    color: #7A7F8F;
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 11px;
   }
-
-  .dc-input-box.active-glow {
-    border-color: rgba(91, 138, 255, 0.72);
-    box-shadow: 0 0 34px rgba(91, 138, 255, 0.25);
-  }
-
-  .dc-input-box.replaced-glow {
-    border-color: rgba(62, 224, 158, 0.78);
-    box-shadow: 0 0 38px rgba(62, 224, 158, 0.28);
-  }
-
-  .plasma-sweep {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 140px;
-    background: linear-gradient(90deg, transparent, rgba(92, 225, 230, 0.55), rgba(91, 138, 255, 0.8), transparent);
-    filter: blur(4px);
-    pointer-events: none;
-    opacity: 0;
-  }
-
-  .caret-blink {
-    display: inline-block;
-    width: 2.5px;
-    height: 26px;
-    background: #5B8AFF;
-    margin-left: 3px;
-    vertical-align: -5px;
-    border-radius: 2px;
-  }
-
-  .dc-replaced-bar {
-    margin-top: 10px;
+  .rwo-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 15px;
-    color: #6AF0B8;
-    opacity: 0;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12.5px;
+    color: #9A9FAF;
   }
-
-  /* Floating 3D Relay Overlays (Z-elevated) */
-  .relay-float-card {
-    position: absolute;
-    border-radius: 20px;
-    background: rgba(17, 22, 34, 0.96);
-    border: 1.5px solid rgba(118, 160, 255, 0.42);
-    box-shadow:
-      0 32px 76px rgba(0, 0, 0, 0.72),
-      0 0 54px rgba(91, 138, 255, 0.26),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    padding: 18px 22px;
-    transform-style: preserve-3d;
-    opacity: 0;
-  }
-
-  .rf-incoming {
-    width: 490px;
-    right: -85px;
-    top: 190px;
-  }
-
-  .rf-outgoing {
-    width: 660px;
-    left: 335px;
-    bottom: 186px;
-  }
-
-  .rf-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-
-  .rf-route {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #B4C8EE;
-  }
-  .rf-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #5B8AFF;
-    box-shadow: 0 0 12px #5B8AFF;
-  }
-  .rf-meta {
-    font-size: 13px;
-    color: #7D90B4;
-  }
-  .rf-body {
-    font-size: 22px;
+  .rwo-brand {
+    font-size: 12px;
     font-weight: 600;
-    line-height: 1.38;
-    color: #FFFFFF;
+    color: #6B7080;
   }
-  .rf-chips {
-    margin-top: 12px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .rf-chip {
-    padding: 5px 11px;
-    border-radius: 8px;
-    background: rgba(62, 224, 158, 0.14);
-    border: 1px solid rgba(62, 224, 158, 0.34);
-    color: #7CF2C2;
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .rf-chip.blue {
-    background: rgba(91, 138, 255, 0.16);
-    border-color: rgba(91, 138, 255, 0.4);
-    color: #A7C4FF;
-  }
-
-  /* 3D Sculpted Mechanical Keycaps */
-  .keycap-dock {
-    position: absolute;
-    left: -10px;
-    bottom: -14px;
+  .rwo-actions {
     display: flex;
     align-items: center;
     gap: 12px;
-    z-index: 40;
-    opacity: 0;
+  }
+  .rwo-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #A7ACB9;
+    font-size: 12.5px;
+  }
+  .rwo-btn-primary {
+    padding: 5px 13px;
+    border-radius: 7px;
+    background: #5B8AFF;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
   }
 
-  .keycap-3d {
-    position: relative;
-    min-width: 84px;
-    height: 76px;
-    padding: 0 22px;
-    border-radius: 16px;
-    background: linear-gradient(180deg, #273046 0%, #171D2C 100%);
-    border: 1.5px solid rgba(162, 189, 255, 0.34);
-    box-shadow:
-      0 10px 0 #0B0E17,
-      0 18px 34px rgba(0, 0, 0, 0.72),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+  /* Understated Studio Shortcut HUD (Fixed top-right outside camera zoom so User Dock stays 100% clear) */
+  #shortcut-hud {
+    position: absolute;
+    right: 54px;
+    top: 44px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px 10px 12px;
+    border-radius: 12px;
+    background: rgba(14, 15, 19, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+    opacity: 0;
+  }
+  .hud-keys {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hud-key {
+    min-width: 34px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 7px;
+    background: #1D1F27;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
-    font-weight: 700;
-    color: #F4F7FC;
-  }
-
-  .keycap-3d.pressed {
-    transform: translateY(8px);
-    background: linear-gradient(180deg, #5B8AFF 0%, #3762D4 100%);
-    border-color: #B4D0FF;
-    box-shadow:
-      0 2px 0 #1B337A,
-      0 0 42px rgba(91, 138, 255, 0.85),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
-    color: #FFFFFF;
-  }
-
-  .keycap-plus {
-    font-size: 26px;
-    font-weight: 700;
-    color: #7D8EAE;
-  }
-
-  .keycap-caption {
-    margin-left: 8px;
-    padding: 10px 18px;
-    border-radius: 12px;
-    background: rgba(14, 18, 29, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
     font-weight: 600;
-    color: #C9D7F2;
+    color: #F4F5F8;
+  }
+  .hud-key.is-pressed {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.65);
+    background: #2B3040;
+    border-color: rgba(255, 255, 255, 0.30);
+  }
+  .hud-plus {
+    font-size: 12px;
+    color: #6B7080;
+  }
+  .hud-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #D2D5DE;
   }
 
-  .beam-svg {
+  /* Authentic Windows Mouse Pointer */
+  #win-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+  }
+
+  /* =====================================================================
+     SCENE 3: GALLERY WHITE · DIRECT OFFLINE RU <-> UK (14.5s -> 19.0s)
+     ===================================================================== */
+  #s3 {
+    background: #F3F2EE;
+    color: #0D0D10;
+    display: flex;
+    align-items: center;
+    padding: 0 124px;
+    gap: 88px;
+  }
+  .s3-left {
+    width: 670px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .s3-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #6D6F78;
+    text-transform: uppercase;
+  }
+  .s3-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 68px;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.03;
+    color: #0D0D10;
+  }
+  .s3-sub {
+    font-size: 22px;
+    line-height: 1.48;
+    color: #555760;
+    max-width: 560px;
+  }
+  .s3-seg {
+    position: relative;
+    margin-top: 12px;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    width: 312px;
+    height: 52px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #E6E4DD;
+    border: 1px solid #D9D6CD;
+  }
+  .s3-seg-thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: 42px;
+    border-radius: 9px;
+    background: #0D0D10;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  }
+  .s3-seg-opt {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: #52545E;
+  }
+  .s3-seg-opt.is-on { color: #FFFFFF; }
+
+  .s3-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .s3-card {
+    background: #FFFFFF;
+    border: 1px solid #DFDDD6;
+    border-radius: 20px;
+    box-shadow:
+      0 26px 64px rgba(15, 16, 22, 0.075),
+      0 2px 6px rgba(15, 16, 22, 0.035);
+    overflow: hidden;
+  }
+  .s3-pane {
+    padding: 34px 38px;
+  }
+  .s3-pane-top {
+    border-bottom: 1px solid #ECEAE3;
+    background: #FAF9F6;
+  }
+  .s3-pane-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7D7F89;
+  }
+  .s3-pane-tag {
+    color: #1A1B20;
+  }
+  .s3-text-box {
+    position: relative;
+    min-height: 92px;
+  }
+  .s3-copy {
     position: absolute;
     inset: 0;
-    width: 1380px;
-    height: 690px;
-    pointer-events: none;
-    z-index: 35;
-    overflow: visible;
-  }
-
-  /* =========================================================
-     ACT III: DIRECT RU <-> UK & SMART DETECTION (11.5s - 16.0s)
-     ========================================================= */
-  .act3-wrap {
-    margin-top: 130px;
-    width: 1520px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transform-style: preserve-3d;
-  }
-
-  .route-pills {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 36px;
-  }
-
-  .route-pill {
-    padding: 12px 26px;
-    border-radius: 14px;
-    background: rgba(18, 23, 36, 0.86);
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
-    font-size: 20px;
-    font-weight: 700;
-    color: #8998B8;
-  }
-
-  .route-pill.active {
-    background: linear-gradient(135deg, rgba(91, 138, 255, 0.28), rgba(56, 189, 248, 0.22));
-    border-color: rgba(114, 175, 255, 0.72);
-    color: #FFFFFF;
-    box-shadow: 0 0 36px rgba(91, 138, 255, 0.38);
-  }
-
-  .ruuk-grid {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 190px 1fr;
-    align-items: center;
-    gap: 18px;
-    transform-style: preserve-3d;
-  }
-
-  .lang-card {
-    height: 290px;
-    border-radius: 26px;
-    background: linear-gradient(160deg, rgba(22, 27, 42, 0.94), rgba(13, 16, 26, 0.96));
-    border: 1.5px solid rgba(255, 255, 255, 0.13);
-    box-shadow: 0 38px 90px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    padding: 32px 36px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .lang-card.target-glow {
-    border-color: rgba(92, 225, 230, 0.54);
-    box-shadow: 0 38px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  }
-
-  .lang-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .lang-badge {
-    padding: 7px 15px;
-    border-radius: 10px;
-    background: rgba(91, 138, 255, 0.18);
-    border: 1px solid rgba(91, 138, 255, 0.36);
-    color: #AEC9FF;
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  .lang-card-text {
+    font-family: 'Manrope', 'Golos Text', sans-serif;
     font-size: 32px;
     font-weight: 600;
-    line-height: 1.38;
-    color: #F6F8FD;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    color: #141519;
   }
-
-  .lang-card-foot {
-    font-size: 16px;
-    color: #7E8FAE;
-  }
-
-  .neural-bridge {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .bridge-orb {
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    background: linear-gradient(140deg, #5B8AFF, #2FD19D);
-    box-shadow: 0 0 46px rgba(91, 138, 255, 0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .bridge-label {
-    font-size: 14px;
+  .s3-copy.is-target {
     font-weight: 700;
-    color: #A2C0F8;
-    text-align: center;
-    line-height: 1.35;
+    color: #09090B;
   }
-
-  .instant-chips-row {
-    margin-top: 38px;
+  .s3-card-foot {
+    padding: 18px 38px;
+    background: #F6F5F1;
+    border-top: 1px solid #ECEAE3;
     display: flex;
-    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #62646E;
   }
-
-  .instant-chip {
-    padding: 14px 24px;
-    border-radius: 16px;
-    background: rgba(18, 23, 35, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 20px;
-    color: #D9E4FA;
+  .s3-chips {
     display: flex;
     align-items: center;
     gap: 12px;
   }
-  .instant-chip .ms-tag {
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: rgba(62, 224, 158, 0.16);
-    color: #6AF0B8;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  /* =========================================================
-     ACT IV: 8 STRUCTURAL DESIGNS CASCADE (16.0s - 21.5s)
-     ========================================================= */
-  .act4-stage {
-    position: relative;
-    width: 1680px;
-    height: 760px;
-    margin-top: 150px;
-    display: flex;
+  .s3-chip {
+    background: #FFFFFF;
+    border: 1px solid #DFDDD6;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14.5px;
+    color: #555760;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    transform-style: preserve-3d;
+    gap: 9px;
+  }
+  .s3-chip strong { color: #0D0D10; font-weight: 600; }
+  .s3-chip .ms {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #6F727C;
   }
 
-  .theme-window-frame {
-    position: relative;
-    width: 1080px;
-    height: 706px;
-    border-radius: 22px;
+  /* =====================================================================
+     SCENE 4: BEAT-LOCKED 8 REAL RUSSIAN RELAY DESIGNS (19.0s -> 24.5s)
+     ===================================================================== */
+  #s4 {
+    background: #09090B;
     overflow: hidden;
-    box-shadow:
-      0 54px 130px rgba(0, 0, 0, 0.78),
-      0 0 0 1.5px rgba(255, 255, 255, 0.18);
-    background: #0D1016;
   }
-
-  .theme-img {
+  #s4-bg {
+    position: absolute;
+    inset: 0;
+    background: #09090B;
+  }
+  .s4-stage {
+    position: absolute;
+    left: 50%;
+    top: 47.5%;
+    width: 1180px;
+    height: 771px;
+    transform: translate(-50%, -50%);
+    border-radius: 14px;
+    box-shadow: 0 42px 115px rgba(0, 0, 0, 0.52);
+  }
+  .s4-shot {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .theme-hud-badge {
-    position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 13px 28px;
-    border-radius: 999px;
-    background: rgba(11, 14, 22, 0.88);
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    z-index: 30;
-  }
-
-  .theme-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    box-shadow: 0 0 16px currentColor;
-  }
-  .theme-name-txt {
-    font-size: 24px;
-    font-weight: 800;
-    color: #FFFFFF;
-  }
-  .theme-sub-txt {
-    font-size: 18px;
-    color: #A2B2CE;
-  }
-  .theme-counter {
-    padding: 4px 12px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    font-size: 16px;
-    font-weight: 700;
-    color: #E2ECFF;
-  }
-
-  .fan-card {
-    position: absolute;
-    width: 680px;
-    height: 444px;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1.5px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 38px 90px rgba(0, 0, 0, 0.72);
-    opacity: 0;
-  }
-  .fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  /* =========================================================
-     ACT V: MEASURED BENCHMARKS & PRIVACY (21.5s - 26.5s)
-     ========================================================= */
-  .bento-grid {
-    margin-top: 155px;
-    width: 1660px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    transform-style: preserve-3d;
-  }
-
-  .bento-card {
-    height: 560px;
-    border-radius: 28px;
-    background: linear-gradient(165deg, rgba(20, 25, 38, 0.94), rgba(11, 14, 22, 0.97));
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 42px 96px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    padding: 36px 36px 34px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .bento-tag {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #8CA6D9;
-  }
-
-  .bento-big {
-    font-size: 92px;
-    font-weight: 800;
-    line-height: 1;
-    color: #FFFFFF;
-    margin: 14px 0 6px;
-  }
-  .bento-big.cyan {
-    background: linear-gradient(120deg, #9EC0FF, #5B8AFF, #4EE8C2);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .bento-big.emerald {
-    background: linear-gradient(120deg, #8CF5CA, #2FD19D);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .bento-desc {
-    font-size: 20px;
-    color: #9AA9C4;
-    line-height: 1.4;
-  }
-
-  .race-bars {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 24px;
-  }
-  .race-row { display: flex; flex-direction: column; gap: 7px; }
-  .race-meta { display: flex; justify-content: space-between; font-size: 16px; color: #C5D2EB; font-weight: 600; }
-  .race-track { height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-  .race-fill { height: 100%; border-radius: 999px; width: 0%; }
-  .fill-instant { background: linear-gradient(90deg, #3EE09E, #5CE1E6); box-shadow: 0 0 18px rgba(62, 224, 158, 0.6); }
-  .fill-onnx { background: linear-gradient(90deg, #5B8AFF, #7AA8FF); box-shadow: 0 0 18px rgba(91, 138, 255, 0.6); }
-  .fill-base { background: rgba(148, 163, 184, 0.38); }
-
-  .ram-compare {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 22px;
-  }
-  .ram-row {
-    padding: 14px 18px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    opacity: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .s4-caption {
+    position: absolute;
+    left: 370px;
+    bottom: 66px;
+    right: 370px;
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
+    z-index: 20;
+  }
+  .s4-cap-left {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .s4-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #7E818C;
+  }
+  .s4-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #F4F4F6;
+  }
+  .s4-desc {
     font-size: 17px;
-    color: #C7D4EC;
+    color: #8A8D98;
   }
-  .ram-row.good {
-    background: rgba(47, 209, 157, 0.12);
-    border-color: rgba(47, 209, 157, 0.36);
-    color: #E7FFF6;
-  }
-  .strike { text-decoration: line-through; color: #F87171; opacity: 0.85; }
 
-  .shield-list {
+  /* Architectural 3-Window Precision Fan (23.0s -> 24.5s) */
+  #s4-fan {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    margin-top: 20px;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    z-index: 25;
   }
-  .shield-item {
-    padding: 16px 18px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .s4-fan-headline {
+    position: absolute;
+    top: 76px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #F4F4F6;
+  }
+  .s4-fan-headline span { color: #7C7F8B; }
+  .s4-fan-deck {
+    position: relative;
+    width: 1660px;
+    height: 680px;
+    margin-top: 72px;
+  }
+  .s4-fan-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 920px;
+    height: 601px;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transform-origin: center center;
+  }
+  .s4-fan-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* =====================================================================
+     SCENE 5: APPLE-STYLE BIG TYPOGRAPHIC NUMBERS (24.5s -> 29.0s)
+     ===================================================================== */
+  #s5 {
+    overflow: hidden;
+  }
+  .s5-beat {
+    position: absolute;
+    inset: 0;
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    padding: 0 140px;
+    text-align: center;
   }
-  .shield-check {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(62, 224, 158, 0.18);
-    border: 1px solid rgba(62, 224, 158, 0.45);
-    color: #6AF0B8;
+  #s5-b1 { background: #09090B; color: #F5F5F7; }
+  #s5-b2 { background: #F3F2EE; color: #0D0D10; }
+  #s5-b3 { background: #09090B; color: #F5F5F7; }
+
+  .s5-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    opacity: 0.56;
+  }
+  .s5-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 204px;
+    font-weight: 800;
+    letter-spacing: -0.058em;
+    line-height: 0.94;
+    font-variant-numeric: tabular-nums;
+  }
+  .s5-unit {
+    font-size: 118px;
+    font-weight: 700;
+    margin-left: 14px;
+    opacity: 0.82;
+  }
+  .s5-sub {
+    margin-top: 28px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    opacity: 0.62;
+  }
+
+  /* Precision ruler bar for 237 ms comparison */
+  .s5-ruler {
+    width: 780px;
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+  }
+  .s5-r-row {
+    display: grid;
+    grid-template-columns: 230px 1fr 90px;
+    align-items: center;
+    gap: 18px;
+    font-size: 15px;
+    color: #9A9DA8;
+  }
+  .s5-r-track {
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+  }
+  .s5-r-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: #F4F4F6;
+  }
+  .s5-r-fill.dim { background: #3E404A; }
+  .s5-r-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    text-align: right;
+    color: #F4F4F6;
+  }
+  .s5-r-val.dim { color: #6E717C; }
+
+  /* RAM strike-through comparison */
+  .s5-ram-compare {
+    display: flex;
+    align-items: baseline;
+    gap: 36px;
+  }
+  .s5-ram-old {
+    font-family: 'Manrope', sans-serif;
+    font-size: 82px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #A4A39D;
+    text-decoration: line-through;
+    text-decoration-thickness: 4px;
+  }
+
+  /* Zero injections deadpan statement */
+  .s5-stmt {
+    font-family: 'Manrope', sans-serif;
+    font-size: 112px;
+    font-weight: 800;
+    letter-spacing: -0.048em;
+    line-height: 1.05;
+    color: #F5F5F7;
+  }
+  .s5-stmt-dim {
+    font-family: 'Manrope', sans-serif;
+    font-size: 56px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.18;
+    color: #797C87;
+    margin-top: 18px;
+    max-width: 1120px;
+  }
+  .s5-foot-line {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: #7D808C;
+    display: flex;
+    gap: 28px;
+  }
+
+  /* =====================================================================
+     SCENE 6: QUICK TRANSLATE (ALT+Q) + GRAND STUDIO FINALE (29.0s -> 34.0s)
+     ===================================================================== */
+  #s6 {
+    background: #09090B;
+    overflow: hidden;
+  }
+  #s6-eco {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
-    font-size: 16px;
+  }
+  .s6-bg-win {
+    position: absolute;
+    width: 960px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72);
+    opacity: 0.42;
+    filter: brightness(0.75);
+  }
+  #s6-win-left  { left: 90px; top: 150px; }
+  #s6-win-right { right: 90px; top: 150px; }
+  /* Real Discord inline reply header */
+  .dc-reply-ref {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 24px 2px 38px;
+    font-size: 13px;
+    color: #949BA4;
+    margin-bottom: -10px;
+  }
+  .dc-reply-spine {
+    width: 30px;
+    height: 11px;
+    border-left: 2px solid #4E5058;
+    border-top: 2px solid #4E5058;
+    border-top-left-radius: 6px;
+    margin-top: 6px;
     flex-shrink: 0;
   }
-  .shield-item strong { display: block; font-size: 19px; color: #F4F7FC; margin-bottom: 3px; }
-  .shield-item span { font-size: 15px; color: #8F9FBC; }
-
-  /* =========================================================
-     ACT VI: ECOSYSTEM, QUICK TRANSLATE & AUTO-UPDATE (26.5s - 30.0s)
-     ========================================================= */
-  .act6-stage {
-    position: relative;
-    width: 1720px;
-    height: 700px;
-    margin-top: 145px;
-    transform-style: preserve-3d;
-  }
-
-  .eco-plane {
-    position: absolute;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1.5px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 42px 100px rgba(0, 0, 0, 0.76);
-  }
-  .eco-plane img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-  .eco-left { width: 730px; height: 476px; left: 40px; top: 65px; }
-  .eco-right { width: 730px; height: 476px; right: 40px; top: 65px; }
-  .eco-center {
-    width: 660px;
-    height: auto;
-    left: 530px;
-    top: 230px;
-    border-radius: 22px;
-    border-color: rgba(114, 168, 255, 0.56);
-    box-shadow: 0 48px 120px rgba(0, 0, 0, 0.85), 0 0 70px rgba(91, 138, 255, 0.35);
-    background: #101521;
-  }
-
-  .eco-badge-float {
-    position: absolute;
-    padding: 10px 20px;
-    border-radius: 999px;
-    background: rgba(14, 19, 32, 0.92);
-    border: 1.5px solid rgba(110, 164, 255, 0.45);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
-    font-size: 17px;
-    font-weight: 700;
-    color: #E7F0FF;
-  }
-
-  .apps-strip {
-    position: absolute;
-    bottom: 42px;
-    left: 0;
-    right: 0;
-    display: flex;
+  .dc-reply-av {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 14px;
-    z-index: 30;
+    font-size: 9px;
+    font-weight: 700;
+    color: #FFFFFF;
+    flex-shrink: 0;
   }
-  .app-chip {
-    padding: 10px 22px;
-    border-radius: 999px;
-    background: rgba(18, 24, 38, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 18px;
-    font-weight: 600;
-    color: #D2DDF5;
+  .dc-reply-name { font-weight: 600; color: #F0A35C; }
+  .dc-reply-txt { color: #B5BAC1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 440px; }
+
+  .dc-msg-group-cont {
+    padding: 1px 24px 4px 78px;
+    font-size: 16px;
+    line-height: 1.42;
+    color: #DBDEE1;
+    margin-top: -12px;
   }
 
-  /* =========================================================
-     ACT VII: GRAND FINALE (30.0s - 34.0s)
-     ========================================================= */
-  .finale-wrap {
+  .dc-mention {
+    background: rgba(88, 101, 242, 0.28);
+    color: #C9CDFB;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 500;
+  }
+
+  #s6-quick-hero {
+    position: relative;
+    z-index: 15;
+    width: 760px;
+    filter: drop-shadow(0 40px 96px rgba(0, 0, 0, 0.85));
+  }
+  .s6-eco-cap {
+    position: absolute;
+    bottom: 78px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #9A9DA8;
+    z-index: 20;
+  }
+  .s6-eco-cap strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: #F4F4F6;
+    background: #17181E;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 5px 12px;
+    border-radius: 8px;
+  }
+
+  /* Studio Finale Lockup (31.4s -> 34.0s) */
+  #s6-finale {
+    position: absolute;
+    inset: 0;
+    background: #09090B;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    transform-style: preserve-3d;
-  }
-
-  .finale-brand-row {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    margin-bottom: 34px;
-  }
-
-  .finale-logo {
-    width: 118px;
-    height: 118px;
-    border-radius: 30px;
-    background: linear-gradient(155deg, rgba(28, 36, 56, 0.95), rgba(11, 15, 24, 0.98));
-    border: 1.5px solid rgba(128, 168, 255, 0.44);
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 70px rgba(91, 138, 255, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
-    display: flex;
-    align-items: center;
     justify-content: center;
+    opacity: 0;
+    z-index: 30;
   }
-
-  .finale-wordmark {
-    font-size: 118px;
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    color: #FFFFFF;
-  }
-
-  .finale-ver {
-    padding: 8px 18px;
-    border-radius: 12px;
-    background: rgba(91, 138, 255, 0.18);
-    border: 1px solid rgba(91, 138, 255, 0.42);
-    font-size: 24px;
-    font-weight: 700;
-    color: #A8C7FF;
-    margin-top: 12px;
-  }
-
-  .finale-slogan {
-    font-size: 56px;
-    font-weight: 700;
-    color: #D8E3FA;
-    margin-bottom: 48px;
-  }
-
-  .finale-cta {
-    padding: 20px 44px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #5B8AFF 0%, #3E6BF2 55%, #38BDF8 100%);
-    box-shadow: 0 22px 64px rgba(91, 138, 255, 0.52), inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
-    font-size: 32px;
-    font-weight: 700;
-    color: #FFFFFF;
-    letter-spacing: 0.01em;
+  .fin-row {
+    display: flex;
+    align-items: center;
+    gap: 26px;
     margin-bottom: 24px;
   }
-
-  .finale-meta {
+  .fin-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 92px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #F6F6F8;
+  }
+  .fin-slogan {
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #8E919C;
+    margin-bottom: 44px;
+  }
+  .fin-url {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 20px;
-    color: #8F9FBE;
-    letter-spacing: 0.04em;
+    font-weight: 500;
+    color: #F2F3F6;
+    padding: 15px 34px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+  .fin-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #60636E;
   }
 </style>
 </head>
 <body>
-<div class="film-frame" id="filmFrame">
-  <canvas id="bgCanvas" width="1920" height="1080"></canvas>
+<div id="stage">
+  <div id="studio-bg"></div>
+  <div id="studio-keylight"></div>
 
-  <!-- ================= ACT I: THE SIGNAL ================= -->
-  <section class="scene" id="act1">
-    <div class="act1-wrap" id="act1Wrap">
-      <div class="emblem-housing" id="act1Emblem">
-        <div class="emblem-sheen" id="act1Sheen"></div>
-        <svg width="86" height="86" viewBox="0 0 24 24" fill="none">
-          <path id="logoArrow1" d="M4 8.5H19.5L15 4" stroke="#F6F9FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40" />
-          <path id="logoArrow2" d="M20 15.5H4.5L9 20" stroke="#5B8AFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40" />
+  <!-- Subtle cinema grain overlay -->
+  <svg id="film-grain" width="1920" height="1080">
+    <filter id="grainFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="1920" height="1080" filter="url(#grainFilter)"/>
+  </svg>
+
+  <!-- =================================================================
+       SCENE 1: COLD OPEN (0.00s -> 3.50s)
+       ================================================================= -->
+  <section id="s1" class="scene">
+    <div id="s1-emblem" class="s1-emblem-wrap">
+      <div class="relay-tile">
+        <div id="s1-sheen" class="relay-tile-sheen"></div>
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path id="s1-p1" d="M10 18H36L29.5 11.5" stroke="#F6F6F8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="48"/>
+          <path id="s1-p2" d="M38 30H12L18.5 36.5" stroke="#7E9BFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="48"/>
         </svg>
       </div>
-      <div class="mask-line"><h1 class="hero-h1 display" id="act1Line1">Пиши на своём.</h1></div>
-      <div class="mask-line"><h1 class="hero-h1 display dim" id="act1Line2">Тебя поймут <span class="accent-word">везде.</span></h1></div>
-      <div class="hero-pill mono" id="act1Pill">
-        <span class="dot-live"></span>
-        <span>RELAY 1.1 · WINDOWS 10/11 · 100% OFFLINE ONNX</span>
-      </div>
+      <div id="s1-wm" class="s1-wordmark">RELAY</div>
+    </div>
+
+    <div id="s1-type" class="s1-hero-type">
+      <div class="type-mask"><div id="s1-l1" class="s1-line-1">Пиши на своём.</div></div>
+      <div class="type-mask"><div id="s1-l2" class="s1-line-2">Тебя поймут везде.</div></div>
     </div>
   </section>
 
-  <!-- ================= ACT II: LIVE 3D DISCORD & ROBLOX ================= -->
-  <section class="scene" id="act2">
-    <div class="scene-kicker" id="act2Header">
-      <div class="kicker-pill mono">LIVE TRANSLATION · ALT+T · ALT+G</div>
-      <h2 class="scene-title display">Сленг и игры — без искажений.</h2>
-      <p class="scene-sub">Переводи входящие по Alt+T и подменяй исходящие по Alt+G прямо в чате.</p>
-    </div>
+  <!-- =================================================================
+       SCENE 2: REAL WINDOWS DISCORD CLIENT + MACRO CAMERA (3.50s -> 14.50s)
+       ================================================================= -->
+  <section id="s2" class="scene">
+    <div id="s2-camera">
+      <div class="win-desktop-bg"></div>
 
-    <div class="act2-stage" id="act2Stage">
-      <div class="discord-window" id="dcWindow">
-        <div class="dc-rail">
-          <div class="dc-icon active">R</div>
-          <div class="dc-icon">🎮</div>
-          <div class="dc-icon">⚡</div>
-          <div class="dc-icon">💬</div>
-        </div>
-        <div class="dc-channels">
-          <div class="dc-srv-title">Squad Gaming</div>
-          <div class="dc-ch"># general</div>
-          <div class="dc-ch active"># squad-roblox</div>
-          <div class="dc-ch"># cs2-lobby</div>
-          <div class="dc-ch"># voice-chat</div>
-        </div>
-        <div class="dc-main">
-          <div class="dc-topbar">
-            <div class="dc-topbar-title"># squad-roblox</div>
-            <div class="dc-topbar-pill mono">● Relay Live Active</div>
+      <div class="dc-window">
+        <!-- Real Windows Discord Titlebar -->
+        <div class="dc-titlebar">
+          <div class="dc-wordmark">Discord</div>
+          <div class="dc-win-btns">
+            <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><rect x="1" y="5.5" width="10" height="1" fill="currentColor"/></svg></div>
+            <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></div>
+            <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.2"/></svg></div>
           </div>
-          <div class="dc-messages">
-            <div class="dc-msg" id="msgKyle" style="opacity:0">
-              <div class="dc-avatar av-kyle">K</div>
-              <div>
-                <div class="dc-msg-meta">
-                  <span class="dc-author">kyle_us</span>
-                  <span class="dc-time mono">Сегодня, 21:04</span>
-                </div>
-                <div class="dc-text" id="msgKyleText">wyd rn? ngl we're cooked fr, hop on Roblox?</div>
+        </div>
+
+        <div class="dc-body">
+          <!-- 1. Server Rail -->
+          <aside class="dc-guilds">
+            <div class="dc-guild-item">
+              <div class="dc-guild-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#DBDEE1">
+                  <path d="M19.73 4.87A18.2 18.2 0 0 0 15.24 3.5a12.7 12.7 0 0 0-.58 1.19 16.8 16.8 0 0 0-5.32 0A12.7 12.7 0 0 0 8.76 3.5a18.2 18.2 0 0 0-4.49 1.37C1.43 9.11.66 13.24 1.05 17.32a18.4 18.4 0 0 0 5.5 2.77c.44-.6.84-1.24 1.18-1.91-.65-.24-1.27-.54-1.85-.88.15-.11.3-.23.45-.35 3.58 1.66 7.46 1.66 11 0 .15.12.3.24.45.35-.58.34-1.2.64-1.85.88.34.67.74 1.31 1.18 1.91a18.4 18.4 0 0 0 5.5-2.77c.46-4.73-.78-8.82-2.88-12.45ZM8.52 14.81c-1.07 0-1.96-.98-1.96-2.18s.87-2.18 1.96-2.18c1.1 0 1.98.99 1.96 2.18 0 1.2-.87 2.18-1.96 2.18Zm6.96 0c-1.07 0-1.96-.98-1.96-2.18s.87-2.18 1.96-2.18c1.1 0 1.98.99 1.96 2.18 0 1.2-.86 2.18-1.96 2.18Z"/>
+                </svg>
               </div>
             </div>
-            <div class="dc-msg" id="msgAlex" style="opacity:0.55">
-              <div class="dc-avatar av-alex">A</div>
-              <div>
-                <div class="dc-msg-meta">
-                  <span class="dc-author">alex</span>
-                  <span class="dc-time mono">Сегодня, 21:04</span>
-                </div>
-                <div class="dc-text">waiting in lobby 🔥</div>
+            <div class="dc-guild-sep"></div>
+            <div class="dc-guild-item">
+              <div class="dc-pill active"></div>
+              <div class="dc-guild-icon is-active" style="background: linear-gradient(145deg, #272B38, #191B24);">NS</div>
+            </div>
+            <div class="dc-guild-item">
+              <div class="dc-pill unread"></div>
+              <div class="dc-guild-icon" style="background: #2C2E35; color: #F97316;">F</div>
+            </div>
+            <div class="dc-guild-item">
+              <div class="dc-guild-icon" style="background: #24303C; color: #93C5FD;">CS
+                <span class="dc-badge">2</span>
               </div>
             </div>
-          </div>
-          <div class="dc-input-wrap">
-            <div class="dc-input-box" id="dcInputBox">
-              <div class="plasma-sweep" id="plasmaSweep"></div>
-              <span id="dcInputText">Написать в #squad-roblox...</span><span class="caret-blink" id="dcCaret"></span>
+            <div class="dc-guild-item">
+              <div class="dc-guild-icon" style="background: #2D2636; color: #C4B5FD;">DEV</div>
             </div>
-            <div class="dc-replaced-bar mono" id="dcReplacedBar">
-              <span>✓ Текст заменён по Alt+G · Доступна отмена (Undo)</span>
-              <span>Никогда не жмёт Enter сама</span>
+            <div class="dc-guild-item">
+              <div class="dc-guild-icon" style="background: #2B2D31; color: #23A55A; font-size: 22px; font-weight: 400;">+</div>
             </div>
+          </aside>
+
+          <!-- 2. Channels Sidebar -->
+          <aside class="dc-channels">
+            <div class="dc-server-hdr">
+              <span>Nightshift</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B5BAC1" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="dc-chan-list">
+              <div class="dc-cat"><span>▾</span> Текстовые каналы</div>
+              <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> announcements</div>
+              <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> general</div>
+              <div class="dc-chan active"><svg width="18" height="18" viewBox="0 0 24 24" fill="#B5BAC1"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> match-chat</div>
+              <div class="dc-chan unread"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> clips</div>
+              <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> music</div>
+
+              <div class="dc-cat"><span>▾</span> Голосовые каналы</div>
+              <div class="dc-chan" style="color:#DBDEE1;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#80848E"><path d="M11.38 3.08A1 1 0 0 1 12 4v16a1 1 0 0 1-1.62.78L5.35 16H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2.35l5.03-4.78a1 1 0 0 1 1-.14ZM15.54 7.46a1 1 0 0 1 1.41 0 6.5 6.5 0 0 1 0 9.08 1 1 0 1 1-1.41-1.42 4.5 4.5 0 0 0 0-6.24 1 1 0 0 1 0-1.42Z"/></svg>
+                Squad #1
+                <span class="dc-voice-count">03 / 05</span>
+              </div>
+              <div class="dc-voice-users">
+                <div class="dc-vuser"><div class="dc-vav speaking" style="background:#B93B3B;">M</div><span>marcus</span></div>
+                <div class="dc-vuser"><div class="dc-vav" style="background:#C26D27;">D</div><span>danya</span></div>
+                <div class="dc-vuser"><div class="dc-vav" style="background:#2E6EA5;">K</div><span>kyle</span></div>
+              </div>
+              <div class="dc-chan">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#80848E"><path d="M11.38 3.08A1 1 0 0 1 12 4v16a1 1 0 0 1-1.62.78L5.35 16H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2.35l5.03-4.78a1 1 0 0 1 1-.14Z"/></svg>
+                AFK
+              </div>
+            </div>
+
+            <!-- Real Discord User Panel -->
+            <div class="dc-user-dock">
+              <div class="dc-me">
+                <div class="dc-me-av">A<span class="dc-status-dot"></span></div>
+                <div>
+                  <div class="dc-me-name">artem</div>
+                  <div class="dc-me-sub">В сети</div>
+                </div>
+              </div>
+              <div class="dc-dock-icons">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V20h2.5a1 1 0 1 1 0 2h-7a1 1 0 1 1 0-2H11v-2.07A7 7 0 0 1 5 11a1 1 0 1 1 2 0 5 5 0 1 0 10 0Z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-.1A7 7 0 0 1 19 11.9V12h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9Z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.55-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.39 1.04.71 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.12-.55 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
+              </div>
+            </div>
+          </aside>
+
+          <!-- 3. Main Chat Area -->
+          <main class="dc-chat">
+            <div class="dc-chat-hdr">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg>
+              <span class="dc-chat-title">match-chat</span>
+              <span class="dc-chat-div"></span>
+              <span class="dc-chat-topic">CS2 Premier · Faceit · EU/US</span>
+              <div class="dc-chat-tools">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5-6.71V3a2 2 0 1 0-4 0v1.29A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2Z"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="#F2F3F5"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+                <div class="dc-search-box">
+                  <span>Поиск</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="dc-messages">
+              <div class="dc-date-sep">Вчера</div>
+
+              <div class="dc-msg">
+                <div class="dc-av" style="background: linear-gradient(135deg, #4F545C, #36393F);">S</div>
+                <div class="dc-msg-body">
+                  <div class="dc-msg-meta">
+                    <span class="dc-author" style="color: #C2C7D0;">sasha</span>
+                    <span class="dc-time">Вчера, в 23:41</span>
+                  </div>
+                  <div class="dc-text">ggs tonight boys, that 13-11 comeback on inferno was insane</div>
+                  <div class="dc-reactions">
+                    <div class="dc-react"><span>🫡</span><span>3</span></div>
+                    <div class="dc-react"><span>🔥</span><span>2</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dc-msg">
+                <div class="dc-av" style="background: linear-gradient(135deg, #C84444, #872626);">M</div>
+                <div class="dc-msg-body">
+                  <div class="dc-msg-meta">
+                    <span class="dc-author" style="color: #F07B7B;">marcus</span>
+                    <span class="dc-time">Вчера, в 23:42</span>
+                  </div>
+                  <div class="dc-text">same time tomorrow? tryna hit 20k elo before the weekend</div>
+                </div>
+              </div>
+
+              <div class="dc-date-sep">Сегодня</div>
+
+              <div class="dc-msg">
+                <div class="dc-av" style="background: linear-gradient(135deg, #D97724, #9A4A10);">D</div>
+                <div class="dc-msg-body">
+                  <div class="dc-msg-meta">
+                    <span class="dc-author" style="color: #F0A35C;">danya</span>
+                    <span class="dc-time">Сегодня, в 21:02</span>
+                  </div>
+                  <div class="dc-text">anyone down for premier? server ping looks clean tonight</div>
+                </div>
+              </div>
+              <div class="dc-msg-group-cont">already in Squad #1 with <span class="dc-mention">@marcus</span></div>
+
+              <div class="dc-reply-ref">
+                <span class="dc-reply-spine"></span>
+                <span class="dc-reply-av" style="background:#C26D27;">D</span>
+                <span class="dc-reply-name">danya</span>
+                <span class="dc-reply-txt">anyone down for premier? server ping looks clean tonight</span>
+              </div>
+              <div class="dc-msg">
+                <div class="dc-av" style="background: linear-gradient(135deg, #2F75B5, #1D4B78);">K</div>
+                <div class="dc-msg-body">
+                  <div class="dc-msg-meta">
+                    <span class="dc-author" style="color: #7BB6F4;">kyle</span>
+                    <span class="dc-time">Сегодня, в 21:05</span>
+                  </div>
+                  <div class="dc-text">finishing dm warmup, give me 3 mins</div>
+                  <div class="dc-reactions">
+                    <div class="dc-react"><span>👍</span><span>2</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Target incoming slang message from marcus -->
+              <div id="dc-marcus-msg" class="dc-msg">
+                <div id="dc-marcus-tb" class="dc-msg-toolbar">
+                  <span>😊</span><span>↩</span><span>⋯</span>
+                </div>
+                <div class="dc-av" style="background: linear-gradient(135deg, #C84444, #872626);">M</div>
+                <div class="dc-msg-body">
+                  <div class="dc-msg-meta">
+                    <span class="dc-author" style="color: #F07B7B;">marcus</span>
+                    <span class="dc-time">Сегодня, в 21:07</span>
+                  </div>
+                  <div class="dc-text">
+                    <span id="dc-sel-wrap" class="dc-sel-wrap">
+                      <span id="dc-sel-bg" class="dc-sel-bg"></span>
+                      <span class="dc-sel-txt">yo we need 1 for mirage premier, u down? ngl our last pug was chalked fr</span>
+                    </span>
+                  </div>
+                  <div class="dc-reactions">
+                    <div class="dc-react"><span>💀</span><span>2</span></div>
+                    <div class="dc-react"><span>🔥</span><span>1</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Outgoing translated message from artem after Alt+G -> Enter -->
+              <div id="dc-sent-msg" class="dc-msg">
+                <div class="dc-av" style="background: linear-gradient(135deg, #2D6A4F, #1B4332);">A</div>
+                <div class="dc-msg-body">
+                  <div class="dc-msg-meta">
+                    <span class="dc-author" style="color: #5ED19A;">artem</span>
+                    <span class="dc-time">Сегодня, в 21:08</span>
+                  </div>
+                  <div class="dc-text">joining vc in 2 mins, just making coffee</div>
+                  <div id="dc-sent-react" class="dc-reactions" style="opacity:0; transform: scale(0.86); transform-origin: left center;">
+                    <div class="dc-react mine"><span>🔥</span><span>1</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AUTHENTIC RELAY WPF FLOATING OVERLAY #1: INCOMING (Alt+T) -->
+            <div id="rwo-in" class="relay-wpf-overlay" style="left: 78px; top: 536px; width: 526px;">
+              <div class="rwo-top">
+                <div class="rwo-route">
+                  <span class="rwo-dot"></span>
+                  <span>EN → RU</span>
+                  <span class="rwo-style">· Игровой</span>
+                </div>
+                <div class="rwo-meta">
+                  <span>ONNX · 237 мс</span>
+                  <span>×</span>
+                </div>
+              </div>
+              <div class="rwo-result">Эй, нужен +1 на Mirage в Премьер, пойдёшь? Честно, прошлая катка была провальной</div>
+              <div class="rwo-source">yo we need 1 for mirage premier, u down? ngl our last pug was chalked fr</div>
+              <div class="rwo-footer">
+                <span class="rwo-brand">Relay</span>
+                <div class="rwo-actions">
+                  <span class="rwo-btn-ghost">❐ Копировать</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AUTHENTIC RELAY WPF FLOATING OVERLAY #2: LIVE OUTGOING (Alt+G) -->
+            <div id="rwo-out" class="relay-wpf-overlay" style="left: 18px; bottom: 78px; width: 634px;">
+              <div class="rwo-top">
+                <div class="rwo-route">
+                  <span class="rwo-dot"></span>
+                  <span>RU → EN</span>
+                  <span class="rwo-style">· Игровой · US-сленг</span>
+                </div>
+                <div class="rwo-meta">
+                  <span>ONNX · 194 мс</span>
+                  <span>×</span>
+                </div>
+              </div>
+              <div class="rwo-result">joining vc in 2 mins, just making coffee</div>
+              <div class="rwo-source">Ща зайду в войс через 2 мин, только кофе сделаю</div>
+              <div class="rwo-footer">
+                <span class="rwo-brand">Relay</span>
+                <div class="rwo-actions">
+                  <span class="rwo-btn-ghost">↶ Отменить</span>
+                  <span class="rwo-btn-ghost">❐ Копировать</span>
+                  <span id="rwo-replace-btn" class="rwo-btn-primary">Заменить</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real Discord Message Composer -->
+            <div class="dc-composer-wrap">
+              <div id="dc-composer" class="dc-composer">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#B5BAC1"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 11h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H7a1 1 0 1 1 0-2h4V7a1 1 0 1 1 2 0v4Z"/></svg>
+                <div class="dc-composer-text">
+                  <span id="dc-ph" class="dc-placeholder">Написать в #match-chat</span>
+                  <span id="dc-draft-ru" class="dc-draft-ru" style="opacity:0;"><span id="dc-typed-ru"></span><span id="dc-caret-ru" class="dc-caret"></span></span>
+                  <span id="dc-draft-en" class="dc-draft-en" style="opacity:0;">joining vc in 2 mins, just making coffee<span id="dc-caret-en" class="dc-caret"></span></span>
+                </div>
+                <div class="dc-composer-icons">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 15 3a3 3 0 0 0-3 2.13A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3h9V7h2v5h9V9a2 2 0 0 0-2-2ZM4 14v5a2 2 0 0 0 2 2h5v-7H4Zm9 7h5a2 2 0 0 0 2-2v-5h-7v7Z"/></svg>
+                  <span style="font-size:10.5px; font-weight:800; border:1.8px solid currentColor; border-radius:4px; padding:1px 3px; line-height:1;">GIF</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.5 7.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 17.5c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5Z"/></svg>
+                </div>
+              </div>
+              <div id="dc-typing-hint" class="dc-typing-hint" style="opacity:0;">
+                <strong>marcus</strong> печатает...
+              </div>
+            </div>
+          </main>
+
+          <!-- 4. Right Members Sidebar -->
+          <aside class="dc-members">
+            <div class="dc-mem-cat">В сети — 4</div>
+            <div class="dc-mem">
+              <div class="dc-mem-av" style="background: linear-gradient(135deg, #C84444, #872626);">M<span class="dc-mem-dot"></span></div>
+              <div>
+                <div class="dc-mem-name" style="color: #F07B7B;">marcus</div>
+                <div class="dc-mem-act">Играет в Counter-Strike 2</div>
+              </div>
+            </div>
+            <div class="dc-mem">
+              <div class="dc-mem-av" style="background: linear-gradient(135deg, #2D6A4F, #1B4332);">A<span class="dc-mem-dot"></span></div>
+              <div>
+                <div class="dc-mem-name" style="color: #5ED19A;">artem</div>
+                <div class="dc-mem-act">В сети</div>
+              </div>
+            </div>
+            <div class="dc-mem">
+              <div class="dc-mem-av" style="background: linear-gradient(135deg, #D97724, #9A4A10);">D<span class="dc-mem-dot"></span></div>
+              <div>
+                <div class="dc-mem-name" style="color: #F0A35C;">danya</div>
+                <div class="dc-mem-act">Слушает Spotify</div>
+              </div>
+            </div>
+            <div class="dc-mem">
+              <div class="dc-mem-av" style="background: linear-gradient(135deg, #2F75B5, #1D4B78);">K<span class="dc-mem-dot idle"></span></div>
+              <div>
+                <div class="dc-mem-name" style="color: #7BB6F4;">kyle</div>
+                <div class="dc-mem-act">Играет в Counter-Strike 2</div>
+              </div>
+            </div>
+
+            <div class="dc-mem-cat" style="margin-top: 10px;">Не в сети — 3</div>
+            <div class="dc-mem offline">
+              <div class="dc-mem-av" style="background: #4B4F5A;">S</div>
+              <div class="dc-mem-name">sasha</div>
+            </div>
+            <div class="dc-mem offline">
+              <div class="dc-mem-av" style="background: #464B57;">L</div>
+              <div class="dc-mem-name">liam</div>
+            </div>
+            <div class="dc-mem offline">
+              <div class="dc-mem-av" style="background: #4A4D56;">M</div>
+              <div class="dc-mem-name">max</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Authentic Windows Mouse Cursor -->
+      <div id="win-cursor">
+        <svg id="cursor-arrow" width="24" height="28" viewBox="0 0 24 28" fill="none">
+          <path d="M2 2L2 22.5L7.4 17.5L11.2 25.2L14.3 23.7L10.6 16.1L17.4 16.1L2 2Z" fill="#FFFFFF" stroke="#111216" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <svg id="cursor-ibeam" width="14" height="24" viewBox="0 0 14 24" fill="none" style="display:none; margin-left:-7px; margin-top:-12px;">
+          <path d="M3 2H11M3 22H11M7 2V22" stroke="#111216" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M3 2H11M3 22H11M7 2V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Clean Monochrome Studio Shortcut HUD (Fixed bottom-left) -->
+    <div id="shortcut-hud">
+      <div class="hud-keys">
+        <span id="hud-k1" class="hud-key">Alt</span>
+        <span class="hud-plus">+</span>
+        <span id="hud-k2" class="hud-key">T</span>
+      </div>
+      <span id="hud-lbl" class="hud-label">Перевести выделенное</span>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       SCENE 3: GALLERY WHITE · DIRECT OFFLINE RU <-> UK (14.50s -> 19.00s)
+       ================================================================= -->
+  <section id="s3" class="scene">
+    <div id="s3-left" class="s3-left">
+      <div class="s3-kicker">Локальные модели MarianMT</div>
+      <h2 class="s3-title">Русский ↔<br>Украинский.</h2>
+      <p class="s3-sub">Прямые офлайн-пары без перегона через английский и без отправки сообщений в облако.</p>
+      <div class="s3-seg">
+        <div id="s3-thumb" class="s3-seg-thumb"></div>
+        <div id="s3-opt-ruuk" class="s3-seg-opt is-on">RU → UK</div>
+        <div id="s3-opt-ukru" class="s3-seg-opt">UK → RU</div>
+      </div>
+    </div>
+
+    <div id="s3-right" class="s3-right">
+      <div class="s3-card">
+        <div class="s3-pane s3-pane-top">
+          <div class="s3-pane-hdr">
+            <span id="s3-src-lang" class="s3-pane-tag">Русский · Оригинал</span>
+            <span id="s3-src-meta">Автоопределение</span>
+          </div>
+          <div class="s3-text-box">
+            <div id="s3-src-a" class="s3-copy">Спасибо за помощь, напиши как освободишься.</div>
+            <div id="s3-src-b" class="s3-copy" style="opacity:0;">Привіт, зайдеш сьогодні ввечері в діскорд?</div>
           </div>
         </div>
-      </div>
-
-      <!-- Energy Beam SVG -->
-      <svg class="beam-svg" viewBox="0 0 1380 690">
-        <defs>
-          <linearGradient id="beamGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#5B8AFF" />
-            <stop offset="100%" stop-color="#5CE1E6" />
-          </linearGradient>
-          <filter id="beamGlow">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-        <path id="beamIncoming" d="M 885 212 C 930 212, 935 255, 978 265" fill="none" stroke="url(#beamGrad1)" stroke-width="3.5" stroke-linecap="round" filter="url(#beamGlow)" stroke-dasharray="220" stroke-dashoffset="220" opacity="0" />
-        <path id="beamOutgoing" d="M 665 480 C 665 516, 665 538, 665 568" fill="none" stroke="url(#beamGrad1)" stroke-width="4" stroke-linecap="round" filter="url(#beamGlow)" stroke-dasharray="140" stroke-dashoffset="140" opacity="0" />
-      </svg>
-
-      <!-- Incoming Floating Overlay -->
-      <div class="relay-float-card rf-incoming" id="rfIncoming">
-        <div class="rf-head">
-          <div class="rf-route mono"><span class="rf-dot"></span><span>EN → RU · Игровой</span></div>
-          <div class="rf-meta mono">ONNX · 237 мс</div>
+        <div class="s3-pane">
+          <div class="s3-pane-hdr">
+            <span id="s3-dst-lang" class="s3-pane-tag">Українська · Перевод</span>
+            <span id="s3-dst-meta">Прямая пара ru-uk · 0 МБ сети</span>
+          </div>
+          <div class="s3-text-box">
+            <div id="s3-dst-a" class="s3-copy is-target">Дякую за допомогу, напиши як звільнишся.</div>
+            <div id="s3-dst-b" class="s3-copy is-target" style="opacity:0;">Привет, зайдёшь сегодня вечером в дискорд?</div>
+          </div>
         </div>
-        <div class="rf-body">Что делаешь сейчас? Честно, нам конец, го в Roblox?</div>
-        <div class="rf-chips mono">
-          <span class="rf-chip">wyd rn ✓</span>
-          <span class="rf-chip">cooked ✓</span>
-          <span class="rf-chip blue">Roblox ✓</span>
+        <div class="s3-card-foot">
+          <span>ONNX Runtime · INT8</span>
+          <span>Smart Language Detection</span>
         </div>
       </div>
 
-      <!-- Outgoing Floating Overlay -->
-      <div class="relay-float-card rf-outgoing" id="rfOutgoing">
-        <div class="rf-head">
-          <div class="rf-route mono"><span class="rf-dot"></span><span>RU → EN · US-сленг</span></div>
-          <div class="rf-meta mono">ONNX · 245 мс</div>
-        </div>
-        <div class="rf-body">hop on Roblox or Minecraft, I got Robux 🎮 @alex</div>
-        <div class="rf-chips mono">
-          <span class="rf-chip">Roblox ≠ robots ✓</span>
-          <span class="rf-chip">Robux ✓</span>
-          <span class="rf-chip blue">@alex ✓</span>
-        </div>
-      </div>
-
-      <!-- 3D Mechanical Keycap Dock -->
-      <div class="keycap-dock" id="keycapDock">
-        <div class="keycap-3d mono" id="keyAlt">Alt</div>
-        <span class="keycap-plus">+</span>
-        <div class="keycap-3d mono" id="keyAction">T</div>
-        <div class="keycap-caption" id="keyCaption">Перевод входящего</div>
+      <div id="s3-chips" class="s3-chips">
+        <div class="s3-chip">привет → <strong>Привіт</strong> <span class="ms">&lt;2 мс</span></div>
+        <div class="s3-chip">дякую → <strong>Спасибо</strong> <span class="ms">&lt;2 мс</span></div>
+        <div class="s3-chip">ща зайду → <strong>Зараз зайду</strong> <span class="ms">&lt;2 мс</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= ACT III: DIRECT RU <-> UK OFFLINE ================= -->
-  <section class="scene" id="act3">
-    <div class="scene-kicker" id="act3Header">
-      <div class="kicker-pill mono">ПРЯМЫЕ ОФЛАЙН-МОДЕЛИ · SMART DETECTION</div>
-      <h2 class="scene-title display">Русский ↔ Украинский без облака.</h2>
-      <p class="scene-sub">Прямые нейромодели ru-uk и uk-ru уже встроены в сборку — 0 сетевых запросов.</p>
+  <!-- =================================================================
+       SCENE 4: BEAT-LOCKED 8 REAL RUSSIAN RELAY DESIGNS (19.00s -> 24.50s)
+       ================================================================= -->
+  <section id="s4" class="scene">
+    <div id="s4-bg"></div>
+
+    <div id="s4-stage" class="s4-stage">
+      <img class="s4-shot" data-i="0" src="./assets/ru-theme-obsidian.png" alt="Obsidian">
+      <img class="s4-shot" data-i="1" src="./assets/ru-theme-midnight.png" alt="Midnight">
+      <img class="s4-shot" data-i="2" src="./assets/ru-theme-monolith.png" alt="Monolith">
+      <img class="s4-shot" data-i="3" src="./assets/ru-theme-espresso.png" alt="Espresso">
+      <img class="s4-shot" data-i="4" src="./assets/ru-theme-rosewood.png" alt="Rosewood">
+      <img class="s4-shot" data-i="5" src="./assets/ru-theme-terminal.png" alt="Terminal">
+      <img class="s4-shot" data-i="6" src="./assets/ru-theme-porcelain.png" alt="Porcelain">
+      <img class="s4-shot" data-i="7" src="./assets/ru-theme-alabaster.png" alt="Alabaster">
     </div>
 
-    <div class="act3-wrap" id="act3Wrap">
-      <div class="route-pills mono">
-        <div class="route-pill" id="rpRuEn">RU ↔ EN</div>
-        <div class="route-pill active" id="rpRuUk">RU → UK</div>
-        <div class="route-pill" id="rpUkRu">UK → RU</div>
-        <div class="route-pill" id="rpSmart" style="border-color:rgba(62,224,158,0.4);color:#78F2BE">✦ Smart Detection</div>
+    <div id="s4-caption" class="s4-caption">
+      <div class="s4-cap-left">
+        <span id="s4-idx" class="s4-idx">01 / 08</span>
+        <span id="s4-name" class="s4-name">Obsidian</span>
       </div>
+      <span id="s4-desc" class="s4-desc">Графитовый минимализм</span>
+    </div>
 
-      <div class="ruuk-grid" id="ruukGrid">
-        <div class="lang-card" id="ruukSourceCard">
-          <div class="lang-card-head">
-            <span class="lang-badge mono" id="ruukSrcLang">РУССКИЙ · ОРИГИНАЛ</span>
-            <span class="mono" style="color:#6F81A3;font-size:15px">Определён автоматически</span>
-          </div>
-          <div class="lang-card-text" id="ruukSrcText">Спасибо большое за помощь, напиши мне когда освободишься!</div>
-          <div class="lang-card-foot mono" id="ruukSrcFoot">Ввод · 100% локально</div>
-        </div>
-
-        <div class="neural-bridge">
-          <div class="bridge-orb" id="bridgeOrb">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-              <path d="M5 12H19M19 12L13.5 6.5M19 12L13.5 17.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="bridge-label mono" id="bridgeLabel">MarianMT<br/>ru-uk · ONNX</div>
-        </div>
-
-        <div class="lang-card target-glow" id="ruukTargetCard">
-          <div class="lang-card-head">
-            <span class="lang-badge mono" id="ruukTgtLang" style="background:rgba(56,189,248,0.18);border-color:rgba(56,189,248,0.42);color:#9CE4FF">УКРАЇНСЬКА · ПЕРЕКЛАД</span>
-            <span class="mono" style="color:#6AF0B8;font-size:15px">Прямая пара · 0 МБ сети</span>
-          </div>
-          <div class="lang-card-text" id="ruukTgtText">Дуже дякую за допомогу, напиши мені, коли звільнишся!</div>
-          <div class="lang-card-foot mono" id="ruukTgtFoot">Без перегона через английский</div>
-        </div>
-      </div>
-
-      <div class="instant-chips-row" id="instantRow">
-        <div class="instant-chip"><span>привет → <strong>Привіт</strong></span><span class="ms-tag mono">&lt; 2 мс</span></div>
-        <div class="instant-chip"><span>дякую → <strong>Спасибо</strong></span><span class="ms-tag mono">&lt; 2 мс</span></div>
-        <div class="instant-chip"><span>го в роблокс → <strong>Погнали в Roblox</strong></span><span class="ms-tag mono">&lt; 2 мс</span></div>
+    <!-- Clean Architectural 3-Window Showcase (23.00s -> 24.50s) -->
+    <div id="s4-fan">
+      <div class="s4-fan-headline">8 дизайнов. <span>Меняют шрифт, геометрию и характер.</span></div>
+      <div class="s4-fan-deck">
+        <div id="s4-f-left" class="s4-fan-card"><img src="./assets/ru-theme-terminal.png" alt="Terminal"></div>
+        <div id="s4-f-right" class="s4-fan-card"><img src="./assets/ru-theme-alabaster.png" alt="Alabaster"></div>
+        <div id="s4-f-center" class="s4-fan-card"><img src="./assets/ru-theme-obsidian.png" alt="Obsidian"></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= ACT IV: 8 STRUCTURAL DESIGNS ================= -->
-  <section class="scene" id="act4">
-    <div class="scene-kicker" id="act4Header">
-      <div class="kicker-pill mono" id="act4Kicker">8 СТРУКТУРНЫХ ДИЗАЙНОВ</div>
-      <h2 class="scene-title display" id="act4Title">Меняет не только цвета — весь характер.</h2>
-      <p class="scene-sub" id="act4Sub">Шрифты, радиусы углов, рамки, тумблеры и стиль оверлея в 1 клик.</p>
-    </div>
-
-    <div class="act4-stage" id="act4Stage">
-      <div class="theme-window-frame" id="themeMainFrame">
-        <img class="theme-img" id="themeImgBase" src="./assets/ru-overview-obsidian.png" alt="" />
-        <img class="theme-img" id="themeImgNext" src="./assets/settings-midnight.png" alt="" style="clip-path:circle(0% at 50% 50%)" />
-        <div class="theme-hud-badge" id="themeHudBadge">
-          <span class="theme-dot" id="themeDot" style="background:#5B8AFF;color:#5B8AFF"></span>
-          <span class="theme-name-txt display" id="themeName">Obsidian</span>
-          <span class="theme-sub-txt" id="themeDesc">Графит · Мягкий</span>
-          <span class="theme-counter mono" id="themeCounter">01 / 08</span>
+  <!-- =================================================================
+       SCENE 5: BIG EDITORIAL TYPOGRAPHIC NUMBERS (24.50s -> 29.00s)
+       ================================================================= -->
+  <section id="s5" class="scene">
+    <!-- Beat 1 (24.50s -> 26.00s): 237 мс (Obsidian) -->
+    <div id="s5-b1" class="s5-beat">
+      <div class="s5-kicker">Замеренная скорость · Windows 11 x64</div>
+      <div class="s5-num"><span id="s5-ms">237</span><span class="s5-unit">мс</span></div>
+      <div class="s5-sub">Локальный ONNX INT8 + KV-Cache · без отправки текста на сервер</div>
+      <div class="s5-ruler">
+        <div class="s5-r-row">
+          <span>Частые фразы (словарь)</span>
+          <div class="s5-r-track"><div id="s5-bar-1" class="s5-r-fill" style="width:0%"></div></div>
+          <span class="s5-r-val">&lt; 2 мс</span>
+        </div>
+        <div class="s5-r-row">
+          <span>Relay ONNX (INT8)</span>
+          <div class="s5-r-track"><div id="s5-bar-2" class="s5-r-fill" style="width:0%"></div></div>
+          <span class="s5-r-val">237 мс</span>
+        </div>
+        <div class="s5-r-row">
+          <span>Обычный MarianMT</span>
+          <div class="s5-r-track"><div id="s5-bar-3" class="s5-r-fill dim" style="width:0%"></div></div>
+          <span class="s5-r-val dim">1 630 мс</span>
         </div>
       </div>
-
-      <!-- 3D Fan Cards (revealed on beats 40-43) -->
-      <div class="fan-card" id="fan0"><img src="./assets/overview-monolith.png" alt="" /></div>
-      <div class="fan-card" id="fan1"><img src="./assets/ru-terminal.png" alt="" /></div>
-      <div class="fan-card" id="fan2"><img src="./assets/ru-overview-obsidian.png" alt="" /></div>
-      <div class="fan-card" id="fan3"><img src="./assets/overview-rosewood.png" alt="" /></div>
-      <div class="fan-card" id="fan4"><img src="./assets/overview-porcelain.png" alt="" /></div>
-    </div>
-  </section>
-
-  <!-- ================= ACT V: MEASURED SPEED, RAM & PRIVACY ================= -->
-  <section class="scene" id="act5">
-    <div class="scene-kicker" id="act5Header">
-      <div class="kicker-pill mono">ПРОИЗВОДИТЕЛЬНОСТЬ И ПРИВАТНОСТЬ</div>
-      <h2 class="scene-title display">Быстрый офлайн. Лёгкий в играх.</h2>
-      <p class="scene-sub">Реальные замеры на Windows 11 x64 — без вымышленных цифр.</p>
     </div>
 
-    <div class="bento-grid" id="act5Grid">
-      <!-- Card 1: Latency -->
-      <div class="bento-card" id="bento1">
-        <div>
-          <div class="bento-tag mono">СКОРОСТЬ ПЕРЕВОДА</div>
-          <div class="bento-big cyan display" id="speedCounter">237 мс</div>
-          <div class="bento-desc">Встроенный INT8-оптимизатор LM-Head ускоряет локальный ONNX до 6.9×.</div>
-        </div>
-        <div class="race-bars">
-          <div class="race-row">
-            <div class="race-meta"><span>Частые фразы (словарь)</span><span class="mono" style="color:#6AF0B8">&lt; 2 мс</span></div>
-            <div class="race-track"><div class="race-fill fill-instant" id="barInstant"></div></div>
-          </div>
-          <div class="race-row">
-            <div class="race-meta"><span>Relay ONNX (INT8 + KV-Cache)</span><span class="mono" style="color:#9EC0FF">237 мс</span></div>
-            <div class="race-track"><div class="race-fill fill-onnx" id="barOnnx"></div></div>
-          </div>
-          <div class="race-row">
-            <div class="race-meta" style="color:#7C8AA5"><span>Обычный MarianMT</span><span class="mono">1,630 мс</span></div>
-            <div class="race-track"><div class="race-fill fill-base" id="barBase"></div></div>
-          </div>
-        </div>
+    <!-- Beat 2 (26.00s -> 27.50s): 36 МБ (Hard Cut to Gallery White!) -->
+    <div id="s5-b2" class="s5-beat">
+      <div class="s5-kicker">Память в трее и Game Mode</div>
+      <div class="s5-ram-compare">
+        <span id="s5-ram-old" class="s5-ram-old">978 МБ</span>
+        <div class="s5-num"><span id="s5-ram">36</span><span class="s5-unit">МБ</span></div>
       </div>
+      <div class="s5-sub">Автовыгрузка весов нейросети при простое · 0.00% CPU в фоне</div>
+    </div>
 
-      <!-- Card 2: RAM & Game Mode -->
-      <div class="bento-card" id="bento2">
-        <div>
-          <div class="bento-tag mono">ОПЕРАТИВНАЯ ПАМЯТЬ · GAME MODE</div>
-          <div class="bento-big emerald display" id="ramCounter">36 МБ</div>
-          <div class="bento-desc">Автовыгрузка весов нейросети при простое и 0.00% CPU в трее.</div>
-        </div>
-        <div class="ram-compare">
-          <div class="ram-row">
-            <span>До оптимизации</span>
-            <span class="mono strike">978 МБ</span>
-          </div>
-          <div class="ram-row">
-            <span>Активный локальный ONNX</span>
-            <span class="mono" style="color:#9EC0FF;font-weight:700">381 МБ</span>
-          </div>
-          <div class="ram-row good">
-            <span><strong>В трее / Game Mode (15 с)</strong></span>
-            <span class="mono" style="color:#6AF0B8;font-weight:800">36 МБ · 0% CPU</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3: Security & Honesty -->
-      <div class="bento-card" id="bento3">
-        <div>
-          <div class="bento-tag mono">БЕЗОПАСНОСТЬ И ЧЕСТНОСТЬ</div>
-          <div class="bento-big display" style="font-size:66px;line-height:1.08;margin-top:18px">0 инъекций.<br/>0 слежки.</div>
-        </div>
-        <div class="shield-list">
-          <div class="shield-item" id="sh1">
-            <div class="shield-check">✓</div>
-            <div><strong>Безопасно для античитов</strong><span>Не модифицирует Discord/Steam и не инжектит DLL.</span></div>
-          </div>
-          <div class="shield-item" id="sh2">
-            <div class="shield-check">✓</div>
-            <div><strong>Пароли и 2FA защищены</strong><span>Нет глобального кейлоггинга; секретные поля игнорируются.</span></div>
-          </div>
-          <div class="shield-item" id="sh3">
-            <div class="shield-check">✓</div>
-            <div><strong>Офлайн + автообновление v1.1</strong><span>Работает без интернета и обновляется в 1 клик.</span></div>
-          </div>
-        </div>
+    <!-- Beat 3 (27.50s -> 29.00s): 0 инъекций (Back to Obsidian) -->
+    <div id="s5-b3" class="s5-beat">
+      <div class="s5-kicker">Приватность и античиты</div>
+      <div class="s5-stmt">0 инъекций.</div>
+      <div class="s5-stmt-dim">Без модификации Discord, без чтения паролей и без кейлоггинга.</div>
+      <div class="s5-foot-line">
+        <span>WINDOWS UI AUTOMATION</span>
+        <span>·</span>
+        <span>БЕЗОПАСНО ДЛЯ VAC / FACEIT / VANGUARD</span>
+        <span>·</span>
+        <span>ПОЛНОСТЬЮ ОФЛАЙН</span>
       </div>
     </div>
   </section>
 
-  <!-- ================= ACT VI: QUICK TRANSLATE, PROFILES & UPDATE ================= -->
-  <section class="scene" id="act6">
-    <div class="scene-kicker" id="act6Header">
-      <div class="kicker-pill mono">ALT+Q · APP PROFILES · AUTO-UPDATE V1.1</div>
-      <h2 class="scene-title display">Работает там, где общаешься ты.</h2>
-      <p class="scene-sub">Мини-бар быстрого перевода, профили для каждого приложения и обновления в 1 клик.</p>
+  <!-- =================================================================
+       SCENE 6: QUICK TRANSLATE (ALT+Q) + GRAND FINALE (29.00s -> 34.00s)
+       ================================================================= -->
+  <section id="s6" class="scene">
+    <div id="s6-eco">
+      <img id="s6-win-left" class="s6-bg-win" src="./assets/ru-integrations-obsidian.png" alt="Интеграции">
+      <img id="s6-win-right" class="s6-bg-win" src="./assets/ru-update-banner.png" alt="Обновления v1.1">
+      <img id="s6-quick-hero" src="./assets/ru-quick-translate.png" alt="Быстрый перевод Alt+Q">
+      <div id="s6-eco-cap" class="s6-eco-cap">
+        <strong>Alt + Q</strong>
+        <span>Быстрый перевод поверх любого окна · Профили приложений · Автообновление в 1 клик</span>
+      </div>
     </div>
 
-    <div class="act6-stage" id="act6Stage">
-      <div class="eco-plane eco-left" id="ecoLeft">
-        <img src="./assets/ru-integrations-obsidian.png" alt="" />
-      </div>
-      <div class="eco-plane eco-right" id="ecoRight">
-        <img src="./assets/ru-update-banner.png" alt="" />
-      </div>
-      <div class="eco-plane eco-center" id="ecoCenter">
-        <img src="./assets/ru-quick-translate.png" alt="" />
-      </div>
-
-      <div class="eco-badge-float mono" id="ecoBadge1" style="left:90px;top:24px">⚙ Профили Discord · Steam · Игры</div>
-      <div class="eco-badge-float mono" id="ecoBadge2" style="right:90px;top:24px;border-color:rgba(62,224,158,0.5);color:#8AF5C8">↑ Автообновление в 1 клик</div>
-      <div class="eco-badge-float mono" id="ecoBadge3" style="left:50%;bottom:96px;transform:translateX(-50%);border-color:rgba(91,138,255,0.6)">Alt + Q · Быстрый перевод поверх окон</div>
-    </div>
-
-    <div class="apps-strip mono" id="appsStrip">
-      <span class="app-chip">Discord</span>
-      <span class="app-chip">Roblox</span>
-      <span class="app-chip">Steam</span>
-      <span class="app-chip">Telegram</span>
-      <span class="app-chip">Minecraft</span>
-      <span class="app-chip">CS2</span>
-      <span class="app-chip">Valorant</span>
-      <span class="app-chip">Любое окно Windows</span>
-    </div>
-  </section>
-
-  <!-- ================= ACT VII: GRAND FINALE ================= -->
-  <section class="scene" id="act7">
-    <div class="finale-wrap" id="act7Wrap">
-      <div class="finale-brand-row" id="finBrand">
-        <div class="finale-logo">
-          <svg width="66" height="66" viewBox="0 0 24 24" fill="none">
-            <path d="M4 8.5H19.5L15 4" stroke="#F6F9FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M20 15.5H4.5L9 20" stroke="#5B8AFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <div id="s6-finale">
+      <div id="fin-lock" class="fin-row">
+        <div class="relay-tile" style="width: 82px; height: 82px; border-radius: 20px;">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+            <path d="M10 18H36L29.5 11.5" stroke="#F6F6F8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 30H12L18.5 36.5" stroke="#7E9BFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <span class="finale-wordmark display">Relay</span>
-        <span class="finale-ver mono">v1.1</span>
+        <span class="fin-name">Relay</span>
       </div>
-      <div class="finale-slogan display" id="finSlogan">Пиши на своём. Тебя поймут везде.</div>
-      <div class="finale-cta mono" id="finCta">wot3p.github.io/relay</div>
-      <div class="finale-meta mono" id="finMeta">БЕСПЛАТНО · WINDOWS 10/11 X64 · RU ↔ EN &amp; RU ↔ UK ОФЛАЙН · БЕЗ API-КЛЮЧЕЙ</div>
+      <div id="fin-slogan" class="fin-slogan">Пиши на своём. Тебя поймут везде.</div>
+      <div id="fin-url" class="fin-url">wot3p.github.io/relay</div>
+      <div id="fin-meta" class="fin-meta">Windows 10 / 11 x64  ·  Офлайн RU ↔ EN и RU ↔ UK  ·  Бесплатно</div>
     </div>
   </section>
-
-  <div class="vignette"></div>
-  <div class="fade-curtain" id="fadeCurtain"></div>
 </div>
 
 <script>
 (() => {
-  const canvas = document.getElementById('bgCanvas');
-  const ctx = canvas.getContext('2d');
-
-  // --- Easing & Spring Physics Helpers ---
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const invLerp = (a, b, v) => clamp((v - a) / (b - a));
-  const easeOutExpo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)));
-  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
-  const easeInOutQuart = t => {
-    const x = clamp(t);
-    return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+  const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeOutQuart = (x) => 1 - Math.pow(1 - clamp(x), 4);
+  const easeOutExpo  = (x) => x >= 1 ? 1 : (x <= 0 ? 0 : 1 - Math.pow(2, -10 * x));
+  const easeInOutCubic = (x) => {
+    const t = clamp(x);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   };
-  const spring = (t, stiffness = 210, damping = 18) => {
-    if (t <= 0) return 0;
-    if (t >= 2.2) return 1;
-    const w0 = Math.sqrt(stiffness);
-    const zeta = damping / (2 * w0);
-    if (zeta < 1) {
-      const wd = w0 * Math.sqrt(1 - zeta * zeta);
-      return 1 - Math.exp(-zeta * w0 * t) * (Math.cos(wd * t) + (zeta * w0 / wd) * Math.sin(wd * t));
-    }
-    return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+  const easeOutBack = (x, s = 1.15) => {
+    const t = clamp(x) - 1;
+    return 1 + (s + 1) * Math.pow(t, 3) + s * Math.pow(t, 2);
   };
 
-  // Kinetic character-scramble text decoder
-  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#@%$';
-  function decodeText(fromStr, toStr, p) {
-    if (p <= 0) return fromStr;
-    if (p >= 1) return toStr;
-    const len = Math.round(lerp(fromStr.length, toStr.length, easeOutCubic(p)));
-    let out = '';
-    for (let i = 0; i < len; i++) {
-      const charP = (p * 1.35) - (i / Math.max(len, 1)) * 0.45;
-      if (charP >= 0.85) {
-        out += toStr[i] ?? '';
-      } else if (charP > 0.25) {
-        const idx = Math.abs((i * 19 + Math.floor(p * 97)) % GLYPHS.length);
-        out += (toStr[i] === ' ' ? ' ' : GLYPHS[idx]);
-      } else {
-        out += fromStr[i] ?? '';
-      }
-    }
-    return out;
-  }
+  const $ = (id) => document.getElementById(id);
 
-  // Deterministic subtle ambient particles
-  const particles = Array.from({ length: 48 }, (_, i) => ({
-    x: ((i * 317.3) % 1920),
-    y: ((i * 191.7) % 1080),
-    r: 1.2 + (i % 4) * 0.7,
-    speedX: ((i % 2 === 0 ? 1 : -1) * (12 + (i % 7) * 5)),
-    speedY: -(8 + (i % 5) * 4),
-    alpha: 0.14 + (i % 5) * 0.06
-  }));
+  // Elements
+  const scenes = [$('s1'), $('s2'), $('s3'), $('s4'), $('s5'), $('s6')];
+  const s1Emblem = $('s1-emblem'), s1Sheen = $('s1-sheen'), s1P1 = $('s1-p1'), s1P2 = $('s1-p2'), s1Wm = $('s1-wm');
+  const s1Type = $('s1-type'), s1L1 = $('s1-l1'), s1L2 = $('s1-l2');
 
-  // 8 Structural Themes Data for Act IV
+  const s2Cam = $('s2-camera');
+  const dcMarcusMsg = $('dc-marcus-msg'), dcMarcusTb = $('dc-marcus-tb'), dcSelBg = $('dc-sel-bg');
+  const dcSentMsg = $('dc-sent-msg'), dcSentReact = $('dc-sent-react');
+  const dcComposer = $('dc-composer'), dcPh = $('dc-ph'), dcDraftRu = $('dc-draft-ru'), dcTypedRu = $('dc-typed-ru');
+  const dcCaretRu = $('dc-caret-ru'), dcDraftEn = $('dc-draft-en'), dcCaretEn = $('dc-caret-en');
+  const dcTypingHint = $('dc-typing-hint');
+  const rwoIn = $('rwo-in'), rwoOut = $('rwo-out'), rwoReplaceBtn = $('rwo-replace-btn');
+  const winCursor = $('win-cursor'), cursorArrow = $('cursor-arrow'), cursorIbeam = $('cursor-ibeam');
+  const shortcutHud = $('shortcut-hud'), hudK1 = $('hud-k1'), hudK2 = $('hud-k2'), hudLbl = $('hud-lbl');
+
+  const s3Left = $('s3-left'), s3Right = $('s3-right'), s3Thumb = $('s3-thumb');
+  const s3OptRuUk = $('s3-opt-ruuk'), s3OptUkRu = $('s3-opt-ukru');
+  const s3SrcLang = $('s3-src-lang'), s3SrcMeta = $('s3-src-meta'), s3DstLang = $('s3-dst-lang'), s3DstMeta = $('s3-dst-meta');
+  const s3SrcA = $('s3-src-a'), s3SrcB = $('s3-src-b'), s3DstA = $('s3-dst-a'), s3DstB = $('s3-dst-b'), s3Chips = $('s3-chips');
+
+  const s4Bg = $('s4-bg'), s4Stage = $('s4-stage'), s4Caption = $('s4-caption');
+  const s4Shots = Array.from(document.querySelectorAll('.s4-shot'));
+  const s4Idx = $('s4-idx'), s4Name = $('s4-name'), s4Desc = $('s4-desc');
+  const s4Fan = $('s4-fan'), s4FLeft = $('s4-f-left'), s4FCenter = $('s4-f-center'), s4FRight = $('s4-f-right');
+
+  const s5B1 = $('s5-b1'), s5B2 = $('s5-b2'), s5B3 = $('s5-b3');
+  const s5Ms = $('s5-ms'), s5Bar1 = $('s5-bar-1'), s5Bar2 = $('s5-bar-2'), s5Bar3 = $('s5-bar-3');
+  const s5Ram = $('s5-ram'), s5RamOld = $('s5-ram-old');
+
+  const s6Eco = $('s6-eco'), s6WinL = $('s6-win-left'), s6WinR = $('s6-win-right'), s6Quick = $('s6-quick-hero'), s6EcoCap = $('s6-eco-cap');
+  const s6Finale = $('s6-finale'), finLock = $('fin-lock'), finSlogan = $('fin-slogan'), finUrl = $('fin-url'), finMeta = $('fin-meta');
+
   const THEMES = [
-    { name: 'Obsidian',  desc: 'Графит · Мягкий',    img: './assets/ru-overview-obsidian.png', accent: '#5B8AFF', bg: [7, 10, 18],   light: false },
-    { name: 'Midnight',  desc: 'Сланец · Изумруд',   img: './assets/settings-midnight.png',    accent: '#2FD19D', bg: [6, 15, 20],   light: false },
-    { name: 'Monolith',  desc: 'OLED · Чёткий 3px',  img: './assets/overview-monolith.png',    accent: '#F4F6FA', bg: [4, 5, 7],     light: false },
-    { name: 'Terminal',  desc: 'Моно · Cyan HUD',    img: './assets/ru-terminal.png',          accent: '#38BDF8', bg: [6, 12, 20],   light: false },
-    { name: 'Espresso',  desc: 'Тёплый · Антиква',   img: './assets/overview-espresso.png',    accent: '#E8954A', bg: [18, 13, 10],  light: false },
-    { name: 'Rosewood',  desc: 'Плюш · 16px',        img: './assets/overview-rosewood.png',    accent: '#EC7B9F', bg: [18, 11, 22],  light: false },
-    { name: 'Porcelain', desc: 'Светлый · Кобальт',  img: './assets/overview-porcelain.png',   accent: '#2B62EA', bg: [232, 238, 248], light: true },
-    { name: 'Alabaster', desc: 'Бумага · Антиква',   img: './assets/overview-alabaster.png',   accent: '#237A5E', bg: [236, 232, 222], light: true }
+    { name: 'Obsidian',  desc: 'Графитовый минимализм',     bg: '#09090B', light: false },
+    { name: 'Midnight',  desc: 'Глубокий кобальт',          bg: '#0A0D16', light: false },
+    { name: 'Monolith',  desc: 'Брутализм · 0px углы',      bg: '#060606', light: false },
+    { name: 'Espresso',  desc: 'Тёплый янтарь',             bg: '#120E0C', light: false },
+    { name: 'Rosewood',  desc: 'Мягкий бордо',              bg: '#130C10', light: false },
+    { name: 'Terminal',  desc: 'Моноширинный фосфор',       bg: '#060A08', light: false },
+    { name: 'Porcelain', desc: 'Дневной свет',              bg: '#F1F3F7', light: true  },
+    { name: 'Alabaster', desc: 'Тёплая бумага и антиква',   bg: '#EFECE6', light: true  }
   ];
 
-  // Helper to get elements
-  const $ = id => document.getElementById(id);
+  const DRAFT_RU = 'Ща зайду в войс через 2 мин, только кофе сделаю';
 
-  // --- Background Aurora + Grid + Beat Glow Renderer ---
-  function drawBackground(t, palette) {
-    const [bgR, bgG, bgB] = palette.bg;
-    const isLight = palette.light;
-    const beatPhase = (t * 2.0) % 1.0; // 120 BPM = 2 beats/sec
-    const beatPulse = Math.exp(-beatPhase * 5.2);
-
-    ctx.fillStyle = `rgb(${Math.round(bgR)}, ${Math.round(bgG)}, ${Math.round(bgB)})`;
-    ctx.fillRect(0, 0, 1920, 1080);
-
-    // Subtle architectural coordinate grid
-    ctx.save();
-    ctx.strokeStyle = isLight ? 'rgba(30, 50, 90, 0.055)' : 'rgba(130, 166, 240, 0.048)';
-    ctx.lineWidth = 1;
-    const gridOffset = (t * 18) % 80;
-    for (let x = gridOffset; x < 1920; x += 80) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1080); ctx.stroke();
-    }
-    for (let y = (t * 10) % 80; y < 1080; y += 80) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1920, y); ctx.stroke();
-    }
-    ctx.restore();
-
-    // Volumetric silk aurora ribbons (3 overlapping soft radial plumes)
-    const plumes = [
-      { cx: 960 + Math.sin(t * 0.55) * 420, cy: 360 + Math.cos(t * 0.42) * 140, rx: 780, color: palette.a1, a: (isLight ? 0.16 : 0.24) + beatPulse * 0.06 },
-      { cx: 520 + Math.cos(t * 0.48) * 320, cy: 760 + Math.sin(t * 0.51) * 150, rx: 640, color: palette.a2, a: (isLight ? 0.12 : 0.18) + beatPulse * 0.04 },
-      { cx: 1460 + Math.sin(t * 0.62) * 260, cy: 620 + Math.cos(t * 0.37) * 160, rx: 620, color: palette.a3, a: (isLight ? 0.10 : 0.15) + beatPulse * 0.04 }
-    ];
-
-    ctx.save();
-    ctx.globalCompositeOperation = isLight ? 'multiply' : 'screen';
-    for (const p of plumes) {
-      const g = ctx.createRadialGradient(p.cx, p.cy, 20, p.cx, p.cy, p.rx);
-      g.addColorStop(0, `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${p.a.toFixed(3)})`);
-      g.addColorStop(0.55, `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${(p.a * 0.32).toFixed(3)})`);
-      g.addColorStop(1, `rgba(${p.color[0]},${p.color[1]},${p.color[2]},0)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 1920, 1080);
-    }
-
-    // Silk wave ribbon stroke across upper canvas
-    for (let r = 0; r < 2; r++) {
-      ctx.beginPath();
-      const baseY = 250 + r * 490;
-      for (let x = 0; x <= 1920; x += 24) {
-        const wave = Math.sin(x * 0.0028 + t * (1.0 + r * 0.35) + r * 2.1) * 68 + Math.cos(x * 0.0014 - t * 0.7) * 42;
-        if (x === 0) ctx.moveTo(x, baseY + wave);
-        else ctx.lineTo(x, baseY + wave);
-      }
-      ctx.strokeStyle = `rgba(${palette.a1[0]},${palette.a1[1]},${palette.a1[2]},${(isLight ? 0.07 : 0.11) + beatPulse * 0.05})`;
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // Subtle floating bokeh dust
-    ctx.save();
-    for (const pt of particles) {
-      const px = ((pt.x + t * pt.speedX) % 1920 + 1920) % 1920;
-      const py = ((pt.y + t * pt.speedY) % 1080 + 1080) % 1080;
-      ctx.fillStyle = isLight
-        ? `rgba(45, 92, 220, ${(pt.alpha * 0.5).toFixed(3)})`
-        : `rgba(180, 210, 255, ${(pt.alpha * (0.7 + beatPulse * 0.3)).toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(px, py, pt.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
+  function setActiveScene(activeIdx) {
+    scenes.forEach((el, idx) => {
+      const on = idx === activeIdx;
+      el.classList.toggle('is-active', on);
+      el.style.opacity = on ? '1' : '0';
+    });
   }
 
-  function hexToRgb(hex) {
-    const n = parseInt(hex.replace('#', ''), 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-
-  // Scene visibility helper with smooth crossfade
-  function setSceneAlpha(el, t, start, end, fadeIn = 0.35, fadeOut = 0.35) {
-    let a = 0;
-    if (t >= start && t <= end) {
-      const fi = fadeIn > 0 ? easeOutCubic(invLerp(start, start + fadeIn, t)) : 1;
-      const fo = fadeOut > 0 ? 1 - easeOutCubic(invLerp(end - fadeOut, end, t)) : 1;
-      a = Math.min(fi, fo);
+  window.__preloadAssets = async function() {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
     }
-    el.style.opacity = a.toFixed(4);
-    el.style.display = a > 0.001 ? 'flex' : 'none';
-    return a;
-  }
-
-  // Track last loaded theme images to avoid unnecessary src churn
-  let lastBaseSrc = THEMES[0].img;
-  let lastNextSrc = THEMES[1].img;
-
-  window.__renderFrame = function (frameIndex, totalFrames = 2040, fps = 60) {
-    const t = frameIndex / fps;
-
-    // Choose background palette smoothly per act
-    let palette = { bg: [7, 9, 15], a1: [91, 138, 255], a2: [56, 189, 248], a3: [124, 92, 255], light: false };
-    if (t >= 11.5 && t < 16.0) {
-      palette = { bg: [7, 11, 18], a1: [56, 189, 248], a2: [47, 209, 157], a3: [91, 138, 255], light: false };
-    } else if (t >= 16.0 && t < 21.5) {
-      const idx = Math.min(7, Math.floor((t - 16.0) / 0.5));
-      const th = THEMES[t >= 20.0 ? 0 : idx];
-      const rgb = hexToRgb(th.accent);
-      palette = { bg: th.bg, a1: rgb, a2: [91, 138, 255], a3: rgb, light: th.light };
-    } else if (t >= 21.5 && t < 26.5) {
-      palette = { bg: [7, 10, 16], a1: [47, 209, 157], a2: [91, 138, 255], a3: [56, 189, 248], light: false };
-    }
-
-    drawBackground(t, palette);
-
-    // =========================================================
-    // ACT I (0.00s - 4.05s): THE SIGNAL
-    // =========================================================
-    const a1 = setSceneAlpha($('act1'), t, 0.0, 4.15, 0.2, 0.42);
-    if (a1 > 0.001) {
-      const diveOut = easeInOutQuart(invLerp(3.55, 4.15, t));
-      const wrapScale = lerp(1.0, 1.24, diveOut);
-      $('act1Wrap').style.transform = `scale(${wrapScale.toFixed(4)}) translateZ(${(diveOut * 160).toFixed(1)}px)`;
-
-      // Emblem spring entrance + SVG stroke draw + specular sweep
-      const embSp = spring(t - 0.05, 190, 17);
-      const embRx = lerp(28, 0, clamp(embSp, 0, 1.15));
-      const embSc = lerp(0.68, 1.0, embSp);
-      $('act1Emblem').style.transform = `perspective(900px) rotateX(${embRx.toFixed(2)}deg) scale(${embSc.toFixed(4)})`;
-      $('act1Emblem').style.opacity = clamp(embSp * 1.4).toFixed(3);
-
-      const draw1 = easeOutExpo(invLerp(0.18, 0.85, t));
-      const draw2 = easeOutExpo(invLerp(0.32, 0.98, t));
-      $('logoArrow1').style.strokeDashoffset = (40 * (1 - draw1)).toFixed(2);
-      $('logoArrow2').style.strokeDashoffset = (40 * (1 - draw2)).toFixed(2);
-
-      const sheenP = invLerp(0.65, 1.55, t);
-      $('act1Sheen').style.left = `${lerp(-95, 165, easeInOutQuart(sheenP)).toFixed(1)}%`;
-
-      // Kinetic lines mask reveal
-      const l1 = spring(t - 0.65, 210, 22);
-      $('act1Line1').style.transform = `translateY(${lerp(130, 0, l1).toFixed(1)}px)`;
-      $('act1Line1').style.opacity = clamp(l1 * 1.5).toFixed(3);
-
-      const l2 = spring(t - 1.35, 210, 22);
-      $('act1Line2').style.transform = `translateY(${lerp(130, 0, l2).toFixed(1)}px)`;
-      $('act1Line2').style.opacity = clamp(l2 * 1.5).toFixed(3);
-
-      const pillSp = spring(t - 2.05, 180, 20);
-      $('act1Pill').style.transform = `translateY(${lerp(36, 0, pillSp).toFixed(1)}px) scale(${lerp(0.92, 1, pillSp).toFixed(4)})`;
-      $('act1Pill').style.opacity = clamp(pillSp * 1.5).toFixed(3);
-    }
-
-    // =========================================================
-    // ACT II (3.85s - 11.60s): 3D DISCORD / ROBLOX LIVE DEMO
-    // =========================================================
-    const a2 = setSceneAlpha($('act2'), t, 3.85, 11.65, 0.45, 0.42);
-    if (a2 > 0.001) {
-      const lt = t - 4.0;
-      const headSp = spring(lt + 0.08, 200, 22);
-      $('act2Header').style.transform = `translateY(${lerp(-28, 0, headSp).toFixed(1)}px)`;
-      $('act2Header').style.opacity = clamp(headSp * 1.4).toFixed(3);
-
-      // Cinematic 3D camera orbit across the Discord stage
-      const enterSp = spring(lt, 150, 20);
-      const exitP = easeInOutQuart(invLerp(11.15, 11.65, t));
-      const orbit = invLerp(0, 7.2, lt);
-      const rotY = lerp(-13, 6.5, easeInOutQuart(orbit)) + exitP * -16;
-      const rotX = lerp(8.5, 2.5, easeInOutQuart(orbit));
-      const stScale = lerp(0.86, 1.0, clamp(enterSp, 0, 1.06)) * lerp(1.0, 0.92, exitP);
-      const stTx = lerp(80, 0, enterSp) - exitP * 260;
-      $('act2Stage').style.transform = `translateX(${stTx.toFixed(1)}px) scale(${stScale.toFixed(4)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
-
-      // Kyle's English slang message slides in
-      const kyleSp = spring(t - 4.35, 210, 20);
-      $('msgKyle').style.opacity = clamp(kyleSp * 1.5).toFixed(3);
-      $('msgKyle').style.transform = `translateY(${lerp(24, 0, kyleSp).toFixed(1)}px)`;
-
-      // Highlight Kyle's text when Alt+T activates (5.00s - 7.15s)
-      const isHighlight = t >= 5.00 && t < 7.20;
-      $('msgKyleText').classList.toggle('highlighted', isHighlight);
-
-      // Incoming Overlay + Energy Beam (5.15s - 7.25s)
-      const inEnter = spring(t - 5.15, 220, 18);
-      const inExit = easeOutCubic(invLerp(7.00, 7.35, t));
-      const inAlpha = clamp(inEnter * 1.6) * (1 - inExit);
-      $('rfIncoming').style.opacity = inAlpha.toFixed(3);
-      $('rfIncoming').style.transform = `translateZ(${(72 * (1 - inExit * 0.5)).toFixed(1)}px) translateY(${lerp(22, 0, inEnter).toFixed(1)}px) scale(${lerp(0.9, 1, inEnter).toFixed(4)})`;
-
-      const beam1Draw = easeOutExpo(invLerp(5.05, 5.45, t));
-      $('beamIncoming').style.opacity = (inAlpha * 0.95).toFixed(3);
-      $('beamIncoming').style.strokeDashoffset = (220 * (1 - beam1Draw)).toFixed(1);
-
-      // Typing Russian draft into Discord input (7.30s - 9.25s)
-      const ruDraft = 'го в роблокс или майнкрафт, у меня есть робуксы 🎮 @alex';
-      const enSlang = 'hop on Roblox or Minecraft, I got Robux 🎮 @alex';
-      const inputBox = $('dcInputBox');
-      const inputTextEl = $('dcInputText');
-      const caretEl = $('dcCaret');
-      const sweepEl = $('plasmaSweep');
-
-      if (t < 7.30) {
-        inputTextEl.textContent = 'Написать в #squad-roblox...';
-        inputTextEl.style.color = '#5F6C87';
-        caretEl.style.opacity = '0';
-        inputBox.className = 'dc-input-box';
-        sweepEl.style.opacity = '0';
-        $('dcReplacedBar').style.opacity = '0';
-      } else if (t < 9.55) {
-        const typedCount = Math.min(ruDraft.length, Math.floor(invLerp(7.30, 8.95, t) * ruDraft.length));
-        inputTextEl.textContent = ruDraft.slice(0, typedCount);
-        inputTextEl.style.color = '#F4F7FC';
-        caretEl.style.opacity = (Math.floor(t * 2.5) % 2 === 0 || typedCount < ruDraft.length) ? '1' : '0.2';
-        inputBox.className = 'dc-input-box active-glow';
-        sweepEl.style.opacity = '0';
-        $('dcReplacedBar').style.opacity = '0';
-      } else {
-        // Alt+G fires at 9.55s -> kinetic decode + luminous plasma sweep!
-        const decP = invLerp(9.60, 10.35, t);
-        inputTextEl.textContent = decodeText(ruDraft, enSlang, decP);
-        inputTextEl.style.color = decP >= 0.85 ? '#88F8CA' : '#FFFFFF';
-        caretEl.style.opacity = decP >= 1 ? '0' : '1';
-        inputBox.className = decP >= 0.55 ? 'dc-input-box replaced-glow' : 'dc-input-box active-glow';
-
-        const swAlpha = Math.sin(clamp(decP) * Math.PI);
-        sweepEl.style.opacity = (swAlpha * 0.95).toFixed(3);
-        sweepEl.style.left = `${lerp(-120, 820, easeInOutQuart(decP)).toFixed(1)}px`;
-
-        const repSp = spring(t - 10.25, 220, 20);
-        $('dcReplacedBar').style.opacity = clamp(repSp * 1.4).toFixed(3);
-        $('dcReplacedBar').style.transform = `translateY(${lerp(12, 0, repSp).toFixed(1)}px)`;
-      }
-
-      // Outgoing Relay Preview Overlay (8.25s - 11.45s)
-      const outEnter = spring(t - 8.25, 220, 18);
-      const outAlpha = clamp(outEnter * 1.5);
-      $('rfOutgoing').style.opacity = outAlpha.toFixed(3);
-      $('rfOutgoing').style.transform = `translateZ(84px) translateY(${lerp(24, 0, outEnter).toFixed(1)}px) scale(${lerp(0.92, 1, outEnter).toFixed(4)})`;
-
-      const beam2Draw = easeOutExpo(invLerp(9.55, 9.90, t));
-      const beam2Fade = 1 - easeOutCubic(invLerp(10.45, 10.95, t));
-      $('beamOutgoing').style.opacity = (beam2Draw * beam2Fade).toFixed(3);
-      $('beamOutgoing').style.strokeDashoffset = (140 * (1 - beam2Draw)).toFixed(1);
-
-      // 3D Mechanical Keycap Dock: Alt+T at 4.85s..6.80s, then Alt+G at 9.25s..11.20s
-      const kd = $('keycapDock');
-      const kAlt = $('keyAlt');
-      const kAct = $('keyAction');
-      const kCap = $('keyCaption');
-      if (t >= 4.75 && t < 7.05) {
-        const kSp = spring(t - 4.75, 230, 19);
-        const kOut = easeOutCubic(invLerp(6.70, 7.05, t));
-        kd.style.opacity = (clamp(kSp * 1.5) * (1 - kOut)).toFixed(3);
-        kd.style.transform = `translateZ(95px) translateY(${lerp(34, 0, kSp).toFixed(1)}px)`;
-        kAct.textContent = 'T';
-        kCap.textContent = 'Перевод входящего';
-        const isDown = t >= 5.00 && t <= 5.45;
-        kAlt.classList.toggle('pressed', isDown);
-        kAct.classList.toggle('pressed', isDown);
-      } else if (t >= 9.15 && t <= 11.45) {
-        const kSp = spring(t - 9.15, 240, 19);
-        kd.style.opacity = clamp(kSp * 1.5).toFixed(3);
-        kd.style.transform = `translateZ(95px) translateY(${lerp(34, 0, kSp).toFixed(1)}px)`;
-        kAct.textContent = 'G';
-        kCap.textContent = 'Перевести и заменить';
-        const isDown = t >= 9.50 && t <= 10.05;
-        kAlt.classList.toggle('pressed', isDown);
-        kAct.classList.toggle('pressed', isDown);
-      } else {
-        kd.style.opacity = '0';
-      }
-    }
-
-    // =========================================================
-    // ACT III (11.35s - 16.10s): DIRECT RU <-> UK & SMART DETECTION
-    // =========================================================
-    const a3 = setSceneAlpha($('act3'), t, 11.35, 16.15, 0.42, 0.42);
-    if (a3 > 0.001) {
-      const lt = t - 11.50;
-      const headSp = spring(lt + 0.08, 200, 22);
-      $('act3Header').style.transform = `translateY(${lerp(-24, 0, headSp).toFixed(1)}px)`;
-      $('act3Header').style.opacity = clamp(headSp * 1.5).toFixed(3);
-
-      const wrapSp = spring(lt, 175, 20);
-      const gentleRotY = Math.sin(lt * 0.9) * 3.8;
-      $('act3Wrap').style.transform = `scale(${lerp(0.92, 1.0, wrapSp).toFixed(4)}) rotateY(${gentleRotY.toFixed(2)}deg)`;
-
-      // Route flip at t = 13.75s (RU -> UK flips cleanly to UK -> RU!)
-      const isFlipped = t >= 13.75;
-      $('rpRuUk').classList.toggle('active', !isFlipped);
-      $('rpUkRu').classList.toggle('active', isFlipped);
-
-      const flipProgress = isFlipped ? spring(t - 13.75, 240, 19) : 1;
-      const cardTilt = isFlipped ? lerp(-14, 0, clamp(flipProgress, 0, 1.15)) : lerp(14, 0, clamp(wrapSp, 0, 1.1));
-      $('ruukSourceCard').style.transform = `rotateY(${cardTilt.toFixed(2)}deg)`;
-      $('ruukTargetCard').style.transform = `rotateY(${(-cardTilt).toFixed(2)}deg)`;
-
-      const orbAngle = isFlipped ? lerp(0, 180, easeOutExpo(invLerp(13.75, 14.25, t))) : 0;
-      $('bridgeOrb').style.transform = `rotate(${orbAngle.toFixed(1)}deg) scale(${(1 + Math.sin(t * 4 * Math.PI) * 0.04).toFixed(4)})`;
-
-      if (!isFlipped) {
-        $('ruukSrcLang').textContent = 'РУССКИЙ · ОРИГИНАЛ';
-        $('ruukSrcText').textContent = 'Спасибо большое за помощь, напиши мне когда освободишься!';
-        $('ruukSrcFoot').textContent = 'Определён: Русский · 100% локально';
-        $('bridgeLabel').innerHTML = 'MarianMT<br/>ru-uk · ONNX';
-        $('ruukTgtLang').textContent = 'УКРАЇНСЬКА · ПЕРЕКЛАД';
-        const revP = easeOutCubic(invLerp(11.85, 12.65, t));
-        const tgtStr = 'Дуже дякую за допомогу, напиши мені, коли звільнишся!';
-        $('ruukTgtText').textContent = tgtStr.slice(0, Math.round(tgtStr.length * revP));
-        $('ruukTgtFoot').textContent = 'Прямая пара ru-uk · без перегона через английский';
-      } else {
-        $('ruukSrcLang').textContent = 'УКРАЇНСЬКА · ОРИГІНАЛ';
-        $('ruukSrcText').textContent = 'Привіт, у що сьогодні будемо грати в Minecraft? 🔥';
-        $('ruukSrcFoot').textContent = 'Smart Detection · авторазворот в русский';
-        $('bridgeLabel').innerHTML = 'MarianMT<br/>uk-ru · ONNX';
-        $('ruukTgtLang').textContent = 'РУССКИЙ · ПЕРЕВОД';
-        const revP = easeOutCubic(invLerp(13.85, 14.55, t));
-        const tgtStr = 'Привет, во что сегодня будем играть в Minecraft? 🔥';
-        $('ruukTgtText').textContent = tgtStr.slice(0, Math.round(tgtStr.length * revP));
-        $('ruukTgtFoot').textContent = 'Прямая пара uk-ru · названия игр и эмодзи сохранены';
-      }
-
-      // Instant phrase chips cascade
-      const chipSp = spring(t - 12.65, 210, 20);
-      $('instantRow').style.opacity = clamp(chipSp * 1.5).toFixed(3);
-      $('instantRow').style.transform = `translateY(${lerp(28, 0, chipSp).toFixed(1)}px)`;
-    }
-
-    // =========================================================
-    // ACT IV (15.85s - 21.65s): 8 STRUCTURAL DESIGNS + 3D FAN
-    // =========================================================
-    const a4 = setSceneAlpha($('act4'), t, 15.85, 21.70, 0.40, 0.42);
-    if (a4 > 0.001) {
-      const lt = t - 16.0;
-      const inFan = t >= 20.0;
-      const idx = Math.min(7, Math.max(0, Math.floor(lt / 0.5)));
-      const localBeat = clamp((lt - idx * 0.5) / 0.34);
-      const curTheme = THEMES[inFan ? 0 : idx];
-
-      // Adapt Act IV header contrast dynamically for Daylight Porcelain & Alabaster!
-      const isLight = curTheme.light && !inFan;
-      $('act4Title').style.color = isLight ? '#0E1525' : '#F6F8FD';
-      $('act4Sub').style.color = isLight ? '#4A5872' : '#9AA7C1';
-      $('act4Kicker').style.color = isLight ? '#1E4DC9' : '#9EC0FF';
-      $('act4Kicker').style.background = isLight ? 'rgba(37,92,229,0.12)' : 'rgba(91,138,255,0.14)';
-
-      if (!inFan) {
-        $('themeMainFrame').style.opacity = '1';
-        const frameSp = spring(lt + 0.12, 180, 20);
-        const tiltY = Math.sin(lt * 1.25) * 6.5;
-        const tiltX = 3.5 + Math.cos(lt * 0.9) * 1.5;
-        const beatBump = 1 + Math.exp(-((lt % 0.5) * 10)) * 0.018;
-        $('themeMainFrame').style.transform = `scale(${(lerp(0.86, 1.0, clamp(frameSp, 0, 1.05)) * beatBump).toFixed(4)}) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
-
-        const prevIdx = Math.max(0, idx - 1);
-        const baseSrc = THEMES[prevIdx].img;
-        const nextSrc = THEMES[idx].img;
-        if (lastBaseSrc !== baseSrc) { $('themeImgBase').src = baseSrc; lastBaseSrc = baseSrc; }
-        if (lastNextSrc !== nextSrc) { $('themeImgNext').src = nextSrc; lastNextSrc = nextSrc; }
-
-        if (idx === 0) {
-          $('themeImgBase').src = THEMES[0].img;
-          $('themeImgNext').style.clipPath = 'circle(0% at 50% 50%)';
-        } else {
-          const rad = (easeOutExpo(localBeat) * 142).toFixed(1);
-          $('themeImgNext').style.clipPath = `circle(${rad}% at 50% 50%)`;
-        }
-
-        $('themeDot').style.background = curTheme.accent;
-        $('themeDot').style.color = curTheme.accent;
-        $('themeName').textContent = curTheme.name;
-        $('themeDesc').textContent = curTheme.desc;
-        $('themeCounter').textContent = `0${idx + 1} / 08`;
-
-        for (let i = 0; i < 5; i++) $('fan' + i).style.opacity = '0';
-      } else {
-        // Showstopper 3D Fanned Carousel (20.0s - 21.65s)
-        const fanSp = spring(t - 20.0, 170, 19);
-        $('themeMainFrame').style.opacity = (1 - clamp(fanSp * 2.4)).toFixed(3);
-
-        const configs = [
-          { x: -530, z: -210, ry:  28, sc: 0.78 },
-          { x: -270, z:  -70, ry:  14, sc: 0.90 },
-          { x:    0, z:   50, ry:   0, sc: 1.04 },
-          { x:  270, z:  -70, ry: -14, sc: 0.90 },
-          { x:  530, z: -210, ry: -28, sc: 0.78 }
-        ];
-        const drift = (t - 20.0) * 18;
-        configs.forEach((c, i) => {
-          const el = $('fan' + i);
-          el.style.opacity = clamp(fanSp * 1.6).toFixed(3);
-          const x = lerp(0, c.x, fanSp) + (i - 2) * drift * 0.25;
-          const z = lerp(-120, c.z, fanSp);
-          const ry = lerp(0, c.ry, fanSp);
-          const sc = lerp(0.85, c.sc, fanSp);
-          el.style.transform = `translateX(${x.toFixed(1)}px) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-          el.style.zIndex = String(10 - Math.abs(i - 2));
-        });
-      }
-    }
-
-    // =========================================================
-    // ACT V (21.35s - 26.60s): BENCHMARKS, LOW RAM & PRIVACY
-    // =========================================================
-    const a5 = setSceneAlpha($('act5'), t, 21.35, 26.65, 0.42, 0.42);
-    if (a5 > 0.001) {
-      const lt = t - 21.50;
-      const hSp = spring(lt + 0.08, 200, 22);
-      $('act5Header').style.transform = `translateY(${lerp(-24, 0, hSp).toFixed(1)}px)`;
-      $('act5Header').style.opacity = clamp(hSp * 1.5).toFixed(3);
-
-      ['bento1', 'bento2', 'bento3'].forEach((id, i) => {
-        const sp = spring(lt - i * 0.14, 185, 19);
-        const el = $(id);
-        el.style.opacity = clamp(sp * 1.6).toFixed(3);
-        const ry = (i - 1) * -4.5 * clamp(sp);
-        el.style.transform = `translateY(${lerp(68, 0, sp).toFixed(1)}px) scale(${lerp(0.92, 1, sp).toFixed(4)}) rotateY(${ry.toFixed(2)}deg)`;
-      });
-
-      // Rolling speed counter (1630 -> 237 мс) & racing bars
-      const spP = easeOutExpo(invLerp(21.85, 23.15, t));
-      const msVal = Math.round(lerp(1630, 237, spP));
-      $('speedCounter').textContent = `${msVal} мс`;
-
-      $('barInstant').style.width = `${(easeOutExpo(invLerp(22.0, 22.45, t)) * 6).toFixed(1)}%`;
-      $('barOnnx').style.width = `${(easeOutExpo(invLerp(22.15, 23.05, t)) * 22).toFixed(1)}%`;
-      $('barBase').style.width = `${(easeOutExpo(invLerp(22.25, 23.35, t)) * 96).toFixed(1)}%`;
-
-      // Rolling RAM counter (978 -> 36 МБ)
-      const ramP = easeOutExpo(invLerp(22.05, 23.55, t));
-      const ramVal = Math.round(lerp(978, 36, ramP));
-      $('ramCounter').textContent = `${ramVal} МБ`;
-
-      // Privacy shield checkmarks stagger
-      ['sh1', 'sh2', 'sh3'].forEach((id, i) => {
-        const sp = spring(t - (22.35 + i * 0.24), 220, 20);
-        $(id).style.opacity = clamp(sp * 1.5).toFixed(3);
-        $(id).style.transform = `translateX(${lerp(28, 0, sp).toFixed(1)}px)`;
-      });
-    }
-
-    // =========================================================
-    // ACT VI (26.35s - 30.15s): QUICK TRANSLATE, PROFILES & AUTO-UPDATE
-    // =========================================================
-    const a6 = setSceneAlpha($('act6'), t, 26.35, 30.20, 0.42, 0.42);
-    if (a6 > 0.001) {
-      const lt = t - 26.50;
-      const hSp = spring(lt + 0.08, 200, 22);
-      $('act6Header').style.transform = `translateY(${lerp(-24, 0, hSp).toFixed(1)}px)`;
-      $('act6Header').style.opacity = clamp(hSp * 1.5).toFixed(3);
-
-      const spL = spring(lt - 0.05, 175, 20);
-      const spR = spring(lt - 0.14, 175, 20);
-      const spC = spring(lt - 0.24, 195, 18);
-      const floatY = Math.sin(lt * 2.2) * 7;
-
-      $('ecoLeft').style.opacity = clamp(spL * 1.5).toFixed(3);
-      $('ecoLeft').style.transform = `translateX(${lerp(-110, 0, spL).toFixed(1)}px) translateZ(-40px) rotateY(15deg) rotateX(3deg)`;
-
-      $('ecoRight').style.opacity = clamp(spR * 1.5).toFixed(3);
-      $('ecoRight').style.transform = `translateX(${lerp(110, 0, spR).toFixed(1)}px) translateZ(-30px) rotateY(-15deg) rotateX(3deg)`;
-
-      $('ecoCenter').style.opacity = clamp(spC * 1.6).toFixed(3);
-      $('ecoCenter').style.transform = `translateY(${(lerp(60, 0, spC) + floatY).toFixed(1)}px) translateZ(95px) scale(${lerp(0.86, 1.0, spC).toFixed(4)})`;
-
-      ['ecoBadge1', 'ecoBadge2', 'ecoBadge3'].forEach((id, i) => {
-        const bSp = spring(lt - (0.35 + i * 0.14), 210, 19);
-        $(id).style.opacity = clamp(bSp * 1.6).toFixed(3);
-      });
-
-      const stripSp = spring(lt - 0.42, 190, 20);
-      $('appsStrip').style.opacity = clamp(stripSp * 1.5).toFixed(3);
-      $('appsStrip').style.transform = `translateY(${lerp(24, 0, stripSp).toFixed(1)}px)`;
-    }
-
-    // =========================================================
-    // ACT VII (29.90s - 34.00s): GRAND FINALE
-    // =========================================================
-    const a7 = setSceneAlpha($('act7'), t, 29.90, 34.05, 0.50, 0.0);
-    if (a7 > 0.001) {
-      const lt = t - 30.00;
-      const bSp = spring(lt, 185, 19);
-      const sSp = spring(lt - 0.28, 195, 21);
-      const cSp = spring(lt - 0.55, 190, 18);
-      const mSp = spring(lt - 0.80, 190, 22);
-
-      $('finBrand').style.opacity = clamp(bSp * 1.5).toFixed(3);
-      $('finBrand').style.transform = `scale(${lerp(0.84, 1.0, bSp).toFixed(4)}) translateY(${lerp(28, 0, bSp).toFixed(1)}px)`;
-
-      $('finSlogan').style.opacity = clamp(sSp * 1.5).toFixed(3);
-      $('finSlogan').style.transform = `translateY(${lerp(30, 0, sSp).toFixed(1)}px)`;
-
-      const ctaPulse = 1 + Math.sin(Math.max(0, lt - 0.8) * 3.5) * 0.015;
-      $('finCta').style.opacity = clamp(cSp * 1.5).toFixed(3);
-      $('finCta').style.transform = `scale(${(lerp(0.88, 1.0, cSp) * ctaPulse).toFixed(4)}) translateY(${lerp(26, 0, cSp).toFixed(1)}px)`;
-
-      $('finMeta').style.opacity = clamp(mSp * 1.4).toFixed(3);
-      $('finMeta').style.transform = `translateY(${lerp(18, 0, mSp).toFixed(1)}px)`;
-    }
-
-    // Smooth opening fade-in (0.0 -> 0.25s) and final cinema fade-out (33.35s -> 34.00s)
-    const fadeIn = 1 - easeOutCubic(invLerp(0.0, 0.25, t));
-    const fadeOut = easeInOutQuart(invLerp(33.35, 34.00, t));
-    $('fadeCurtain').style.opacity = Math.max(fadeIn, fadeOut).toFixed(4);
-  };
-
-  // Preload all fonts and PNG screenshots before frame 0 capture
-  window.__preloadAssets = async function () {
-    await document.fonts.ready;
-    const urls = [
-      ...THEMES.map(t => t.img),
-      './assets/ru-integrations-obsidian.png',
-      './assets/ru-update-banner.png',
-      './assets/ru-quick-translate.png'
-    ];
-    await Promise.all(urls.map(src => new Promise(resolve => {
-      const img = new Image();
-      img.onload = () => img.decode ? img.decode().then(resolve, resolve) : resolve();
-      img.onerror = resolve;
-      img.src = src;
-    })));
+    const imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(imgs.map((img) => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise((res) => { img.onload = res; img.onerror = res; });
+    }));
     return true;
   };
 
-  // Render hero frame 120 immediately if opened manually in a browser
-  window.__renderFrame(120, 2040, 60);
+  window.__renderFrame = function(frameIdx, totalFrames = 2040, fps = 60) {
+    const t = frameIdx / fps;
+
+    // ---------------------------------------------------------------
+    // SCENE 1 (0.00s -> 3.50s): COLD OPEN · SWISS EDITORIAL TYPOGRAPHY
+    // ---------------------------------------------------------------
+    if (t < 3.50) {
+      setActiveScene(0);
+      // Emblem draws 0.0 -> 1.15s, then cuts cleanly to editorial type at 1.20s
+      if (t < 1.25) {
+        const emOut = 1 - easeInOutCubic(invLerp(1.02, 1.24, t));
+        const sc = lerp(0.88, 1.0, easeOutQuart(invLerp(0.0, 0.55, t))) * lerp(1.0, 0.94, 1 - emOut);
+        s1Emblem.style.opacity = String(emOut * easeOutCubic(invLerp(0.0, 0.25, t)));
+        s1Emblem.style.transform = `scale(${sc.toFixed(4)})`;
+
+        const p1 = easeOutQuart(invLerp(0.10, 0.62, t));
+        const p2 = easeOutQuart(invLerp(0.24, 0.76, t));
+        s1P1.style.strokeDashoffset = (48 * (1 - p1)).toFixed(2);
+        s1P2.style.strokeDashoffset = (48 * (1 - p2)).toFixed(2);
+        const sheen = lerp(-140, 150, easeInOutCubic(invLerp(0.45, 0.98, t)));
+        s1Sheen.style.transform = `translateX(${sheen.toFixed(1)}%)`;
+        s1Wm.style.opacity = String(easeOutCubic(invLerp(0.32, 0.70, t)));
+        s1Wm.style.transform = `translateY(${lerp(8, 0, easeOutCubic(invLerp(0.32, 0.70, t))).toFixed(2)}px)`;
+
+        s1Type.style.opacity = '0';
+      } else {
+        s1Emblem.style.opacity = '0';
+        const outP = easeInOutCubic(invLerp(3.05, 3.48, t));
+        s1Type.style.opacity = String(1 - outP);
+        s1Type.style.transform = `scale(${lerp(1.0, 1.05, outP).toFixed(4)})`;
+
+        const l1p = easeOutQuart(invLerp(1.25, 1.78, t));
+        const l2p = easeOutQuart(invLerp(1.52, 2.08, t));
+        s1L1.style.transform = `translateY(${lerp(115, 0, l1p).toFixed(2)}px)`;
+        s1L1.style.opacity = String(clamp(l1p * 1.4));
+        s1L2.style.transform = `translateY(${lerp(115, 0, l2p).toFixed(2)}px)`;
+        s1L2.style.opacity = String(clamp(l2p * 1.4));
+      }
+      return;
+    }
+
+    // ---------------------------------------------------------------
+    // SCENE 2 (3.50s -> 14.50s): REAL DISCORD DESKTOP + MACRO CAMERA
+    // ---------------------------------------------------------------
+    if (t < 14.50) {
+      setActiveScene(1);
+      const st = t - 3.50; // 0.0 -> 11.0s local
+
+      // Macro camera focus point (cx, cy) in 1920x1080 space + zoom
+      // Keep Discord window filling the frame cleanly with ZERO empty void underneath!
+      let zoom = 1.0;
+      let fx = 960;
+      let fy = 540;
+
+      if (st < 1.0) {
+        const p = easeOutQuart(invLerp(0.0, 0.9, st));
+        zoom = lerp(0.95, 1.0, p);
+      } else if (st < 2.2) {
+        const p = easeInOutCubic(invLerp(1.1, 2.2, st));
+        zoom = lerp(1.0, 1.38, p);
+        fx = lerp(960, 775, p);
+        fy = lerp(540, 675, p);
+      } else if (st < 4.8) {
+        const drift = invLerp(2.2, 4.8, st);
+        zoom = lerp(1.38, 1.44, drift);
+        fx = lerp(775, 790, drift);
+        fy = lerp(675, 690, drift);
+      } else if (st < 5.7) {
+        // Pan smoothly down while keeping Discord's bottom bar aligned near bottom of 1080p viewport!
+        const p = easeInOutCubic(invLerp(4.8, 5.7, st));
+        zoom = lerp(1.44, 1.46, p);
+        fx = lerp(790, 780, p);
+        fy = lerp(690, 720, p);
+      } else if (st < 9.15) {
+        const drift = invLerp(5.7, 9.15, st);
+        zoom = lerp(1.46, 1.44, drift);
+        fx = lerp(780, 795, drift);
+        fy = lerp(720, 718, drift);
+      } else {
+        const p = easeInOutCubic(invLerp(9.15, 10.65, st));
+        zoom = lerp(1.44, 1.06, p);
+        fx = lerp(795, 925, p);
+        fy = lerp(718, 565, p);
+      }
+
+      const tx = 960 - fx * zoom;
+      const ty = 540 - fy * zoom;
+      s2Cam.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${zoom.toFixed(4)})`;
+
+      // Scene fade in cleanly (0.0 -> 0.35s)
+      scenes[1].style.opacity = String(easeOutCubic(invLerp(0.0, 0.35, st)));
+
+      // Exact pixel coordinates of marcus's message text & Discord composer in unscaled 1920x1080 stage space:
+      // dc-window left=110 + guilds=72 + channels=248 + msg pad=20 + av=42 + gap=16 = 508px!
+      // Marcus message text y = ~846px; width = ~566px (508 -> 1074px)
+      // Composer text y = ~983px
+      let curX = 1140, curY = 580, curOp = 0, isIbeam = false;
+      if (st >= 0.55 && st < 4.7) {
+        curOp = easeOutCubic(invLerp(0.55, 0.85, st));
+        if (st < 1.15) {
+          const p = easeInOutCubic(invLerp(0.55, 1.15, st));
+          curX = lerp(1090, 508, p);
+          curY = lerp(560, 846, p);
+          isIbeam = p > 0.72;
+        } else if (st < 2.05) {
+          const p = easeInOutCubic(invLerp(1.15, 2.05, st));
+          curX = lerp(508, 1074, p);
+          curY = 846;
+          isIbeam = true;
+        } else {
+          const p = easeOutCubic(invLerp(2.05, 2.55, st));
+          curX = lerp(1074, 1105, p);
+          curY = lerp(846, 862, p);
+          isIbeam = false;
+        }
+      } else if (st >= 4.7 && st < 9.4) {
+        curOp = 1 - easeOutCubic(invLerp(8.8, 9.3, st));
+        if (st < 5.35) {
+          const p = easeInOutCubic(invLerp(4.7, 5.35, st));
+          curX = lerp(1105, 535, p);
+          curY = lerp(862, 983, p);
+          isIbeam = p > 0.65;
+        } else {
+          const p = easeOutCubic(invLerp(5.35, 6.0, st));
+          curX = lerp(535, 1075, p);
+          curY = lerp(983, 986, p);
+          isIbeam = false;
+        }
+      }
+      winCursor.style.opacity = String(clamp(curOp));
+      winCursor.style.transform = `translate(${curX.toFixed(1)}px, ${curY.toFixed(1)}px)`;
+      cursorArrow.style.display = isIbeam ? 'none' : 'block';
+      cursorIbeam.style.display = isIbeam ? 'block' : 'none';
+
+      // Marcus message hover + authentic OS text selection highlight
+      const isHovered = st >= 0.95 && st < 4.75;
+      dcMarcusMsg.classList.toggle('is-hovered', isHovered);
+      dcMarcusTb.style.opacity = isHovered ? String(easeOutCubic(invLerp(0.95, 1.15, st))) : '0';
+
+      let selW = 0;
+      if (st >= 1.15 && st < 4.75) {
+        selW = easeInOutCubic(invLerp(1.15, 2.05, st)) * 100;
+      }
+      dcSelBg.style.width = selW > 0.1 ? `calc(${selW.toFixed(2)}% + 5px)` : '0%';
+
+      // Relay WPF Incoming Overlay (Alt+T at st = 2.40s -> 4.85s)
+      if (st >= 2.45 && st < 4.95) {
+        const inP = easeOutBack(invLerp(2.45, 2.82, st), 0.75);
+        const outP = easeOutCubic(invLerp(4.65, 4.95, st));
+        const op = clamp(invLerp(2.45, 2.66, st)) * (1 - outP);
+        rwoIn.style.opacity = String(op);
+        rwoIn.style.transform = `translateY(${lerp(12, 0, inP).toFixed(2)}px) scale(${lerp(0.97, 1.0, inP).toFixed(4)})`;
+      } else {
+        rwoIn.style.opacity = '0';
+      }
+
+      // Live Russian typing in Discord Composer (st = 5.25s -> 7.15s)
+      // Alt+G clean optical crossfade replacement (st = 7.60s -> 8.05s)
+      // Enter sends message into Discord thread at st = 9.05s!
+      const sent = st >= 9.05;
+      if (st < 5.25 || sent) {
+        dcPh.style.opacity = '1';
+        dcDraftRu.style.opacity = '0';
+        dcDraftEn.style.opacity = '0';
+        dcComposer.style.borderColor = 'transparent';
+        dcComposer.style.boxShadow = 'none';
+      } else if (st < 7.60) {
+        dcPh.style.opacity = '0';
+        const typeP = invLerp(5.25, 7.15, st);
+        // Slightly organic human cadence curve
+        const chars = Math.min(DRAFT_RU.length, Math.floor(DRAFT_RU.length * Math.pow(typeP, 0.94)));
+        dcTypedRu.textContent = DRAFT_RU.slice(0, chars);
+        dcDraftRu.style.opacity = '1';
+        dcDraftRu.style.filter = 'none';
+        dcDraftRu.style.transform = 'none';
+        dcDraftEn.style.opacity = '0';
+        const blink = Math.floor(st * 2.2) % 2 === 0 ? 1 : 0.15;
+        dcCaretRu.style.opacity = String(blink);
+        dcComposer.style.borderColor = 'rgba(255, 255, 255, 0.10)';
+        dcComposer.style.boxShadow = 'none';
+      } else {
+        // Silky studio optical crossfade (ZERO Matrix gibberish!)
+        dcPh.style.opacity = '0';
+        const sw = easeInOutCubic(invLerp(7.60, 8.05, st));
+        const ruOp = 1 - clamp(sw * 1.45);
+        const enOp = clamp((sw - 0.18) * 1.35);
+        dcTypedRu.textContent = DRAFT_RU;
+        dcDraftRu.style.opacity = String(ruOp);
+        dcDraftRu.style.filter = `blur(${(sw * 5).toFixed(2)}px)`;
+        dcDraftRu.style.transform = `translateY(${(-sw * 5).toFixed(2)}px)`;
+        dcCaretRu.style.opacity = '0';
+
+        dcDraftEn.style.opacity = String(enOp);
+        dcDraftEn.style.filter = `blur(${((1 - enOp) * 4).toFixed(2)}px)`;
+        dcDraftEn.style.transform = `translateY(${((1 - enOp) * 5).toFixed(2)}px)`;
+        const blinkEn = Math.floor(st * 2.2) % 2 === 0 ? 1 : 0.15;
+        dcCaretEn.style.opacity = String(enOp * blinkEn);
+
+        // Refined crisp Relay Cobalt focus border flash on swap
+        const flash = Math.sin(clamp(invLerp(7.58, 8.35, st)) * Math.PI);
+        dcComposer.style.borderColor = `rgba(91, 138, 255, ${(0.18 + 0.52 * flash).toFixed(3)})`;
+        dcComposer.style.boxShadow = `0 0 0 2px rgba(91, 138, 255, ${(0.18 * flash).toFixed(3)})`;
+      }
+
+      // Relay WPF Live Outgoing Overlay right above Discord composer (st = 6.35s -> 8.55s)
+      if (st >= 6.35 && st < 8.60) {
+        const inP = easeOutBack(invLerp(6.35, 6.72, st), 0.65);
+        const outP = easeOutCubic(invLerp(8.18, 8.58, st));
+        const op = clamp(invLerp(6.35, 6.55, st)) * (1 - outP);
+        rwoOut.style.opacity = String(op);
+        rwoOut.style.transform = `translateY(${lerp(10, 0, inP).toFixed(2)}px)`;
+        const btnTap = st >= 7.50 && st < 7.72;
+        rwoReplaceBtn.style.transform = btnTap ? 'scale(0.95)' : 'scale(1)';
+        rwoReplaceBtn.style.background = btnTap ? '#4876EE' : '#5B8AFF';
+      } else {
+        rwoOut.style.opacity = '0';
+      }
+
+      // Sent message landing into real Discord thread (st >= 9.05s)
+      if (sent) {
+        const sp = easeOutQuart(invLerp(9.05, 9.35, st));
+        dcSentMsg.style.opacity = String(sp);
+        dcSentMsg.style.maxHeight = `${lerp(0, 96, sp).toFixed(1)}px`;
+        dcSentMsg.style.paddingTop = `${lerp(0, 6, sp).toFixed(1)}px`;
+        dcSentMsg.style.paddingBottom = `${lerp(0, 6, sp).toFixed(1)}px`;
+        dcSentMsg.style.transform = `translateY(${lerp(10, 0, sp).toFixed(2)}px)`;
+
+        // Marcus drops 🔥 1 reaction at st = 9.75s
+        if (st >= 9.75) {
+          const rp = easeOutBack(invLerp(9.75, 10.05, st), 1.4);
+          dcSentReact.style.opacity = String(clamp(invLerp(9.75, 9.92, st)));
+          dcSentReact.style.transform = `scale(${lerp(0.76, 1.0, rp).toFixed(4)})`;
+        } else {
+          dcSentReact.style.opacity = '0';
+        }
+        dcTypingHint.style.opacity = (st >= 9.20 && st < 9.72) ? '0.85' : '0';
+      } else {
+        dcSentMsg.style.opacity = '0';
+        dcSentMsg.style.maxHeight = '0';
+        dcSentMsg.style.paddingTop = '0';
+        dcSentMsg.style.paddingBottom = '0';
+        dcSentReact.style.opacity = '0';
+        dcTypingHint.style.opacity = '0';
+      }
+
+      // Understated Monochrome Shortcut HUD (Alt+T at 2.15..4.70s, Alt+G at 7.18..8.85s)
+      if (st >= 2.15 && st < 4.75) {
+        const inP = easeOutCubic(invLerp(2.15, 2.38, st));
+        const outP = easeOutCubic(invLerp(4.45, 4.75, st));
+        shortcutHud.style.opacity = String(inP * (1 - outP));
+        shortcutHud.style.transform = `translateY(${lerp(12, 0, inP).toFixed(2)}px)`;
+        hudK1.textContent = 'Alt';
+        hudK2.textContent = 'T';
+        hudLbl.textContent = 'Перевести выделенное';
+        const pressed = st >= 2.35 && st < 2.60;
+        hudK1.classList.toggle('is-pressed', pressed);
+        hudK2.classList.toggle('is-pressed', pressed);
+      } else if (st >= 7.15 && st < 8.85) {
+        const inP = easeOutCubic(invLerp(7.15, 7.38, st));
+        const outP = easeOutCubic(invLerp(8.55, 8.85, st));
+        shortcutHud.style.opacity = String(inP * (1 - outP));
+        shortcutHud.style.transform = `translateY(${lerp(12, 0, inP).toFixed(2)}px)`;
+        hudK1.textContent = 'Alt';
+        hudK2.textContent = 'G';
+        hudLbl.textContent = 'Перевести и заменить';
+        const pressed = st >= 7.50 && st < 7.75;
+        hudK1.classList.toggle('is-pressed', pressed);
+        hudK2.classList.toggle('is-pressed', pressed);
+      } else {
+        shortcutHud.style.opacity = '0';
+      }
+      return;
+    }
+
+    // ---------------------------------------------------------------
+    // SCENE 3 (14.50s -> 19.00s): GALLERY WHITE · DIRECT OFFLINE RU <-> UK
+    // ---------------------------------------------------------------
+    if (t < 19.00) {
+      setActiveScene(2);
+      const st = t - 14.50; // 0.0 -> 4.5s
+
+      const lp = easeOutQuart(invLerp(0.0, 0.52, st));
+      const rp = easeOutQuart(invLerp(0.10, 0.65, st));
+      s3Left.style.opacity = String(clamp(lp * 1.3));
+      s3Left.style.transform = `translateY(${lerp(24, 0, lp).toFixed(2)}px)`;
+      s3Right.style.opacity = String(clamp(rp * 1.3));
+      s3Right.style.transform = `translateY(${lerp(32, 0, rp).toFixed(2)}px)`;
+
+      // Clean beat flip from RU -> UK to UK -> RU at st = 2.25s (t = 16.75s)
+      const flip = easeInOutCubic(invLerp(2.15, 2.58, st));
+      s3Thumb.style.transform = `translateX(${(flip * 100).toFixed(2)}%)`;
+      s3OptRuUk.classList.toggle('is-on', flip < 0.5);
+      s3OptUkRu.classList.toggle('is-on', flip >= 0.5);
+
+      if (flip < 0.5) {
+        s3SrcLang.textContent = 'Русский · Оригинал';
+        s3SrcMeta.textContent = 'Автоопределение';
+        s3DstLang.textContent = 'Українська · Перевод';
+        s3DstMeta.textContent = 'Прямая пара ru-uk · 0 МБ сети';
+      } else {
+        s3SrcLang.textContent = 'Українська · Оригінал';
+        s3SrcMeta.textContent = 'Smart Detection';
+        s3DstLang.textContent = 'Русский · Перевод';
+        s3DstMeta.textContent = 'Прямая пара uk-ru · 0 МБ сети';
+      }
+
+      const opA = 1 - clamp(flip * 2.1);
+      const opB = clamp((flip - 0.45) * 2.1);
+      s3SrcA.style.opacity = String(opA);
+      s3SrcA.style.transform = `translateY(${(-flip * 14).toFixed(2)}px)`;
+      s3DstA.style.opacity = String(opA);
+      s3DstA.style.transform = `translateY(${(-flip * 14).toFixed(2)}px)`;
+
+      s3SrcB.style.opacity = String(opB);
+      s3SrcB.style.transform = `translateY(${((1 - opB) * 14).toFixed(2)}px)`;
+      s3DstB.style.opacity = String(opB);
+      s3DstB.style.transform = `translateY(${((1 - opB) * 14).toFixed(2)}px)`;
+
+      const cp = easeOutCubic(invLerp(0.45, 0.95, st));
+      s3Chips.style.opacity = String(cp);
+      s3Chips.style.transform = `translateY(${lerp(12, 0, cp).toFixed(2)}px)`;
+      return;
+    }
+
+    // ---------------------------------------------------------------
+    // SCENE 4 (19.00s -> 24.50s): BEAT-LOCKED 8 REAL RUSSIAN RELAY DESIGNS
+    // ---------------------------------------------------------------
+    if (t < 24.50) {
+      setActiveScene(3);
+      const st = t - 19.00; // 0.0 -> 5.50s
+
+      if (st < 4.00) {
+        // 8 themes × 0.50s beat each = 4.00s (19.00 -> 23.00s)
+        s4Stage.style.opacity = '1';
+        s4Caption.style.opacity = '1';
+        s4Fan.style.opacity = '0';
+
+        const idx = Math.min(7, Math.floor(st / 0.50));
+        const local = (st - idx * 0.50) / 0.50;
+        const theme = THEMES[idx];
+
+        // Studio background adapts crisply to theme tone (including Porcelain & Alabaster light flash!)
+        s4Bg.style.background = theme.bg;
+        s4Idx.style.color = theme.light ? '#6A6E7A' : '#7E818C';
+        s4Name.style.color = theme.light ? '#0D0D10' : '#F4F4F6';
+        s4Desc.style.color = theme.light ? '#5A5E6A' : '#8A8D98';
+        s4Stage.style.boxShadow = theme.light
+          ? '0 34px 90px rgba(15, 18, 28, 0.16), 0 4px 14px rgba(15, 18, 28, 0.07)'
+          : '0 42px 115px rgba(0, 0, 0, 0.65)';
+
+        s4Idx.textContent = `0${idx + 1} / 08`;
+        s4Name.textContent = theme.name;
+        s4Desc.textContent = theme.desc;
+
+        // Subtle physical breathing scale on each beat
+        const beatScale = lerp(1.015, 1.0, easeOutQuart(local));
+        s4Stage.style.transform = `translate(-50%, -50%) scale(${beatScale.toFixed(4)})`;
+
+        // Architectural horizontal shutter wipe from left-to-right on every beat!
+        const wipe = easeOutExpo(invLerp(0.0, 0.56, local));
+        s4Shots.forEach((img, i) => {
+          if (i < idx - 1 || i > idx) {
+            img.style.opacity = '0';
+            img.style.clipPath = 'none';
+            img.style.zIndex = '1';
+          } else if (i === idx - 1) {
+            img.style.opacity = '1';
+            img.style.clipPath = 'none';
+            img.style.zIndex = '2';
+          } else {
+            img.style.opacity = '1';
+            img.style.zIndex = '3';
+            if (idx === 0) {
+              img.style.clipPath = 'none';
+            } else {
+              const rightInset = ((1 - wipe) * 100).toFixed(2);
+              img.style.clipPath = `inset(0 ${rightInset}% 0 0 round 14px)`;
+            }
+          }
+        });
+      } else {
+        // Precision 3-Window Architectural Stack (23.00s -> 24.50s)
+        const ft = st - 4.00; // 0.0 -> 1.50s
+        const fp = easeOutQuart(invLerp(0.0, 0.62, ft));
+        s4Bg.style.background = '#09090B';
+        s4Stage.style.opacity = '0';
+        s4Caption.style.opacity = '0';
+        s4Fan.style.opacity = String(clamp(fp * 1.8));
+
+        const spread = lerp(0, 1, fp);
+        const drift = lerp(0, 14, invLerp(0.0, 1.50, ft));
+
+        s4FLeft.style.transform = `translate(calc(-50% - ${(340 * spread + drift).toFixed(1)}px), calc(-50% + ${(26 * spread).toFixed(1)}px)) scale(${lerp(0.95, 0.84, spread).toFixed(4)})`;
+        s4FLeft.style.zIndex = '1';
+        s4FLeft.style.filter = 'brightness(0.84)';
+
+        s4FRight.style.transform = `translate(calc(-50% + ${(340 * spread + drift).toFixed(1)}px), calc(-50% + ${(26 * spread).toFixed(1)}px)) scale(${lerp(0.95, 0.84, spread).toFixed(4)})`;
+        s4FRight.style.zIndex = '1';
+        s4FRight.style.filter = 'brightness(0.94)';
+
+        s4FCenter.style.transform = `translate(-50%, calc(-50% - ${(14 * spread).toFixed(1)}px)) scale(${lerp(0.96, 1.0, spread).toFixed(4)})`;
+        s4FCenter.style.zIndex = '3';
+      }
+      return;
+    }
+
+    // ---------------------------------------------------------------
+    // SCENE 5 (24.50s -> 29.00s): APPLE-STYLE BIG TYPOGRAPHIC NUMBERS
+    // ---------------------------------------------------------------
+    if (t < 29.00) {
+      setActiveScene(4);
+      const st = t - 24.50; // 0.0 -> 4.50s
+
+      s5B1.style.opacity = '0';
+      s5B2.style.opacity = '0';
+      s5B3.style.opacity = '0';
+
+      if (st < 1.50) {
+        // Beat 1: 237 мс (Matte Obsidian)
+        const p = easeOutQuart(invLerp(0.0, 0.65, st));
+        s5B1.style.opacity = '1';
+        s5B1.style.transform = `scale(${lerp(0.96, 1.0, p).toFixed(4)})`;
+        s5Ms.textContent = String(Math.round(lerp(640, 237, easeOutQuart(invLerp(0.0, 0.72, st)))));
+        const bp = easeOutExpo(invLerp(0.18, 1.05, st));
+        s5Bar1.style.width = `${(2.5 * bp).toFixed(1)}%`;
+        s5Bar2.style.width = `${(16.5 * bp).toFixed(1)}%`;
+        s5Bar3.style.width = `${(96 * bp).toFixed(1)}%`;
+      } else if (st < 3.00) {
+        // Beat 2: 36 МБ (Hard Contrast Cut to Warm Gallery White!)
+        const bt = st - 1.50;
+        const p = easeOutQuart(invLerp(0.0, 0.65, bt));
+        s5B2.style.opacity = '1';
+        s5B2.style.transform = `scale(${lerp(0.96, 1.0, p).toFixed(4)})`;
+        s5Ram.textContent = String(Math.round(lerp(381, 36, easeOutQuart(invLerp(0.0, 0.72, bt)))));
+        s5RamOld.style.opacity = String(lerp(0.9, 0.48, easeOutCubic(invLerp(0.25, 0.9, bt))));
+      } else {
+        // Beat 3: 0 инъекций. (Back to Matte Obsidian)
+        const bt = st - 3.00;
+        const p = easeOutQuart(invLerp(0.0, 0.55, bt));
+        s5B3.style.opacity = '1';
+        s5B3.style.transform = `translateY(${lerp(18, 0, p).toFixed(2)}px)`;
+      }
+      return;
+    }
+
+    // ---------------------------------------------------------------
+    // SCENE 6 (29.00s -> 34.00s): QUICK TRANSLATE (ALT+Q) + GRAND FINALE
+    // ---------------------------------------------------------------
+    setActiveScene(5);
+    const st = t - 29.00; // 0.0 -> 5.00s
+
+    if (st < 2.40) {
+      // Real Quick Translate (Alt+Q) hero + subtle real Integrations & Update windows
+      const p = easeOutQuart(invLerp(0.0, 0.60, st));
+      const outP = easeInOutCubic(invLerp(2.05, 2.40, st));
+      const drift = invLerp(0.0, 2.40, st);
+
+      s6Eco.style.opacity = String(clamp(p * 1.4) * (1 - outP));
+      s6WinL.style.transform = `translateX(${lerp(-40, -10, p) - drift * 12}px) scale(0.92)`;
+      s6WinR.style.transform = `translateX(${lerp(40, 10, p) + drift * 12}px) scale(0.92)`;
+      s6Quick.style.transform = `translateY(${lerp(24, 0, p).toFixed(2)}px) scale(${lerp(0.94, 1.03, p + drift * 0.03).toFixed(4)})`;
+      s6EcoCap.style.opacity = String(easeOutCubic(invLerp(0.22, 0.65, st)));
+      s6Finale.style.opacity = '0';
+    } else {
+      // Grand Minimalist Studio Finale Lockup (31.40s -> 34.00s)
+      const ft = st - 2.40; // 0.0 -> 2.60s
+      s6Eco.style.opacity = '0';
+      s6Finale.style.opacity = String(easeOutCubic(invLerp(0.0, 0.35, ft)));
+
+      const p1 = easeOutQuart(invLerp(0.0, 0.58, ft));
+      const p2 = easeOutQuart(invLerp(0.18, 0.72, ft));
+      const p3 = easeOutQuart(invLerp(0.36, 0.88, ft));
+      const p4 = easeOutCubic(invLerp(0.55, 1.05, ft));
+
+      finLock.style.opacity = String(clamp(p1 * 1.4));
+      finLock.style.transform = `translateY(${lerp(18, 0, p1).toFixed(2)}px)`;
+      finSlogan.style.opacity = String(clamp(p2 * 1.4));
+      finSlogan.style.transform = `translateY(${lerp(14, 0, p2).toFixed(2)}px)`;
+      finUrl.style.opacity = String(clamp(p3 * 1.4));
+      finUrl.style.transform = `translateY(${lerp(12, 0, p3).toFixed(2)}px)`;
+      finMeta.style.opacity = String(p4);
+    }
+  };
 })();
 </script>
 </body>

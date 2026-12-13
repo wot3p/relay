@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 
 /**
- * Procedural Studio Soundtrack & Synchronized Tactile SFX Generator
- * Outputs 48 kHz 16-bit Stereo PCM WAV locked to the exact 34.00s / 120 BPM timeline.
+ * Minimalist Studio Product-Film Soundtrack & Tactile UI SFX Generator (v2)
+ * Warm Rhodes/felt-piano harmonic bed + crisp minimal percussion + synchronized keyboard & shutter SFX.
+ * Outputs 48 kHz 16-bit Stereo PCM WAV locked to the exact 34.00s / 120 BPM v2 timeline.
  */
 export function generatePromoAudioWav(outPath, durationSec = 34.0) {
   const sampleRate = 48000;
@@ -13,14 +14,13 @@ export function generatePromoAudioWav(outPath, durationSec = 34.0) {
   const TWO_PI = Math.PI * 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  // Deterministic PRNG for clean repeatable noise whooshes & clicks
-  let seed = 0x51A7F3C1;
+  // Deterministic PRNG
+  let seed = 0x7A41E9B3;
   function rand() {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return (seed / 0xFFFFFFFF) * 2 - 1;
   }
 
-  // Helper: mix a stereo grain at exact timestamp
   function addStereo(startSec, durSec, fn) {
     const startIdx = Math.max(0, Math.floor(startSec * sampleRate));
     const len = Math.min(numSamples - startIdx, Math.floor(durSec * sampleRate));
@@ -33,226 +33,215 @@ export function generatePromoAudioWav(outPath, durationSec = 34.0) {
   }
 
   // ------------------------------------------------------------------
-  // 1. LUSH ATMOSPHERIC PAD (Fmaj9 -> Dm9 -> Bbmaj7 -> Csus2 @ 120 BPM)
+  // 1. WARM FELT-PIANO / RHODES STUDIO CHORDS (Am9 -> Fmaj9 -> Cmaj9 -> G6)
   // ------------------------------------------------------------------
   const chords = [
-    [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
-    [146.83, 220.00, 261.63, 329.63, 349.23], // Dm9
-    [116.54, 174.61, 220.00, 293.66, 349.23], // Bbmaj7
-    [130.81, 196.00, 261.63, 293.66, 392.00]  // Csus2
+    [110.00, 164.81, 196.00, 246.94, 329.63], // Am9
+    [87.31,  174.61, 220.00, 261.63, 329.63], // Fmaj9
+    [130.81, 196.00, 246.94, 293.66, 329.63], // Cmaj9
+    [98.00,  164.81, 196.00, 246.94, 293.66]  // G6
   ];
 
-  for (let i = 0; i < numSamples; i++) {
-    const t = i / sampleRate;
-    const barIdx = Math.floor(t / 2.0);
-    const chord = chords[barIdx % chords.length];
-    const barFrac = (t % 2.0) / 2.0;
-    // Smooth crossfade envelope across each 2-second bar
-    const barEnv = Math.sin(clamp(barFrac / 0.14, 0, 1) * Math.PI * 0.5) *
-                   Math.sin(clamp((1 - barFrac) / 0.14, 0, 1) * Math.PI * 0.5);
+  // Strike warm electric-piano voicings every 2.0s (4 beats @ 120 BPM)
+  for (let bar = 0; bar < 16; bar++) {
+    const barStart = bar * 2.0;
+    if (barStart >= 31.2) break;
+    const chord = chords[bar % chords.length];
+    const barGain = bar === 0 ? 0.14 : (barStart >= 14.0 && barStart < 19.0 ? 0.17 : 0.19);
 
-    // Master musical arc (gentle intro -> energetic middle -> lush finale)
-    let arc = 0.24;
-    if (t < 3.5) arc = 0.14 + 0.10 * (t / 3.5);
-    else if (t >= 4.0 && t < 30.0) arc = 0.22;
-    else if (t >= 30.0) arc = 0.26 * clamp((33.8 - t) / 3.8, 0, 1);
-
-    // Gentle sidechain ducking on the 120 BPM kick pulse during Acts II-VI
-    const beatFrac = (t * 2.0) % 1.0;
-    const duck = (t >= 4.0 && t < 29.8) ? (1.0 - 0.34 * Math.exp(-beatFrac * 8.5)) : 1.0;
-
-    let pL = 0, pR = 0;
-    for (let n = 0; n < chord.length; n++) {
-      const f = chord[n];
-      const det = (n % 2 === 0 ? 1 : -1) * 0.38;
-      const wL = Math.sin(TWO_PI * (f + det) * t) + 0.18 * Math.sin(TWO_PI * (f * 2 + det) * t);
-      const wR = Math.sin(TWO_PI * (f - det) * t) + 0.18 * Math.sin(TWO_PI * (f * 2 - det) * t);
-      const weight = n === 0 ? 0.34 : 0.16;
-      pL += wL * weight;
-      pR += wR * weight;
-    }
-
-    const gain = arc * duck * (0.65 + 0.35 * barEnv);
-    left[i] += pL * gain;
-    right[i] += pR * gain;
+    chord.forEach((freq, idx) => {
+      const strum = idx * 0.016; // subtle human hand strum
+      const pan = 0.34 + (idx / (chord.length - 1)) * 0.32;
+      addStereo(barStart + strum, 2.35, (lt) => {
+        const atk = 1 - Math.exp(-lt * 160);
+        const bodyEnv = Math.exp(-lt * 1.45) * atk;
+        const tineEnv = Math.exp(-lt * 11.0) * atk;
+        const fundamental = Math.sin(TWO_PI * freq * lt);
+        const second = 0.24 * Math.sin(TWO_PI * freq * 2 * lt) * Math.exp(-lt * 3.5);
+        const tine = 0.10 * Math.sin(TWO_PI * freq * 3 * lt) * tineEnv;
+        const sig = (fundamental + second + tine) * bodyEnv * barGain * (idx === 0 ? 0.85 : 0.55);
+        return [sig * (1 - pan) * 1.65, sig * pan * 1.65];
+      });
+    });
   }
 
   // ------------------------------------------------------------------
-  // 2. DEEP SUB-BASS PULSE & MINIMALIST KICK (120 BPM, 4.0s -> 29.5s)
+  // 2. TIGHT MINIMALIST STUDIO PULSE (3.5s -> 31.0s @ 120 BPM)
   // ------------------------------------------------------------------
-  const bassNotes = [87.31, 73.42, 58.27, 65.41]; // F2, D2, Bb1, C2
-  for (let beat = 8; beat < 60; beat++) {
+  const subNotes = [55.00, 43.65, 65.41, 49.00]; // A1, F1, C2, G1
+  for (let beat = 7; beat < 62; beat++) {
     const startSec = beat * 0.5;
-    // Soft modern electronic kick on every beat
-    addStereo(startSec, 0.22, (lt) => {
-      const freq = 42 + 82 * Math.exp(-lt * 34);
-      const env = Math.exp(-lt * 15) * (1 - Math.exp(-lt * 400));
-      const click = Math.sin(TWO_PI * 1450 * lt) * Math.exp(-lt * 180) * 0.08;
-      const sig = Math.tanh((Math.sin(TWO_PI * freq * lt) * env * 0.42) + click) * 0.36;
+    const isDownbeat = beat % 4 === 0;
+    const isSnarePos = beat % 4 === 2;
+
+    // Warm muted studio kick (dry, punchy, not EDM)
+    addStereo(startSec, 0.19, (lt) => {
+      const freq = 40 + 74 * Math.exp(-lt * 38);
+      const env = Math.exp(-lt * 18) * (1 - Math.exp(-lt * 480));
+      const sig = Math.tanh(Math.sin(TWO_PI * freq * lt) * env * 0.44) * (isDownbeat ? 0.34 : 0.26);
       return [sig, sig];
     });
 
-    // Subtle off-beat muted hi-hat tick for forward momentum (0.25s after beat)
-    if (beat >= 8 && beat < 59) {
+    // Crisp rimshot / soft wood click on beats 2 & 4
+    if (isSnarePos && startSec >= 4.0 && startSec < 30.8) {
       let lp = 0;
-      addStereo(startSec + 0.25, 0.045, (lt) => {
-        const white = rand();
-        const hp = white - lp;
-        lp = lp * 0.5 + white * 0.5;
-        const env = Math.exp(-lt * 95);
-        const s = hp * env * 0.055;
-        return [s * 0.85, s * 1.15];
+      addStereo(startSec, 0.055, (lt) => {
+        const n = rand();
+        lp = lp * 0.45 + n * 0.55;
+        const rim = Math.sin(TWO_PI * 820 * lt) * Math.exp(-lt * 85) * 0.55;
+        const snap = (n - lp) * Math.exp(-lt * 110) * 0.45;
+        const s = (rim + snap) * 0.14;
+        return [s * 0.92, s * 1.08];
       });
     }
 
-    // Warm synced sub-bass pluck on beats 0, 1.5, 3 of each bar
-    const inBar = beat % 4;
-    if (inBar === 0 || inBar === 2) {
-      const bf = bassNotes[Math.floor(beat / 4) % bassNotes.length];
-      addStereo(startSec + 0.03, 0.42, (lt) => {
-        const env = Math.exp(-lt * 5.8) * (1 - Math.exp(-lt * 120));
-        const s = (Math.sin(TWO_PI * bf * lt) + 0.28 * Math.sin(TWO_PI * bf * 2 * lt)) * env * 0.16;
+    // Fine brushed shaker on off-beats
+    if (startSec >= 4.0 && startSec < 30.5) {
+      let lp = 0;
+      addStereo(startSec + 0.25, 0.038, (lt) => {
+        const w = rand();
+        const hp = w - lp;
+        lp = lp * 0.55 + w * 0.45;
+        const s = hp * Math.exp(-lt * 110) * 0.038;
+        return [s * 0.88, s * 1.12];
+      });
+    }
+
+    // Subtle deep warm sub-bass note on bar downbeats
+    if (isDownbeat && startSec >= 4.0 && startSec < 30.5) {
+      const bf = subNotes[Math.floor(beat / 4) % subNotes.length];
+      addStereo(startSec + 0.02, 1.35, (lt) => {
+        const env = Math.exp(-lt * 2.4) * (1 - Math.exp(-lt * 95));
+        const s = (Math.sin(TWO_PI * bf * lt) + 0.18 * Math.sin(TWO_PI * bf * 2 * lt)) * env * 0.18;
         return [s, s];
       });
     }
   }
 
   // ------------------------------------------------------------------
-  // 3. GLASSY MARIMBA / PLUCK ARPEGGIO (Acts II-VI, musical motion)
+  // 3. SYNCHRONIZED TACTILE UI & EDITORIAL CUT SFX (EXACT v2 TIMELINE)
   // ------------------------------------------------------------------
-  const arpScale = [523.25, 659.25, 783.99, 880.00, 1046.50, 783.99, 659.25, 587.33]; // C5 E5 G5 A5 C6...
-  for (let step = 16; step < 118; step++) {
-    const startSec = step * 0.25;
-    if (startSec >= 15.8 && startSec < 20.0) continue; // Let the 8-theme beat morph clicks shine solo!
-    const freq = arpScale[step % arpScale.length];
-    const pan = (step % 2 === 0) ? 0.38 : 0.62;
-    addStereo(startSec, 0.36, (lt) => {
-      const env = Math.exp(-lt * 11.5) * (1 - Math.exp(-lt * 320));
-      const tone = Math.sin(TWO_PI * freq * lt) + 0.22 * Math.sin(TWO_PI * freq * 2.0 * lt) * Math.exp(-lt * 20);
-      const s = tone * env * 0.068;
-      return [s * (1 - pan) * 1.6, s * pan * 1.6];
-    });
-  }
-
-  // ------------------------------------------------------------------
-  // 4. SYNCHRONIZED TACTILE UI SFX (LOCKED TO EXACT ANIMATION TIMESTAMPS)
-  // ------------------------------------------------------------------
-  function addWhoosh(centerSec, durSec = 0.55, amp = 0.18) {
-    let lp = 0;
-    addStereo(centerSec - durSec * 0.45, durSec, (lt, d) => {
-      const p = lt / d;
-      const bell = Math.sin(p * Math.PI);
-      const cutoff = 0.04 + 0.28 * bell * bell;
-      const n = rand();
-      lp += cutoff * (n - lp);
-      const sig = lp * bell * bell * amp;
-      const panL = 0.6 + 0.4 * (1 - p);
-      const panR = 0.6 + 0.4 * p;
-      return [sig * panL, sig * panR];
-    });
-  }
-
-  function addKeycapThock(timeSec, amp = 0.38) {
-    addStereo(timeSec, 0.075, (lt) => {
-      const body = Math.sin(TWO_PI * (195 * Math.exp(-lt * 45) + 75) * lt) * Math.exp(-lt * 55);
-      const click = (Math.sin(TWO_PI * 2950 * lt) * 0.5 + rand() * 0.5) * Math.exp(-lt * 260);
-      const s = (body * 0.72 + click * 0.45) * amp;
+  function addMechanicalKey(timeSec, amp = 0.30, pitch = 1.0) {
+    addStereo(timeSec, 0.062, (lt) => {
+      const thock = Math.sin(TWO_PI * (185 * pitch * Math.exp(-lt * 52) + 68) * lt) * Math.exp(-lt * 65);
+      const cap = (Math.sin(TWO_PI * 2650 * pitch * lt) * 0.4 + rand() * 0.6) * Math.exp(-lt * 290);
+      const s = (thock * 0.72 + cap * 0.36) * amp;
       return [s, s];
     });
   }
 
-  function addGlassChime(timeSec, f1 = 1046.5, f2 = 1567.98, amp = 0.19) {
-    addStereo(timeSec, 0.55, (lt) => {
-      const e1 = Math.exp(-lt * 8.5) * (1 - Math.exp(-lt * 280));
-      const s1 = (Math.sin(TWO_PI * f1 * lt) + 0.3 * Math.sin(TWO_PI * f1 * 2 * lt) * Math.exp(-lt * 16)) * e1;
-      const lt2 = lt - 0.07;
-      const s2 = lt2 > 0
-        ? (Math.sin(TWO_PI * f2 * lt2) + 0.25 * Math.sin(TWO_PI * f2 * 2 * lt2) * Math.exp(-lt2 * 16)) * Math.exp(-lt2 * 7.2) * (1 - Math.exp(-lt2 * 280))
-        : 0;
-      return [(s1 * 0.9 + s2 * 1.1) * amp, (s1 * 1.1 + s2 * 0.9) * amp];
+  function addShutterCut(timeSec, amp = 0.22) {
+    let lp = 0;
+    addStereo(timeSec, 0.065, (lt) => {
+      const n = rand();
+      lp = lp * 0.35 + n * 0.65;
+      const body = Math.sin(TWO_PI * (240 * Math.exp(-lt * 60) + 90) * lt) * Math.exp(-lt * 70);
+      const air = (n - lp) * Math.exp(-lt * 130) * 0.65;
+      const s = (body * 0.65 + air * 0.55) * amp;
+      return [s * 0.96, s * 1.04];
     });
   }
 
-  // Opening emblem shimmer (0.15s)
-  addGlassChime(0.18, 523.25, 783.99, 0.22);
-  addWhoosh(0.55, 0.70, 0.14);
-
-  // Scene camera whooshes
-  addWhoosh(3.95, 0.52, 0.20);
-  addWhoosh(11.45, 0.52, 0.18);
-  addWhoosh(15.95, 0.52, 0.18);
-  addWhoosh(20.00, 0.65, 0.22); // 3D Fan-out swoosh!
-  addWhoosh(21.45, 0.52, 0.18);
-  addWhoosh(26.45, 0.52, 0.18);
-  addWhoosh(29.95, 0.65, 0.20);
-
-  // Act II: Alt+T mechanical thock (5.00s) + incoming overlay bloom chime (5.16s)
-  addKeycapThock(5.00, 0.44);
-  addGlassChime(5.16, 880.00, 1318.51, 0.20);
-
-  // Act II: Live Russian typing clicks (7.30s -> 8.95s)
-  for (let kt = 7.32; kt < 8.92; kt += 0.082) {
-    addKeycapThock(kt, 0.12);
+  function addSoftPop(timeSec, freq = 660, amp = 0.16) {
+    addStereo(timeSec, 0.16, (lt) => {
+      const f = freq * (1 + 0.18 * Math.exp(-lt * 45));
+      const env = Math.exp(-lt * 22) * (1 - Math.exp(-lt * 340));
+      const s = (Math.sin(TWO_PI * f * lt) + 0.2 * Math.sin(TWO_PI * f * 2 * lt) * Math.exp(-lt * 30)) * env * amp;
+      return [s, s];
+    });
   }
 
-  // Act II: Outgoing overlay pop (8.25s)
-  addGlassChime(8.26, 783.99, 1046.50, 0.13);
+  function addSubtleAir(centerSec, durSec = 0.42, amp = 0.11) {
+    let lp = 0;
+    addStereo(centerSec - durSec * 0.45, durSec, (lt, d) => {
+      const p = lt / d;
+      const bell = Math.sin(p * Math.PI);
+      const cutoff = 0.03 + 0.18 * bell * bell;
+      const n = rand();
+      lp += cutoff * (n - lp);
+      const s = lp * bell * bell * amp;
+      return [s * (0.7 + 0.3 * (1 - p)), s * (0.7 + 0.3 * p)];
+    });
+  }
 
-  // Act II: Alt+G slam (9.50s) + luminous plasma replacement beam & confirmation chime (9.62s)
-  addKeycapThock(9.50, 0.48);
-  addWhoosh(9.85, 0.42, 0.18);
-  addGlassChime(10.22, 1046.50, 1567.98, 0.24);
+  // Scene 1: Emblem draw (0.12s) + Editorial typography cut (1.25s) + Discord entry (3.50s)
+  addSoftPop(0.14, 523.25, 0.12);
+  addShutterCut(1.25, 0.20);
+  addSubtleAir(3.48, 0.48, 0.12);
 
-  // Act III: RU -> UK neural transfer chime (11.90s) + UK -> RU flip chime (13.75s)
-  addGlassChime(11.90, 783.99, 1174.66, 0.17);
-  addWhoosh(13.75, 0.36, 0.16);
-  addGlassChime(13.80, 987.77, 1479.98, 0.20);
+  // Scene 2: Real Discord — Mouse drag click (4.65s), Alt+T (5.88s) + Relay overlay pop (5.98s)
+  addMechanicalKey(4.65, 0.18, 1.35);
+  addMechanicalKey(5.88, 0.36, 0.92);
+  addSoftPop(5.98, 783.99, 0.16);
 
-  // Act IV: 8-Theme Beat-Synced Ascending Glassy Snaps (16.0s -> 19.5s)
-  const themeNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
-  themeNotes.forEach((freq, idx) => {
-    const bt = 16.0 + idx * 0.5;
-    addKeycapThock(bt, 0.26);
-    addGlassChime(bt + 0.01, freq, freq * 1.5, 0.13);
+  // Scene 2: Cursor clicks composer (8.70s) + natural Russian typing (8.78 -> 10.60s)
+  addMechanicalKey(8.70, 0.18, 1.30);
+  const typeTimes = [
+    8.78, 8.86, 8.95, 9.03, 9.10, 9.21, 9.29, 9.37, 9.48, 9.56,
+    9.64, 9.73, 9.81, 9.93, 10.01, 10.09, 10.18, 10.27, 10.36, 10.45, 10.55
+  ];
+  typeTimes.forEach((kt, i) => {
+    addMechanicalKey(kt, 0.11 + (i % 3) * 0.015, 0.94 + (i % 5) * 0.035);
   });
-  addGlassChime(20.02, 1046.50, 1567.98, 0.22); // 3D fan bloom!
 
-  // Act V: Bento cards staggered ticks
-  addKeycapThock(21.55, 0.18);
-  addKeycapThock(21.70, 0.18);
-  addKeycapThock(21.85, 0.18);
-  addGlassChime(23.15, 880.00, 1318.51, 0.16);
+  // Scene 2: Live Outgoing Overlay glides in (9.88s)
+  addSoftPop(9.88, 659.25, 0.11);
 
-  // Act VI: Quick Translate pop
-  addKeycapThock(26.75, 0.24);
-  addGlassChime(26.82, 987.77, 1318.51, 0.16);
+  // Scene 2: Alt+G press (11.02s) + clean swap confirmation (11.20s) + Enter send (12.55s) + reaction pop (13.25s)
+  addMechanicalKey(11.02, 0.40, 0.88);
+  addSoftPop(11.18, 880.00, 0.16);
+  addSoftPop(11.27, 1174.66, 0.13);
+  addMechanicalKey(12.55, 0.34, 0.80);
+  addSoftPop(12.60, 587.33, 0.14);
+  addSoftPop(13.25, 987.77, 0.10);
 
-  // Act VII: Grand Finale Harmonic Brand Lockup Sting (30.00s -> 33.8s)
-  const finaleChord = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99];
-  addStereo(30.00, 3.80, (lt) => {
-    const env = Math.exp(-lt * 0.95) * (1 - Math.exp(-lt * 45));
-    let l = 0, r = 0;
-    for (let k = 0; k < finaleChord.length; k++) {
-      const f = finaleChord[k];
-      const w = k < 3 ? 0.16 : 0.09;
-      l += Math.sin(TWO_PI * (f + 0.3) * lt) * w;
-      r += Math.sin(TWO_PI * (f - 0.3) * lt) * w;
-    }
-    return [l * env * 0.48, r * env * 0.48];
+  // Scene 3: Hard cut to Gallery White (14.50s) + RU->UK to UK->RU switch click (16.70s)
+  addShutterCut(14.50, 0.28);
+  addMechanicalKey(16.70, 0.28, 1.12);
+  addSoftPop(16.76, 783.99, 0.14);
+
+  // Scene 4: 8 Beat-Locked Architectural Theme Wipes (19.0s -> 22.5s) + 3-Window Stack (23.0s)
+  const themePitches = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+  themePitches.forEach((freq, i) => {
+    const bt = 19.0 + i * 0.50;
+    addShutterCut(bt, 0.22);
+    addSoftPop(bt + 0.01, freq, 0.095);
   });
-  addGlassChime(30.04, 1046.50, 1567.98, 0.24);
+  addSubtleAir(23.02, 0.50, 0.14);
+  addShutterCut(23.00, 0.24);
+
+  // Scene 5: Apple-style Big Typographic Cuts (24.5s, 26.0s Gallery White, 27.5s Obsidian)
+  addShutterCut(24.50, 0.30);
+  addShutterCut(26.00, 0.32);
+  addShutterCut(27.50, 0.30);
+
+  // Scene 6: Quick Translate (29.0s) + Studio Finale Warm Piano Resolution (31.40s -> 33.9s)
+  addShutterCut(29.00, 0.24);
+  addSoftPop(29.08, 783.99, 0.14);
+
+  const finaleVoicing = [110.00, 164.81, 220.00, 261.63, 329.63, 493.88]; // Am9 lush resolution
+  finaleVoicing.forEach((freq, idx) => {
+    const strum = idx * 0.022;
+    const pan = 0.30 + (idx / (finaleVoicing.length - 1)) * 0.40;
+    addStereo(31.40 + strum, 2.55, (lt) => {
+      const env = Math.exp(-lt * 1.05) * (1 - Math.exp(-lt * 120));
+      const tone = Math.sin(TWO_PI * freq * lt) + 0.20 * Math.sin(TWO_PI * freq * 2 * lt) * Math.exp(-lt * 3.0);
+      const s = tone * env * (idx < 2 ? 0.16 : 0.11);
+      return [s * (1 - pan) * 1.65, s * pan * 1.65];
+    });
+  });
 
   // ------------------------------------------------------------------
-  // 5. MASTER SOFT LIMITER + STEREO 16-BIT WAV ENCODER
+  // 4. CLEAN MASTER LIMITER + 16-BIT PCM WAV WRITER
   // ------------------------------------------------------------------
   let peak = 0.001;
   for (let i = 0; i < numSamples; i++) {
-    left[i] = Math.tanh(left[i] * 1.15);
-    right[i] = Math.tanh(right[i] * 1.15);
+    left[i] = Math.tanh(left[i] * 1.12);
+    right[i] = Math.tanh(right[i] * 1.12);
     const a = Math.max(Math.abs(left[i]), Math.abs(right[i]));
     if (a > peak) peak = a;
   }
-  const norm = Math.min(1.0, 0.86 / peak);
+  const norm = Math.min(1.0, 0.91 / peak);
 
   const dataBytes = numSamples * 4;
   const buf = Buffer.alloc(44 + dataBytes);
@@ -261,8 +250,8 @@ export function generatePromoAudioWav(outPath, durationSec = 34.0) {
   buf.write('WAVE', 8);
   buf.write('fmt ', 12);
   buf.writeUInt32LE(16, 16);
-  buf.writeUInt16LE(1, 20); // PCM
-  buf.writeUInt16LE(2, 22); // Stereo
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(2, 22);
   buf.writeUInt32LE(sampleRate, 24);
   buf.writeUInt32LE(sampleRate * 4, 28);
   buf.writeUInt16LE(4, 32);
@@ -272,10 +261,10 @@ export function generatePromoAudioWav(outPath, durationSec = 34.0) {
 
   let off = 44;
   for (let i = 0; i < numSamples; i++) {
-    const sL = Math.max(-32767, Math.min(32767, Math.round(left[i] * norm * 32767)));
-    const sR = Math.max(-32767, Math.min(32767, Math.round(right[i] * norm * 32767)));
-    buf.writeInt16LE(sL, off);
-    buf.writeInt16LE(sR, off + 2);
+    const l = Math.round(clamp(left[i] * norm, -1, 1) * 32767);
+    const r = Math.round(clamp(right[i] * norm, -1, 1) * 32767);
+    buf.writeInt16LE(l, off);
+    buf.writeInt16LE(r, off + 2);
     off += 4;
   }
 
@@ -283,7 +272,8 @@ export function generatePromoAudioWav(outPath, durationSec = 34.0) {
   return { outPath, durationSec, sampleRate, bytes: buf.length };
 }
 
-if (process.argv[1]?.endsWith('synth-audio.mjs')) {
-  const res = generatePromoAudioWav(process.argv[2] || './out/soundtrack.wav');
-  console.log('Synthesized WAV:', res);
+if (process.argv[1] && process.argv[1].endsWith('synth-audio.mjs')) {
+  const out = process.argv[2] || './out/soundtrack.wav';
+  const info = generatePromoAudioWav(out);
+  console.log(`Generated v2 soundtrack WAV: ${info.outPath} (${(info.bytes / 1024 / 1024).toFixed(2)} MB)`);
 }

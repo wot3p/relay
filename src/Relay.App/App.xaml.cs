@@ -432,14 +432,37 @@ public partial class App : Application
             await Task.Delay(220);
             SaveVisualPng(_mainWindow, Path.Combine(outDir, "17-narrow-settings-terminal.png"));
 
-            // 7. Full Russian UI visual audit (Obsidian 1040x680 + Overlay + Quick Translate + Narrow 860x560 Terminal)
+            // 7. Full Russian UI visual audit (all 8 themes 1040x680 + Overlay + Quick Translate + Narrow 860x560 Terminal)
+            MemoryTrimmer.TrimWorkingSet(compactHeap: true);
+            await Task.Delay(250);
+            var cleanSnap = new ProcessTelemetryService().Sample();
+            _mainViewModel.WorkingSetMb = cleanSnap.WorkingSetMb;
+            _mainViewModel.CpuPercent = cleanSnap.CpuPercent;
             _mainWindow.Width = 1040;
             _mainWindow.Height = 680;
-            _mainViewModel.ActiveDesign = DesignPreset.Obsidian;
             _mainViewModel.UiLanguage = AppUiLanguage.Russian;
-            await Task.Delay(260);
-
+            _mainViewModel.SelectedStyle = TranslationStyle.Casual;
             _mainViewModel.ActiveSection = NavSection.Overview;
+
+            var allRuThemes = new (DesignPreset Preset, string FileName)[]
+            {
+                (DesignPreset.Obsidian, "ru-theme-obsidian.png"),
+                (DesignPreset.Midnight, "ru-theme-midnight.png"),
+                (DesignPreset.Monolith, "ru-theme-monolith.png"),
+                (DesignPreset.Espresso, "ru-theme-espresso.png"),
+                (DesignPreset.Rosewood, "ru-theme-rosewood.png"),
+                (DesignPreset.Terminal, "ru-theme-terminal.png"),
+                (DesignPreset.Porcelain, "ru-theme-porcelain.png"),
+                (DesignPreset.Alabaster, "ru-theme-alabaster.png"),
+            };
+            foreach (var (preset, fileName) in allRuThemes)
+            {
+                _mainViewModel.ActiveDesign = preset;
+                await Task.Delay(220);
+                SaveVisualPng(_mainWindow, Path.Combine(outDir, fileName));
+            }
+
+            _mainViewModel.ActiveDesign = DesignPreset.Obsidian;
             await Task.Delay(240);
             SaveVisualPng(_mainWindow, Path.Combine(outDir, "18-ru-overview-obsidian.png"));
 
@@ -458,7 +481,7 @@ public partial class App : Application
             // Russian Overlay & Quick Translate
             _mainViewModel.Overlay.ShowResult(
                 new TranslationResult(
-                    resultText,
+                    "joining vc in 2 mins, just making coffee",
                     "ru",
                     "en",
                     TranslationStyle.Gaming,
@@ -466,7 +489,7 @@ public partial class App : Application
                     _mainViewModel.ActiveProvider,
                     warmMs),
                 OverlayMode.LiveOutgoing,
-                _mainViewModel.TranslatorInput,
+                "Ща зайду в войс через 2 мин, только кофе сделаю",
                 canReplace: true,
                 canUndo: true);
             _overlayWindow.ShowAtAnchor(null);
@@ -476,9 +499,9 @@ public partial class App : Application
 
             _mainViewModel.QuickTranslate.ResetForSession("en", TranslationStyle.Gaming, true, "Discord");
             _mainViewModel.QuickTranslate.SetPreviewForAudit(
-                "wyd rn? wanna hop on Roblox?",
+                "yo we need 1 for mirage premier, u down?",
                 new TranslationResult(
-                    "Что делаешь сейчас? Погнали в Roblox?",
+                    "Эй, нужен +1 на Mirage в Премьер, пойдёшь?",
                     "en",
                     "ru",
                     TranslationStyle.Gaming,

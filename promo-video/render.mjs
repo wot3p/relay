@@ -33,16 +33,21 @@ const MIME = {
 };
 
 const AUDIT_FRAMES = new Map([
-  [120,  '01-act1-intro.png'],
-  [335,  '02-act2-incoming-altt.png'],
-  [605,  '03-act2-outgoing-altg.png'],
-  [760,  '04-act3-ru-uk-direct.png'],
-  [875,  '05-act3-uk-ru-flip.png'],
-  [1160, '06-act4-porcelain-flash.png'],
-  [1245, '07-act4-3d-fan.png'],
-  [1440, '08-act5-benchmarks.png'],
-  [1690, '09-act6-ecosystem.png'],
-  [1910, '10-act7-finale.png']
+  [125,  '01-s1-open-type.png'],
+  [255,  '02-s2-discord-wide.png'],
+  [410,  '03-s2-discord-altt-macro.png'],
+  [620,  '04-s2-discord-typing-live.png'],
+  [685,  '05-s2-discord-altg-swapped.png'],
+  [825,  '06-s2-discord-sent-react.png'],
+  [945,  '07-s3-gallery-ru-uk.png'],
+  [1075, '08-s3-gallery-uk-ru.png'],
+  [1335, '09-s4-theme-porcelain.png'],
+  [1430, '10-s4-3window-stack.png'],
+  [1520, '11-s5-237ms.png'],
+  [1610, '12-s5-36mb-light.png'],
+  [1700, '13-s5-0-injections.png'],
+  [1810, '14-s6-quick-translate.png'],
+  [1980, '15-s6-studio-finale.png']
 ]);
 
 function startStaticServer(rootDir) {
@@ -330,7 +335,7 @@ async function main() {
     ]);
 
     await runFfmpeg([
-      '-y', '-ss', '00:00:05.60', '-i', masterMp4,
+      '-y', '-ss', '00:00:07.10', '-i', masterMp4,
       '-vframes', '1', '-q:v', '2',
       posterJpg
     ]);
