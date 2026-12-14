@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Relay — Official Launch Film v3 (1920x1080 @ 60fps · 30s · 128 BPM)</title>
+<title>Relay — Official Launch Film v4 (1920x1080 @ 60fps · 30s · Showreel Edition)</title>
 <link rel="stylesheet" href="./assets/fonts/fonts.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,16 +23,15 @@
     height: 1080px;
     overflow: hidden;
     background: #09090B;
-    perspective: 1800px;
+    perspective: 2000px;
   }
 
-  /* Subtle photographic cinema grain */
   #film-grain {
     position: absolute;
     inset: 0;
-    opacity: 0.026;
+    opacity: 0.024;
     pointer-events: none;
-    z-index: 95;
+    z-index: 98;
     mix-blend-mode: overlay;
   }
 
@@ -44,398 +43,225 @@
     will-change: transform, opacity, clip-path, filter;
     transform-style: preserve-3d;
   }
-  .scene.is-visible {
-    visibility: visible;
-  }
+  .scene.is-visible { visibility: visible; }
 
   /* =====================================================================
-     SCENE 1: HIGH-ENERGY KINETIC COLD OPEN (0.00s -> 3.05s)
+     SCENE 1: KINETIC OPEN + TRUE PORTAL FLY-THROUGH (0.00s -> 3.15s)
      ===================================================================== */
   #s1 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #09090B;
-    z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; z-index: 30; pointer-events: none;
   }
-  #s1-bg {
-    position: absolute;
-    inset: 0;
+  #s1-dark-backdrop {
+    position: absolute; inset: 0;
     background: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255,255,255,0.07), transparent 68%), #09090B;
   }
-  #s1-light-flash {
-    position: absolute;
-    inset: 0;
-    background: #F3F2EE;
-    clip-path: inset(0 100% 0 0);
+  /* White gallery sheet with SVG punch-out portal hole for Transition 1->2! */
+  #s1-portal-svg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    z-index: 4; opacity: 0;
   }
 
   .s1-emblem-wrap {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    z-index: 5;
+    position: absolute; display: flex; align-items: center; gap: 24px; z-index: 6;
   }
   .relay-tile {
-    width: 96px;
-    height: 96px;
-    border-radius: 24px;
+    width: 96px; height: 96px; border-radius: 24px;
     background: linear-gradient(180deg, #191B22 0%, #0E0F14 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-      0 28px 68px rgba(0, 0, 0, 0.72),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    flex-shrink: 0;
+    box-shadow: 0 28px 68px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; flex-shrink: 0;
   }
   .relay-tile-sheen {
-    position: absolute;
-    inset: -40%;
-    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.28) 50%, transparent 60%);
+    position: absolute; inset: -40%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.32) 50%, transparent 60%);
     transform: translateX(-150%);
   }
   .s1-brand-txt {
-    font-family: 'Manrope', sans-serif;
-    font-size: 62px;
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    color: #F6F6F8;
+    font-family: 'Manrope', sans-serif; font-size: 62px; font-weight: 800;
+    letter-spacing: -0.045em; color: #F6F6F8;
   }
 
   .s1-kinetic-dark {
-    position: absolute;
-    z-index: 6;
-    display: flex;
-    align-items: baseline;
-    gap: 26px;
-    overflow: hidden;
-    padding: 14px 24px;
+    position: absolute; z-index: 7; display: flex; align-items: baseline; gap: 26px;
+    overflow: hidden; padding: 14px 24px;
   }
   .s1-word {
-    font-family: 'Manrope', sans-serif;
-    font-size: 122px;
-    font-weight: 800;
-    letter-spacing: -0.052em;
-    line-height: 1;
-    color: #F6F6F8;
-    display: inline-block;
+    font-family: 'Manrope', sans-serif; font-size: 124px; font-weight: 800;
+    letter-spacing: -0.052em; line-height: 1; color: #F6F6F8; display: inline-block;
   }
   .s1-word.dim { color: #7E818E; font-weight: 700; }
 
   .s1-kinetic-light {
-    position: absolute;
-    z-index: 8;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 8px;
+    position: absolute; z-index: 8; display: flex; flex-direction: column;
+    align-items: center; text-align: center; gap: 6px;
   }
-  .s1-l-row {
-    overflow: hidden;
-    padding: 4px 20px;
-  }
+  .s1-l-row { overflow: hidden; padding: 4px 20px; }
   .s1-l-big {
-    font-family: 'Manrope', sans-serif;
-    font-size: 118px;
-    font-weight: 800;
-    letter-spacing: -0.052em;
-    line-height: 1.02;
-    color: #0D0D10;
+    font-family: 'Manrope', sans-serif; font-size: 118px; font-weight: 800;
+    letter-spacing: -0.052em; line-height: 1.02; color: #0D0D10;
   }
   .s1-l-accent {
-    font-family: 'Manrope', sans-serif;
-    font-size: 132px;
-    font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 1.0;
-    color: #0D0D10;
+    font-family: 'Manrope', sans-serif; font-size: 132px; font-weight: 800;
+    letter-spacing: -0.055em; line-height: 1.0; color: #0D0D10;
   }
 
   /* =====================================================================
-     SCENE 2: REAL WINDOWS DISCORD + 3D GIMBAL MACRO CAMERA (2.55s -> 13.05s)
+     3D ARCHITECTURAL CUBE WRAPPER FOR SCENE 2 (DISCORD) <-> SCENE 3 (RU<->UK)
+     ===================================================================== */
+  #cube-viewport {
+    position: absolute; inset: 0;
+    perspective: 2400px;
+    z-index: 20;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  #cube-viewport.is-visible { visibility: visible; }
+  #cube-rig {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+  }
+
+  /* Dynamic lighting veil on each 3D cube face as it turns away/toward keylight */
+  .cube-shade {
+    position: absolute; inset: 0; background: #000000; opacity: 0;
+    pointer-events: none; z-index: 80;
+  }
+  /* Optical specular glint edge on the 90-degree cube seam */
+  .cube-seam-glint {
+    position: absolute; top: 0; bottom: 0; width: 120px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    pointer-events: none; z-index: 82; opacity: 0;
+  }
+
+  /* =====================================================================
+     SCENE 2: REAL WINDOWS DISCORD (CUBE FRONT FACE) (2.30s -> 12.95s)
      ===================================================================== */
   #s2 {
-    background: #0A0B0F;
-    overflow: hidden;
-    z-index: 15;
-    perspective: 2200px;
+    background: #0A0B0F; overflow: hidden;
+    backface-visibility: hidden;
   }
   #s2-camera {
-    position: absolute;
-    inset: 0;
-    transform-origin: 0 0;
-    will-change: transform, filter;
+    position: absolute; inset: 0; transform-origin: 0 0; will-change: transform, filter;
   }
   .win-desktop-bg {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background:
       radial-gradient(ellipse 68% 60% at 24% 82%, rgba(56, 72, 108, 0.22), transparent 65%),
       radial-gradient(ellipse 62% 55% at 80% 18%, rgba(44, 52, 74, 0.24), transparent 62%),
       linear-gradient(145deg, #101218 0%, #0A0B0F 55%, #0F1117 100%);
   }
 
-  /* Pixel-accurate Windows Discord Desktop Window */
   .dc-window {
-    position: absolute;
-    left: 110px;
-    top: 52px;
-    width: 1700px;
-    height: 976px;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #1E1F22;
+    position: absolute; left: 110px; top: 52px; width: 1700px; height: 976px;
+    border-radius: 10px; overflow: hidden; background: #1E1F22;
     border: 1px solid rgba(255, 255, 255, 0.085);
-    box-shadow:
-      0 48px 128px rgba(0, 0, 0, 0.82),
-      0 10px 28px rgba(0, 0, 0, 0.45);
-    display: flex;
-    flex-direction: column;
-    font-family: 'Segoe UI', 'Golos Text', system-ui, sans-serif;
-    color: #DBDEE1;
+    box-shadow: 0 48px 128px rgba(0, 0, 0, 0.82), 0 10px 28px rgba(0, 0, 0, 0.45);
+    display: flex; flex-direction: column;
+    font-family: 'Segoe UI', 'Golos Text', system-ui, sans-serif; color: #DBDEE1;
     transform-origin: center center;
   }
-
-  .dc-titlebar {
-    height: 26px;
-    background: #1E1F22;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 0 0 12px;
-    flex-shrink: 0;
-  }
-  .dc-wordmark {
-    font-family: 'Manrope', 'Segoe UI', sans-serif;
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #949BA4;
-  }
+  .dc-titlebar { height: 26px; background: #1E1F22; display: flex; align-items: center; justify-content: space-between; padding-left: 12px; flex-shrink: 0; }
+  .dc-wordmark { font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #949BA4; }
   .dc-win-btns { display: flex; height: 100%; }
-  .dc-win-btn {
-    width: 34px; height: 26px;
-    display: flex; align-items: center; justify-content: center;
-    color: #B5BAC1;
-  }
-
+  .dc-win-btn { width: 34px; height: 26px; display: flex; align-items: center; justify-content: center; color: #B5BAC1; }
   .dc-body { flex: 1; display: flex; min-height: 0; }
 
-  /* 1. Server Rail */
-  .dc-guilds {
-    width: 72px; background: #1E1F22;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 6px 0 12px; gap: 8px; flex-shrink: 0;
-  }
+  .dc-guilds { width: 72px; background: #1E1F22; display: flex; flex-direction: column; align-items: center; padding: 6px 0 12px; gap: 8px; flex-shrink: 0; }
   .dc-guild-item { position: relative; width: 72px; display: flex; align-items: center; justify-content: center; }
   .dc-pill { position: absolute; left: 0; width: 4px; border-radius: 0 4px 4px 0; background: #F2F3F5; }
-  .dc-pill.active { height: 40px; }
-  .dc-pill.unread { height: 8px; }
-  .dc-guild-icon {
-    width: 48px; height: 48px; border-radius: 50%; background: #313338;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 15px; color: #DBDEE1; position: relative;
-  }
-  .dc-guild-icon.is-active {
-    border-radius: 16px; background: linear-gradient(145deg, #272B38, #191B24);
-    color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
-  }
+  .dc-pill.active { height: 40px; } .dc-pill.unread { height: 8px; }
+  .dc-guild-icon { width: 48px; height: 48px; border-radius: 50%; background: #313338; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #DBDEE1; position: relative; }
+  .dc-guild-icon.is-active { border-radius: 16px; background: linear-gradient(145deg, #272B38, #191B24); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
   .dc-guild-sep { width: 32px; height: 2px; border-radius: 1px; background: #35363C; margin: 2px 0; }
-  .dc-badge {
-    position: absolute; right: -3px; bottom: -3px; min-width: 18px; height: 18px;
-    padding: 0 5px; border-radius: 9px; background: #F23F42; color: #FFFFFF;
-    font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-    border: 3px solid #1E1F22;
-  }
+  .dc-badge { position: absolute; right: -3px; bottom: -3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #F23F42; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 3px solid #1E1F22; }
 
-  /* 2. Channels Sidebar */
-  .dc-channels {
-    width: 248px; background: #2B2D31; border-top-left-radius: 8px;
-    display: flex; flex-direction: column; flex-shrink: 0;
-  }
-  .dc-server-hdr {
-    height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid #1F2023; font-size: 15px; font-weight: 700; color: #F2F3F5; flex-shrink: 0;
-  }
+  .dc-channels { width: 248px; background: #2B2D31; border-top-left-radius: 8px; display: flex; flex-direction: column; flex-shrink: 0; }
+  .dc-server-hdr { height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1F2023; font-size: 15px; font-weight: 700; color: #F2F3F5; flex-shrink: 0; }
   .dc-chan-list { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
-  .dc-cat {
-    font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: #949BA4;
-    padding: 12px 8px 5px; display: flex; align-items: center; gap: 4px; text-transform: uppercase;
-  }
+  .dc-cat { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: #949BA4; padding: 12px 8px 5px; display: flex; align-items: center; gap: 4px; text-transform: uppercase; }
   .dc-cat:first-child { padding-top: 2px; }
-  .dc-chan {
-    height: 34px; padding: 0 8px; border-radius: 4px; display: flex; align-items: center;
-    gap: 8px; font-size: 15px; font-weight: 500; color: #949BA4;
-  }
+  .dc-chan { height: 34px; padding: 0 8px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: #949BA4; }
   .dc-chan.active { background: #404249; color: #F2F3F5; font-weight: 600; }
   .dc-chan.unread { color: #F2F3F5; font-weight: 600; }
   .dc-voice-users { padding: 2px 0 6px 28px; display: flex; flex-direction: column; gap: 4px; }
   .dc-vuser { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 6px; font-size: 13.5px; color: #B5BAC1; }
-  .dc-vav {
-    width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; font-size: 11px; font-weight: 700; color: #FFFFFF; flex-shrink: 0;
-  }
+  .dc-vav { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #FFFFFF; flex-shrink: 0; }
   .dc-vav.speaking { box-shadow: 0 0 0 2px #2B2D31, 0 0 0 4px #23A55A; }
-  .dc-voice-count {
-    margin-left: auto; font-size: 11px; font-family: 'JetBrains Mono', monospace;
-    color: #80848E; background: #1E1F22; padding: 1px 6px; border-radius: 8px;
-  }
-  .dc-user-dock {
-    height: 54px; background: #232428; padding: 0 10px;
-    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
-  }
+  .dc-voice-count { margin-left: auto; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #80848E; background: #1E1F22; padding: 1px 6px; border-radius: 8px; }
+  .dc-user-dock { height: 54px; background: #232428; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
   .dc-me { display: flex; align-items: center; gap: 9px; }
-  .dc-me-av {
-    width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2D6A4F, #1B4332);
-    color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; position: relative;
-  }
-  .dc-status-dot {
-    position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px;
-    border-radius: 50%; background: #23A55A; border: 2.5px solid #232428;
-  }
+  .dc-me-av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2D6A4F, #1B4332); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; position: relative; }
+  .dc-status-dot { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 50%; background: #23A55A; border: 2.5px solid #232428; }
   .dc-me-name { font-size: 13.5px; font-weight: 600; color: #F2F3F5; line-height: 1.15; }
   .dc-me-sub  { font-size: 11.5px; color: #949BA4; line-height: 1.15; }
   .dc-dock-icons { display: flex; align-items: center; gap: 10px; color: #B5BAC1; }
 
-  /* 3. Main Chat */
   .dc-chat { flex: 1; background: #313338; display: flex; flex-direction: column; position: relative; min-width: 0; }
-  .dc-chat-hdr {
-    height: 48px; padding: 0 16px; border-bottom: 1px solid #26272B;
-    display: flex; align-items: center; gap: 10px; flex-shrink: 0;
-  }
+  .dc-chat-hdr { height: 48px; padding: 0 16px; border-bottom: 1px solid #26272B; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .dc-chat-title { font-size: 15.5px; font-weight: 700; color: #F2F3F5; }
   .dc-chat-div { width: 1px; height: 22px; background: #3F4147; margin: 0 4px; }
   .dc-chat-topic { font-size: 13.5px; color: #949BA4; }
   .dc-chat-tools { margin-left: auto; display: flex; align-items: center; gap: 15px; color: #B5BAC1; }
-  .dc-search-box {
-    width: 148px; height: 25px; border-radius: 4px; background: #1E1F22;
-    padding: 0 8px; display: flex; align-items: center; justify-content: space-between;
-    font-size: 12.5px; color: #949BA4;
-  }
+  .dc-search-box { width: 148px; height: 25px; border-radius: 4px; background: #1E1F22; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: #949BA4; }
 
-  .dc-messages {
-    flex: 1; padding: 20px 0 16px; display: flex; flex-direction: column;
-    justify-content: flex-end; gap: 14px; position: relative;
-  }
-  .dc-date-sep {
-    display: flex; align-items: center; gap: 10px; padding: 0 20px 6px;
-    color: #949BA4; font-size: 12px; font-weight: 600;
-  }
+  .dc-messages { flex: 1; padding: 20px 0 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; position: relative; }
+  .dc-date-sep { display: flex; align-items: center; gap: 10px; padding: 0 20px 6px; color: #949BA4; font-size: 12px; font-weight: 600; }
   .dc-date-sep::before, .dc-date-sep::after { content: ""; flex: 1; height: 1px; background: #3F4147; }
-
-  .dc-reply-ref {
-    display: flex; align-items: center; gap: 7px; padding: 0 24px 2px 38px;
-    font-size: 13px; color: #949BA4; margin-bottom: -10px;
-  }
-  .dc-reply-spine {
-    width: 30px; height: 11px; border-left: 2px solid #4E5058; border-top: 2px solid #4E5058;
-    border-top-left-radius: 6px; margin-top: 6px; flex-shrink: 0;
-  }
-  .dc-reply-av {
-    width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center;
-    justify-content: center; font-size: 9px; font-weight: 700; color: #FFFFFF; flex-shrink: 0;
-  }
+  .dc-reply-ref { display: flex; align-items: center; gap: 7px; padding: 0 24px 2px 38px; font-size: 13px; color: #949BA4; margin-bottom: -10px; }
+  .dc-reply-spine { width: 30px; height: 11px; border-left: 2px solid #4E5058; border-top: 2px solid #4E5058; border-top-left-radius: 6px; margin-top: 6px; flex-shrink: 0; }
+  .dc-reply-av { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #FFFFFF; flex-shrink: 0; }
   .dc-reply-name { font-weight: 600; color: #F0A35C; }
   .dc-reply-txt { color: #B5BAC1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 440px; }
   .dc-msg-group-cont { padding: 1px 24px 4px 78px; font-size: 16px; line-height: 1.42; color: #DBDEE1; margin-top: -12px; }
   .dc-mention { background: rgba(88, 101, 242, 0.28); color: #C9CDFB; border-radius: 3px; padding: 0 3px; font-weight: 500; }
 
-  .dc-msg {
-    position: relative; display: flex; align-items: flex-start; gap: 16px;
-    padding: 4px 24px 6px 20px;
-  }
+  .dc-msg { position: relative; display: flex; align-items: flex-start; gap: 16px; padding: 4px 24px 6px 20px; }
   .dc-msg.is-hovered { background: rgba(4, 4, 5, 0.14); }
-  .dc-msg-toolbar {
-    position: absolute; right: 22px; top: -14px; height: 30px; padding: 0 8px; border-radius: 5px;
-    background: #2B2D31; border: 1px solid #222428; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    display: flex; align-items: center; gap: 10px; font-size: 13px; color: #B5BAC1; opacity: 0;
-  }
-  .dc-av {
-    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
-    display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #FFFFFF;
-  }
+  .dc-msg-toolbar { position: absolute; right: 22px; top: -14px; height: 30px; padding: 0 8px; border-radius: 5px; background: #2B2D31; border: 1px solid #222428; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); display: flex; align-items: center; gap: 10px; font-size: 13px; color: #B5BAC1; opacity: 0; }
+  .dc-av { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #FFFFFF; }
   .dc-msg-body { flex: 1; min-width: 0; }
   .dc-msg-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
   .dc-author { font-size: 15.5px; font-weight: 600; }
   .dc-time { font-size: 12px; color: #949BA4; }
   .dc-text { font-size: 16px; line-height: 1.42; color: #DBDEE1; position: relative; display: inline-block; }
   .dc-sel-wrap { position: relative; display: inline; }
-  .dc-sel-bg {
-    position: absolute; left: -2px; top: -1px; bottom: -1px; width: 0%;
-    background: rgba(88, 101, 242, 0.46); border-radius: 2px; pointer-events: none;
-  }
+  .dc-sel-bg { position: absolute; left: -2px; top: -1px; bottom: -1px; width: 0%; background: rgba(88, 101, 242, 0.46); border-radius: 2px; pointer-events: none; }
   .dc-sel-txt { position: relative; z-index: 1; }
   .dc-reactions { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-  .dc-react {
-    height: 24px; padding: 0 7px; border-radius: 7px; background: #2B2D31; border: 1px solid #3C3E44;
-    display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #B5BAC1;
-  }
+  .dc-react { height: 24px; padding: 0 7px; border-radius: 7px; background: #2B2D31; border: 1px solid #3C3E44; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #B5BAC1; }
   .dc-react.mine { background: rgba(88, 101, 242, 0.18); border-color: rgba(88, 101, 242, 0.58); color: #DEE0FC; }
-
   #dc-sent-msg { opacity: 0; max-height: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; }
 
-  /* Composer + crisp optical light-blade sweep on Alt+G */
   .dc-composer-wrap { padding: 0 18px 22px; position: relative; flex-shrink: 0; }
-  .dc-composer {
-    height: 46px; border-radius: 8px; background: #383A40; padding: 0 16px;
-    display: flex; align-items: center; gap: 14px; position: relative;
-    border: 1px solid transparent; overflow: hidden;
-  }
-  #dc-swap-blade {
-    position: absolute;
-    top: -10px; bottom: -10px; width: 120px;
-    left: -140px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22) 48%, rgba(126,155,255,0.34) 54%, transparent);
-    pointer-events: none;
-    z-index: 6;
-  }
-  .dc-composer-text {
-    flex: 1; font-size: 15.5px; color: #DBDEE1; position: relative; height: 24px;
-    display: flex; align-items: center; overflow: hidden;
-  }
+  .dc-composer { height: 46px; border-radius: 8px; background: #383A40; padding: 0 16px; display: flex; align-items: center; gap: 14px; position: relative; border: 1px solid transparent; overflow: hidden; }
+  #dc-swap-blade { position: absolute; top: -10px; bottom: -10px; width: 130px; left: -150px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28) 46%, rgba(126,155,255,0.42) 54%, transparent); pointer-events: none; z-index: 6; }
+  .dc-composer-text { flex: 1; font-size: 15.5px; color: #DBDEE1; position: relative; height: 24px; display: flex; align-items: center; overflow: hidden; }
   .dc-placeholder { color: #6D6F78; position: absolute; left: 0; }
   .dc-draft-ru, .dc-draft-en { position: absolute; left: 0; white-space: nowrap; display: inline-flex; align-items: center; }
   .dc-caret { display: inline-block; width: 1.5px; height: 19px; background: #F2F3F5; margin-left: 1px; }
   .dc-composer-icons { display: flex; align-items: center; gap: 13px; color: #B5BAC1; }
-  .dc-typing-hint {
-    position: absolute; left: 22px; bottom: 4px; font-size: 11.5px; color: #949BA4;
-    display: flex; align-items: center; gap: 6px;
-  }
+  .dc-typing-hint { position: absolute; left: 22px; bottom: 4px; font-size: 11.5px; color: #949BA4; display: flex; align-items: center; gap: 6px; }
 
-  /* 4. Right Members List */
   .dc-members { width: 240px; background: #2B2D31; padding: 18px 10px 16px 14px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
   .dc-mem-cat { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: #949BA4; padding: 10px 6px 6px; text-transform: uppercase; }
   .dc-mem-cat:first-child { padding-top: 2px; }
   .dc-mem { display: flex; align-items: center; gap: 11px; padding: 5px 6px; border-radius: 4px; }
   .dc-mem.offline { opacity: 0.36; }
-  .dc-mem-av {
-    width: 32px; height: 32px; border-radius: 50%; position: relative;
-    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #FFFFFF; flex-shrink: 0;
-  }
+  .dc-mem-av { width: 32px; height: 32px; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #FFFFFF; flex-shrink: 0; }
   .dc-mem-dot { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #2B2D31; background: #23A55A; }
   .dc-mem-dot.idle { background: #F0B232; }
   .dc-mem-name { font-size: 14.5px; font-weight: 500; line-height: 1.15; }
   .dc-mem-act  { font-size: 11.5px; color: #949BA4; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px; }
 
-  /* Authentic Relay WPF Floating Overlay */
   .relay-wpf-overlay {
-    position: absolute;
-    border-radius: 14px;
-    background: #111319;
+    position: absolute; border-radius: 14px; background: #111319;
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 24px 58px rgba(0, 0, 0, 0.68), 0 2px 8px rgba(0, 0, 0, 0.45);
-    padding: 13px 16px 12px;
-    color: #F4F5F8;
-    font-family: 'Segoe UI', 'Golos Text', sans-serif;
-    z-index: 30;
-    opacity: 0;
+    padding: 13px 16px 12px; color: #F4F5F8;
+    font-family: 'Segoe UI', 'Golos Text', sans-serif; z-index: 30; opacity: 0;
     transform-origin: bottom left;
   }
   .rwo-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
@@ -445,135 +271,115 @@
   .rwo-meta { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7D8292; }
   .rwo-result { font-size: 16.5px; font-weight: 500; line-height: 1.38; color: #F7F8FA; margin-bottom: 6px; }
   .rwo-source { font-size: 12.5px; color: #7A7F8F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 11px; }
-  .rwo-footer {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12.5px; color: #9A9FAF;
-  }
+  .rwo-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12.5px; color: #9A9FAF; }
   .rwo-brand { font-size: 12px; font-weight: 600; color: #6B7080; }
   .rwo-actions { display: flex; align-items: center; gap: 12px; }
   .rwo-btn-ghost { display: inline-flex; align-items: center; gap: 5px; color: #A7ACB9; font-size: 12.5px; }
-  .rwo-btn-primary {
-    padding: 5px 14px; border-radius: 7px; background: #5B8AFF;
-    color: #FFFFFF; font-size: 12.5px; font-weight: 600; display: inline-block;
-  }
+  .rwo-btn-primary { padding: 5px 14px; border-radius: 7px; background: #5B8AFF; color: #FFFFFF; font-size: 12.5px; font-weight: 600; display: inline-block; }
 
-  /* Understated Studio Shortcut HUD (top-right) */
   #shortcut-hud {
     position: absolute; right: 54px; top: 44px; z-index: 60;
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px 16px 10px 12px; border-radius: 12px;
-    background: rgba(14, 15, 19, 0.92); border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58); opacity: 0;
+    display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px;
+    border-radius: 12px; background: rgba(14, 15, 19, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58); opacity: 0;
   }
   .hud-keys { display: flex; align-items: center; gap: 5px; }
   .hud-key {
-    min-width: 34px; height: 32px; padding: 0 10px; border-radius: 7px;
-    background: #1D1F27; border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.72);
+    min-width: 34px; height: 32px; padding: 0 10px; border-radius: 7px; background: #1D1F27;
+    border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.72);
     display: flex; align-items: center; justify-content: center;
     font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #F4F5F8;
   }
-  .hud-key.is-pressed {
-    transform: translateY(3px); box-shadow: 0 0 0 rgba(0, 0, 0, 0.72);
-    background: #303647; border-color: rgba(255, 255, 255, 0.42);
-  }
+  .hud-key.is-pressed { transform: translateY(3px); box-shadow: 0 0 0 rgba(0, 0, 0, 0.72); background: #303647; border-color: rgba(255, 255, 255, 0.42); }
   .hud-plus { font-size: 12px; color: #6B7080; }
   .hud-label { font-size: 13.5px; font-weight: 500; color: #D2D5DE; }
 
-  /* Authentic Windows Cursor + subtle click ring */
-  #win-cursor {
-    position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none;
-    opacity: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
-  }
-  #cursor-ring {
-    position: absolute; left: -16px; top: -16px; width: 32px; height: 32px;
-    border-radius: 50%; border: 2px solid rgba(255,255,255,0.65); opacity: 0;
-  }
+  #win-cursor { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; opacity: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45)); }
+  #cursor-ring { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.65); opacity: 0; }
 
   /* =====================================================================
-     SCENE 3: GALLERY WHITE · RU <-> UK + 3D SPLIT-FLAP FLIP (12.50s -> 17.10s)
+     SCENE 3: GALLERY WHITE RU <-> UK (CUBE RIGHT FACE) (12.25s -> 17.10s)
      ===================================================================== */
   #s3 {
     background: #F3F2EE; color: #0D0D10;
     display: flex; align-items: center; padding: 0 124px; gap: 84px;
-    z-index: 25;
+    backface-visibility: hidden;
   }
   .s3-left { width: 660px; display: flex; flex-direction: column; gap: 22px; }
-  .s3-kicker {
-    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
-    letter-spacing: 0.12em; color: #6D6F78; text-transform: uppercase;
-  }
-  .s3-title {
-    font-family: 'Manrope', sans-serif; font-size: 70px; font-weight: 800;
-    letter-spacing: -0.048em; line-height: 1.02; color: #0D0D10;
-  }
+  .s3-kicker { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #6D6F78; text-transform: uppercase; }
+  .s3-title { font-family: 'Manrope', sans-serif; font-size: 70px; font-weight: 800; letter-spacing: -0.048em; line-height: 1.02; color: #0D0D10; }
   .s3-sub { font-size: 22px; line-height: 1.46; color: #555760; max-width: 550px; }
-  .s3-seg {
-    position: relative; margin-top: 10px; display: inline-grid; grid-template-columns: 1fr 1fr;
-    width: 316px; height: 54px; padding: 4px; border-radius: 13px;
-    background: #E5E3DC; border: 1px solid #D8D5CC;
-  }
-  .s3-seg-thumb {
-    position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: 44px;
-    border-radius: 9px; background: #0D0D10; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  }
-  .s3-seg-opt {
-    position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
-    font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: #52545E;
-  }
+  .s3-seg { position: relative; margin-top: 10px; display: inline-grid; grid-template-columns: 1fr 1fr; width: 316px; height: 54px; padding: 4px; border-radius: 13px; background: #E5E3DC; border: 1px solid #D8D5CC; }
+  .s3-seg-thumb { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: 44px; border-radius: 9px; background: #0D0D10; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+  .s3-seg-opt { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: #52545E; }
   .s3-seg-opt.is-on { color: #FFFFFF; }
-
   .s3-right { flex: 1; display: flex; flex-direction: column; gap: 18px; perspective: 1400px; }
-  #s3-card {
-    background: #FFFFFF; border: 1px solid #DFDDD6; border-radius: 20px;
-    box-shadow: 0 28px 68px rgba(15, 16, 22, 0.085), 0 2px 6px rgba(15, 16, 22, 0.04);
-    overflow: hidden; transform-origin: center center;
-  }
+  #s3-card { background: #FFFFFF; border: 1px solid #DFDDD6; border-radius: 20px; box-shadow: 0 28px 68px rgba(15, 16, 22, 0.085), 0 2px 6px rgba(15, 16, 22, 0.04); overflow: hidden; transform-origin: center center; }
   .s3-pane { padding: 34px 38px; }
   .s3-pane-top { border-bottom: 1px solid #ECEAE3; background: #FAF9F6; }
-  .s3-pane-hdr {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
-    font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600;
-    letter-spacing: 0.06em; text-transform: uppercase; color: #7D7F89;
-  }
+  .s3-pane-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #7D7F89; }
   .s3-pane-tag { color: #1A1B20; }
   .s3-text-box { position: relative; min-height: 92px; }
-  .s3-copy {
-    position: absolute; inset: 0; font-family: 'Manrope', 'Golos Text', sans-serif;
-    font-size: 32px; font-weight: 600; line-height: 1.32; letter-spacing: -0.025em; color: #141519;
-  }
+  .s3-copy { position: absolute; inset: 0; font-family: 'Manrope', 'Golos Text', sans-serif; font-size: 32px; font-weight: 600; line-height: 1.32; letter-spacing: -0.025em; color: #141519; }
   .s3-copy.is-target { font-weight: 700; color: #09090B; }
-  .s3-card-foot {
-    padding: 18px 38px; background: #F6F5F1; border-top: 1px solid #ECEAE3;
-    display: flex; align-items: center; justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #62646E;
-  }
+  .s3-card-foot { padding: 18px 38px; background: #F6F5F1; border-top: 1px solid #ECEAE3; display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #62646E; }
   .s3-chips { display: flex; align-items: center; gap: 12px; }
-  .s3-chip {
-    background: #FFFFFF; border: 1px solid #DFDDD6; border-radius: 10px;
-    padding: 10px 16px; font-size: 14.5px; color: #555760;
-    display: inline-flex; align-items: center; gap: 9px;
-    box-shadow: 0 4px 12px rgba(15, 16, 22, 0.035);
-  }
+  .s3-chip { background: #FFFFFF; border: 1px solid #DFDDD6; border-radius: 10px; padding: 10px 16px; font-size: 14.5px; color: #555760; display: inline-flex; align-items: center; gap: 9px; box-shadow: 0 4px 12px rgba(15, 16, 22, 0.035); }
   .s3-chip strong { color: #0D0D10; font-weight: 600; }
   .s3-chip .ms { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F727C; }
 
   /* =====================================================================
-     SCENE 4: 8 REAL THEMES (VARIED DIRECTIONAL SHUTTER WIPES + 5-CARD 3D ORBIT)
-     (16.75s -> 22.85s)
+     SCENE 4: 8 DESIGNS — 6-STRIP 3D LOUVERS, 180° FLIP, SPLIT-HORIZON & HELIX
+     (16.50s -> 22.70s)
      ===================================================================== */
-  #s4 { background: #09090B; overflow: hidden; z-index: 30; perspective: 1800px; }
+  #s4 { background: transparent; overflow: hidden; z-index: 35; perspective: 2000px; }
   #s4-bg { position: absolute; inset: 0; background: #09090B; }
   .s4-stage {
     position: absolute; left: 50%; top: 46.5%; width: 1180px; height: 771px;
     transform: translate(-50%, -50%); border-radius: 14px;
     box-shadow: 0 42px 115px rgba(0, 0, 0, 0.56);
     transform-origin: center center;
+    transform-style: preserve-3d;
   }
-  .s4-shot {
+  .s4-base-img {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    border-radius: 14px; opacity: 0; border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.09);
   }
+  .s4-next-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.09); opacity: 0;
+  }
+
+  /* 6-Strip 3D Louver Blinds Container (Vertical & Horizontal) */
+  #s4-louvers {
+    position: absolute; inset: 0; z-index: 12; pointer-events: none;
+    perspective: 1400px; opacity: 0; border-radius: 14px; overflow: hidden;
+  }
+  .louver-strip {
+    position: absolute; background-size: 1180px 771px; background-repeat: no-repeat;
+    backface-visibility: hidden; will-change: transform, opacity;
+  }
+
+  /* Split-Horizon Opposing Halves (Top & Bottom) */
+  #s4-split-top, #s4-split-bot {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    border-radius: 14px; z-index: 14; opacity: 0;
+  }
+  #s4-split-top { clip-path: inset(0 0 50% 0); }
+  #s4-split-bot { clip-path: inset(50% 0 0 0); }
+
+  /* 180-degree 3D Flipper Card (Terminal -> Porcelain Daylight Flip!) */
+  #s4-flipper {
+    position: absolute; inset: 0; z-index: 16; opacity: 0;
+    transform-style: preserve-3d; pointer-events: none;
+  }
+  .flip-face {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    border-radius: 14px; backface-visibility: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .flip-face.back { transform: rotateY(180deg); }
+
   .s4-caption {
     position: absolute; left: 370px; bottom: 82px; right: 370px;
     display: flex; align-items: baseline; justify-content: space-between; z-index: 20;
@@ -582,26 +388,15 @@
   .s4-idx { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; color: #7E818C; }
   .s4-name { font-family: 'Manrope', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: #F4F4F6; }
   .s4-desc { font-size: 17px; color: #8A8D98; }
-
-  /* 8-segment beat indicator bar */
-  .s4-bars {
-    position: absolute; left: 370px; right: 370px; bottom: 52px;
-    display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; z-index: 20;
-  }
-  .s4-bar {
-    height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden;
-  }
+  .s4-bars { position: absolute; left: 370px; right: 370px; bottom: 52px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; z-index: 20; }
+  .s4-bar { height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
   .s4-bar-fill { height: 100%; width: 0%; background: #F4F4F6; border-radius: 99px; }
 
-  /* Dynamic 5-Card 3D Orbiting Fan (20.65s -> 22.85s) */
   #s4-fan {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; opacity: 0; z-index: 25; perspective: 2000px;
   }
-  .s4-fan-headline {
-    position: absolute; top: 72px; font-family: 'Manrope', sans-serif;
-    font-size: 48px; font-weight: 800; letter-spacing: -0.045em; color: #F4F4F6;
-  }
+  .s4-fan-headline { position: absolute; top: 72px; font-family: 'Manrope', sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -0.045em; color: #F4F4F6; }
   .s4-fan-headline span { color: #7C7F8B; font-weight: 600; }
   .s4-fan-deck { position: relative; width: 1720px; height: 680px; margin-top: 70px; transform-style: preserve-3d; }
   .s4-fan-card {
@@ -612,30 +407,40 @@
   .s4-fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* =====================================================================
-     SCENE 5: ULTRA-PUNCHY METRICS MONTAGE (22.40s -> 27.10s)
+     SCENE 5: MECHANICAL ODOMETER DRUMS + PHYSICAL SPLIT 978->36 + APERTURE IRIS
+     (22.15s -> 26.85s)
      ===================================================================== */
-  #s5 { overflow: hidden; z-index: 35; background: #09090B; }
+  #s5 { overflow: hidden; z-index: 40; perspective: 1800px; background: transparent; }
   .s5-beat {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; opacity: 0;
     padding: 0 140px; text-align: center;
   }
-  #s5-b1 { background: #09090B; color: #F5F5F7; z-index: 1; }
+  #s5-b1 { background: #09090B; color: #F5F5F7; z-index: 1; transform-origin: center bottom; }
   #s5-b2 { background: #F3F2EE; color: #0D0D10; z-index: 2; }
   #s5-b3 { background: #09090B; color: #F5F5F7; z-index: 3; }
 
-  .s5-kicker {
-    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
-    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px; opacity: 0.56;
-  }
-  .s5-num {
-    font-family: 'Manrope', sans-serif; font-size: 212px; font-weight: 800;
-    letter-spacing: -0.058em; line-height: 0.92; font-variant-numeric: tabular-nums;
-  }
-  .s5-unit { font-size: 120px; font-weight: 700; margin-left: 14px; opacity: 0.82; }
+  .s5-kicker { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px; opacity: 0.56; }
   .s5-sub { margin-top: 26px; font-size: 24px; font-weight: 500; letter-spacing: -0.015em; opacity: 0.62; }
 
-  .s5-ruler { width: 780px; margin-top: 46px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  /* Real Mechanical Rolling Odometer Digit Reels! */
+  .odo-wrap {
+    display: inline-flex; align-items: baseline; justify-content: center;
+    font-family: 'Manrope', sans-serif; font-weight: 800; line-height: 1;
+  }
+  .odo-slot {
+    width: 122px; height: 210px; overflow: hidden; position: relative;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  }
+  .odo-reel {
+    display: flex; flex-direction: column; align-items: center;
+    font-size: 204px; letter-spacing: -0.055em; line-height: 210px;
+    will-change: transform, filter;
+  }
+  .odo-unit { font-size: 118px; font-weight: 700; margin-left: 16px; opacity: 0.82; letter-spacing: -0.04em; }
+
+  .s5-ruler { width: 780px; margin-top: 40px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
   .s5-r-row { display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; gap: 18px; font-size: 15px; color: #9A9DA8; }
   .s5-r-track { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
   .s5-r-fill { height: 100%; border-radius: 99px; background: #F4F4F6; }
@@ -643,48 +448,59 @@
   .s5-r-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; text-align: right; color: #F4F4F6; }
   .s5-r-val.dim { color: #6E717C; }
 
-  .s5-ram-compare { display: flex; align-items: baseline; gap: 40px; }
-  .s5-ram-old-wrap { position: relative; display: inline-block; }
-  .s5-ram-old {
-    font-family: 'Manrope', sans-serif; font-size: 86px; font-weight: 700;
-    letter-spacing: -0.04em; color: #9D9C95;
+  /* Physical Diagonal Split-Apart "978 МБ" -> "36 МБ" */
+  .split-stage {
+    position: relative; width: 760px; height: 220px;
+    display: flex; align-items: center; justify-content: center;
   }
-  #s5-strike-line {
-    position: absolute; left: -6px; top: 53%; height: 5px; width: 0%;
-    background: #0D0D10; border-radius: 3px;
+  .split-978 {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: 'Manrope', sans-serif; font-size: 168px; font-weight: 800;
+    letter-spacing: -0.055em; color: #9A9992; white-space: nowrap;
+  }
+  #split-978-top { clip-path: polygon(0 0, 100% 0, 100% 42%, 0 64%); }
+  #split-978-bot { clip-path: polygon(0 64%, 100% 42%, 100% 100%, 0 100%); }
+  #split-slash-line {
+    position: absolute; left: 80px; right: 80px; top: 52%; height: 4px;
+    background: #0D0D10; transform: rotate(-10deg) scaleX(0); transform-origin: left center;
+  }
+  #s5-36-hero {
+    position: relative; z-index: 4;
+    font-family: 'Manrope', sans-serif; font-size: 214px; font-weight: 800;
+    letter-spacing: -0.058em; line-height: 0.92; color: #0D0D10; opacity: 0;
   }
 
-  .s5-stmt {
-    font-family: 'Manrope', sans-serif; font-size: 122px; font-weight: 800;
-    letter-spacing: -0.05em; line-height: 1.04; color: #F5F5F7;
-  }
-  .s5-stmt-dim {
-    font-family: 'Manrope', sans-serif; font-size: 54px; font-weight: 600;
-    letter-spacing: -0.035em; line-height: 1.18; color: #797C87; margin-top: 18px; max-width: 1120px;
-  }
-  .s5-foot-line {
-    margin-top: 54px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.06em; color: #7D808C;
-    display: flex; gap: 28px;
-  }
+  .s5-stmt { font-family: 'Manrope', sans-serif; font-size: 124px; font-weight: 800; letter-spacing: -0.05em; line-height: 1.04; color: #F5F5F7; }
+  .s5-stmt-dim { font-family: 'Manrope', sans-serif; font-size: 54px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.18; color: #797C87; margin-top: 18px; max-width: 1120px; }
+  .s5-foot-line { margin-top: 52px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.06em; color: #7D808C; display: flex; gap: 28px; }
 
   /* =====================================================================
-     SCENE 6: 3D PARALLAX ALT+Q + CONVERGENCE STUDIO FINALE (26.65s -> 30.00s)
+     SCENE 6: 3D PARALLAX ALT+Q -> LAUNCH SKYWARD INTO VOLUMETRIC CLOUDS!
+     (26.35s -> 30.00s)
      ===================================================================== */
-  #s6 { background: #09090B; overflow: hidden; z-index: 40; perspective: 1800px; }
+  #s6 { background: #09090B; overflow: hidden; z-index: 50; perspective: 1800px; }
+
+  /* Procedural 60fps Volumetric Cloud Sky Canvas (Back Layer + Foreground Mist Layer!) */
+  #cloud-sky-canvas {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 5; opacity: 0;
+  }
+  #cloud-fg-canvas {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 38; opacity: 0; pointer-events: none;
+  }
+
   #s6-eco {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    transform-style: preserve-3d;
+    transform-style: preserve-3d; z-index: 15;
   }
   .s6-bg-win {
     position: absolute; width: 920px; border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.11); box-shadow: 0 38px 98px rgba(0, 0, 0, 0.78);
-    opacity: 0.56; filter: brightness(0.78); transform-origin: center center;
+    opacity: 0.58; filter: brightness(0.8); transform-origin: center center;
   }
   #s6-win-left  { left: 74px; top: 170px; }
   #s6-win-right { right: 74px; top: 170px; }
   #s6-quick-hero {
-    position: relative; z-index: 15; width: 780px;
+    position: relative; z-index: 18; width: 780px;
     filter: drop-shadow(0 46px 105px rgba(0, 0, 0, 0.9));
   }
   .s6-eco-cap {
@@ -697,30 +513,51 @@
     padding: 5px 12px; border-radius: 8px;
   }
 
-  #s6-finale {
+  /* FINALE FLOATING IN LUMINOUS VOLUMETRIC CLOUDS (27.95s -> 30.00s) */
+  #s6-cloud-finale {
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255,255,255,0.065), transparent 68%), #09090B;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     opacity: 0; z-index: 30;
   }
-  .fin-row { display: flex; align-items: center; gap: 26px; margin-bottom: 24px; }
-  .fin-name-mask { overflow: hidden; padding-right: 6px; }
-  .fin-name {
-    font-family: 'Manrope', sans-serif; font-size: 94px; font-weight: 800;
-    letter-spacing: -0.05em; color: #F6F6F8; display: inline-block;
+  .cloud-lock-row {
+    display: flex; align-items: center; gap: 26px; margin-bottom: 22px;
   }
-  .fin-slogan {
-    font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 500;
-    letter-spacing: -0.025em; color: #8E919C; margin-bottom: 42px;
+  .cloud-glass-tile {
+    width: 96px; height: 96px; border-radius: 25px;
+    background: linear-gradient(155deg, rgba(255,255,255,0.96) 0%, rgba(240,247,255,0.86) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 1);
+    box-shadow:
+      0 28px 68px rgba(15, 42, 88, 0.28),
+      0 6px 20px rgba(15, 42, 88, 0.14),
+      inset 0 2px 2px rgba(255, 255, 255, 1);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
   }
-  .fin-url {
-    font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: #F2F3F6;
-    padding: 15px 36px; border-radius: 999px; background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.24); letter-spacing: 0.01em; margin-bottom: 26px;
+  .cloud-brand-name {
+    font-family: 'Manrope', sans-serif; font-size: 102px; font-weight: 800;
+    letter-spacing: -0.052em; color: #FFFFFF;
+    text-shadow: 0 10px 36px rgba(18, 46, 94, 0.32), 0 2px 8px rgba(18, 46, 94, 0.20);
   }
-  .fin-meta {
-    font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: #626570;
+  .cloud-slogan {
+    font-family: 'Manrope', sans-serif; font-size: 34px; font-weight: 600;
+    letter-spacing: -0.028em; color: #F4F8FF;
+    text-shadow: 0 6px 24px rgba(16, 44, 92, 0.34), 0 1px 4px rgba(16, 44, 92, 0.22);
+    margin-bottom: 38px;
+  }
+  .cloud-url-pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600;
+    color: #0F172A; padding: 15px 38px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid #FFFFFF;
+    box-shadow: 0 20px 52px rgba(15, 42, 88, 0.22), inset 0 1px 0 #FFFFFF;
+    margin-bottom: 22px;
+  }
+  .cloud-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #1E3252;
+    background: rgba(255, 255, 255, 0.56);
+    padding: 6px 18px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
   }
 </style>
 </head>
@@ -735,11 +572,22 @@
   </svg>
 
   <!-- =================================================================
-       SCENE 1: HIGH-ENERGY KINETIC COLD OPEN (0.00s -> 3.05s)
+       SCENE 1: KINETIC OPEN + TRUE SVG PORTAL FLY-THROUGH (0.00s -> 3.15s)
        ================================================================= -->
   <section id="s1" class="scene">
-    <div id="s1-bg"></div>
-    <div id="s1-light-flash"></div>
+    <div id="s1-dark-backdrop"></div>
+    <!-- Gallery White mask with expanding rounded Relay portal cutout revealing live Discord! -->
+    <svg id="s1-portal-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <defs>
+        <mask id="portalCutout">
+          <rect x="0" y="0" width="1920" height="1080" fill="#FFFFFF"/>
+          <rect id="portal-hole" x="960" y="540" width="0" height="0" rx="24" ry="24" fill="#000000"/>
+        </mask>
+      </defs>
+      <rect id="s1-white-sheet" x="0" y="0" width="1920" height="1080" fill="#F3F2EE" mask="url(#portalCutout)"/>
+      <!-- Subtle crisp dark bezel outline around the expanding portal opening -->
+      <rect id="portal-rim" x="960" y="540" width="0" height="0" rx="24" ry="24" fill="none" stroke="rgba(13,13,16,0.16)" stroke-width="2" opacity="0"/>
+    </svg>
 
     <div id="s1-emblem" class="s1-emblem-wrap">
       <div class="relay-tile">
@@ -764,358 +612,249 @@
   </section>
 
   <!-- =================================================================
-       SCENE 2: REAL DISCORD + 3D GIMBAL MACRO CAMERA (2.55s -> 13.05s)
+       3D ARCHITECTURAL CUBE RIG: SCENE 2 (DISCORD) <-> SCENE 3 (GALLERY WHITE)
        ================================================================= -->
-  <section id="s2" class="scene">
-    <div id="s2-camera">
-      <div class="win-desktop-bg"></div>
-
-      <div id="dc-win" class="dc-window">
-        <div class="dc-titlebar">
-          <div class="dc-wordmark">Discord</div>
-          <div class="dc-win-btns">
-            <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><rect x="1" y="5.5" width="10" height="1" fill="currentColor"/></svg></div>
-            <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></div>
-            <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.2"/></svg></div>
-          </div>
-        </div>
-
-        <div class="dc-body">
-          <aside class="dc-guilds">
-            <div class="dc-guild-item">
-              <div class="dc-guild-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="#DBDEE1">
-                  <path d="M19.73 4.87A18.2 18.2 0 0 0 15.24 3.5a12.7 12.7 0 0 0-.58 1.19 16.8 16.8 0 0 0-5.32 0A12.7 12.7 0 0 0 8.76 3.5a18.2 18.2 0 0 0-4.49 1.37C1.43 9.11.66 13.24 1.05 17.32a18.4 18.4 0 0 0 5.5 2.77c.44-.6.84-1.24 1.18-1.91-.65-.24-1.27-.54-1.85-.88.15-.11.3-.23.45-.35 3.58 1.66 7.46 1.66 11 0 .15.12.3.24.45.35-.58.34-1.2.64-1.85.88.34.67.74 1.31 1.18 1.91a18.4 18.4 0 0 0 5.5-2.77c.46-4.73-.78-8.82-2.88-12.45ZM8.52 14.81c-1.07 0-1.96-.98-1.96-2.18s.87-2.18 1.96-2.18c1.1 0 1.98.99 1.96 2.18 0 1.2-.87 2.18-1.96 2.18Zm6.96 0c-1.07 0-1.96-.98-1.96-2.18s.87-2.18 1.96-2.18c1.1 0 1.98.99 1.96 2.18 0 1.2-.86 2.18-1.96 2.18Z"/>
-                </svg>
+  <div id="cube-viewport">
+    <div id="cube-rig">
+      <!-- CUBE FRONT FACE: REAL WINDOWS DISCORD -->
+      <section id="s2" class="scene">
+        <div id="s2-shade" class="cube-shade"></div>
+        <div id="s2-glint" class="cube-seam-glint" style="right:0;"></div>
+        <div id="s2-camera">
+          <div class="win-desktop-bg"></div>
+          <div id="dc-win" class="dc-window">
+            <div class="dc-titlebar">
+              <div class="dc-wordmark">Discord</div>
+              <div class="dc-win-btns">
+                <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><rect x="1" y="5.5" width="10" height="1" fill="currentColor"/></svg></div>
+                <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></div>
+                <div class="dc-win-btn"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.2"/></svg></div>
               </div>
             </div>
-            <div class="dc-guild-sep"></div>
-            <div class="dc-guild-item"><div class="dc-pill active"></div><div class="dc-guild-icon is-active">NS</div></div>
-            <div class="dc-guild-item"><div class="dc-pill unread"></div><div class="dc-guild-icon" style="background:#2C2E35;color:#F97316;">F</div></div>
-            <div class="dc-guild-item"><div class="dc-guild-icon" style="background:#24303C;color:#93C5FD;">CS<span class="dc-badge">2</span></div></div>
-            <div class="dc-guild-item"><div class="dc-guild-icon" style="background:#2D2636;color:#C4B5FD;">DEV</div></div>
-            <div class="dc-guild-item"><div class="dc-guild-icon" style="background:#2B2D31;color:#23A55A;font-size:22px;font-weight:400;">+</div></div>
-          </aside>
-
-          <aside class="dc-channels">
-            <div class="dc-server-hdr">
-              <span>Nightshift</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B5BAC1" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-            </div>
-            <div class="dc-chan-list">
-              <div class="dc-cat"><span>▾</span> Текстовые каналы</div>
-              <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> announcements</div>
-              <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> general</div>
-              <div class="dc-chan active"><svg width="18" height="18" viewBox="0 0 24 24" fill="#B5BAC1"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> match-chat</div>
-              <div class="dc-chan unread"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> clips</div>
-              <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> music</div>
-
-              <div class="dc-cat"><span>▾</span> Голосовые каналы</div>
-              <div class="dc-chan" style="color:#DBDEE1;">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="#80848E"><path d="M11.38 3.08A1 1 0 0 1 12 4v16a1 1 0 0 1-1.62.78L5.35 16H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2.35l5.03-4.78a1 1 0 0 1 1-.14ZM15.54 7.46a1 1 0 0 1 1.41 0 6.5 6.5 0 0 1 0 9.08 1 1 0 1 1-1.41-1.42 4.5 4.5 0 0 0 0-6.24 1 1 0 0 1 0-1.42Z"/></svg>
-                Squad #1
-                <span class="dc-voice-count">03 / 05</span>
-              </div>
-              <div class="dc-voice-users">
-                <div class="dc-vuser"><div id="vc-marcus" class="dc-vav speaking" style="background:#B93B3B;">M</div><span>marcus</span></div>
-                <div class="dc-vuser"><div class="dc-vav" style="background:#C26D27;">D</div><span>danya</span></div>
-                <div class="dc-vuser"><div class="dc-vav" style="background:#2E6EA5;">K</div><span>kyle</span></div>
-              </div>
-              <div class="dc-chan">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="#80848E"><path d="M11.38 3.08A1 1 0 0 1 12 4v16a1 1 0 0 1-1.62.78L5.35 16H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2.35l5.03-4.78a1 1 0 0 1 1-.14Z"/></svg>
-                AFK
-              </div>
-            </div>
-
-            <div class="dc-user-dock">
-              <div class="dc-me">
-                <div class="dc-me-av">A<span class="dc-status-dot"></span></div>
-                <div><div class="dc-me-name">artem</div><div class="dc-me-sub">В сети</div></div>
-              </div>
-              <div class="dc-dock-icons">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V20h2.5a1 1 0 1 1 0 2h-7a1 1 0 1 1 0-2H11v-2.07A7 7 0 0 1 5 11a1 1 0 1 1 2 0 5 5 0 1 0 10 0Z"/></svg>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-.1A7 7 0 0 1 19 11.9V12h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9Z"/></svg>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.55-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.39 1.04.71 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.12-.55 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
-              </div>
-            </div>
-          </aside>
-
-          <main class="dc-chat">
-            <div class="dc-chat-hdr">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg>
-              <span class="dc-chat-title">match-chat</span>
-              <span class="dc-chat-div"></span>
-              <span class="dc-chat-topic">CS2 Premier · Faceit · EU/US</span>
-              <div class="dc-chat-tools">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5-6.71V3a2 2 0 1 0-4 0v1.29A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2Z"/></svg>
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="#F2F3F5"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
-                <div class="dc-search-box"><span>Поиск</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
-              </div>
-            </div>
-
-            <div class="dc-messages">
-              <div class="dc-date-sep">Вчера</div>
-              <div class="dc-msg">
-                <div class="dc-av" style="background: linear-gradient(135deg, #4F545C, #36393F);">S</div>
-                <div class="dc-msg-body">
-                  <div class="dc-msg-meta"><span class="dc-author" style="color:#C2C7D0;">sasha</span><span class="dc-time">Вчера, в 23:41</span></div>
-                  <div class="dc-text">ggs tonight boys, that 13-11 comeback on inferno was insane</div>
-                  <div class="dc-reactions"><div class="dc-react"><span>🫡</span><span>3</span></div><div class="dc-react"><span>🔥</span><span>2</span></div></div>
-                </div>
-              </div>
-              <div class="dc-msg">
-                <div class="dc-av" style="background: linear-gradient(135deg, #C84444, #872626);">M</div>
-                <div class="dc-msg-body">
-                  <div class="dc-msg-meta"><span class="dc-author" style="color:#F07B7B;">marcus</span><span class="dc-time">Вчера, в 23:42</span></div>
-                  <div class="dc-text">same time tomorrow? tryna hit 20k elo before the weekend</div>
-                </div>
-              </div>
-
-              <div class="dc-date-sep">Сегодня</div>
-              <div class="dc-msg">
-                <div class="dc-av" style="background: linear-gradient(135deg, #D97724, #9A4A10);">D</div>
-                <div class="dc-msg-body">
-                  <div class="dc-msg-meta"><span class="dc-author" style="color:#F0A35C;">danya</span><span class="dc-time">Сегодня, в 21:02</span></div>
-                  <div class="dc-text">anyone down for premier? server ping looks clean tonight</div>
-                </div>
-              </div>
-              <div class="dc-msg-group-cont">already in Squad #1 with <span class="dc-mention">@marcus</span></div>
-
-              <div class="dc-reply-ref">
-                <span class="dc-reply-spine"></span>
-                <span class="dc-reply-av" style="background:#C26D27;">D</span>
-                <span class="dc-reply-name">danya</span>
-                <span class="dc-reply-txt">anyone down for premier? server ping looks clean tonight</span>
-              </div>
-              <div class="dc-msg">
-                <div class="dc-av" style="background: linear-gradient(135deg, #2F75B5, #1D4B78);">K</div>
-                <div class="dc-msg-body">
-                  <div class="dc-msg-meta"><span class="dc-author" style="color:#7BB6F4;">kyle</span><span class="dc-time">Сегодня, в 21:05</span></div>
-                  <div class="dc-text">finishing dm warmup, give me 3 mins</div>
-                  <div class="dc-reactions"><div class="dc-react"><span>👍</span><span>2</span></div></div>
-                </div>
-              </div>
-
-              <!-- Live incoming message from marcus -->
-              <div id="dc-marcus-msg" class="dc-msg">
-                <div id="dc-marcus-tb" class="dc-msg-toolbar"><span>😊</span><span>↩</span><span>⋯</span></div>
-                <div class="dc-av" style="background: linear-gradient(135deg, #C84444, #872626);">M</div>
-                <div class="dc-msg-body">
-                  <div class="dc-msg-meta"><span class="dc-author" style="color:#F07B7B;">marcus</span><span class="dc-time">Сегодня, в 21:07</span></div>
-                  <div class="dc-text">
-                    <span class="dc-sel-wrap">
-                      <span id="dc-sel-bg" class="dc-sel-bg"></span>
-                      <span class="dc-sel-txt">yo we need 1 for mirage premier, u down? ngl our last pug was chalked fr</span>
-                    </span>
+            <div class="dc-body">
+              <aside class="dc-guilds">
+                <div class="dc-guild-item"><div class="dc-guild-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="#DBDEE1"><path d="M19.73 4.87A18.2 18.2 0 0 0 15.24 3.5a12.7 12.7 0 0 0-.58 1.19 16.8 16.8 0 0 0-5.32 0A12.7 12.7 0 0 0 8.76 3.5a18.2 18.2 0 0 0-4.49 1.37C1.43 9.11.66 13.24 1.05 17.32a18.4 18.4 0 0 0 5.5 2.77c.44-.6.84-1.24 1.18-1.91-.65-.24-1.27-.54-1.85-.88.15-.11.3-.23.45-.35 3.58 1.66 7.46 1.66 11 0 .15.12.3.24.45.35-.58.34-1.2.64-1.85.88.34.67.74 1.31 1.18 1.91a18.4 18.4 0 0 0 5.5-2.77c.46-4.73-.78-8.82-2.88-12.45ZM8.52 14.81c-1.07 0-1.96-.98-1.96-2.18s.87-2.18 1.96-2.18c1.1 0 1.98.99 1.96 2.18 0 1.2-.87 2.18-1.96 2.18Zm6.96 0c-1.07 0-1.96-.98-1.96-2.18s.87-2.18 1.96-2.18c1.1 0 1.98.99 1.96 2.18 0 1.2-.86 2.18-1.96 2.18Z"/></svg></div></div>
+                <div class="dc-guild-sep"></div>
+                <div class="dc-guild-item"><div class="dc-pill active"></div><div class="dc-guild-icon is-active">NS</div></div>
+                <div class="dc-guild-item"><div class="dc-pill unread"></div><div class="dc-guild-icon" style="background:#2C2E35;color:#F97316;">F</div></div>
+                <div class="dc-guild-item"><div class="dc-guild-icon" style="background:#24303C;color:#93C5FD;">CS<span class="dc-badge">2</span></div></div>
+                <div class="dc-guild-item"><div class="dc-guild-icon" style="background:#2D2636;color:#C4B5FD;">DEV</div></div>
+                <div class="dc-guild-item"><div class="dc-guild-icon" style="background:#2B2D31;color:#23A55A;font-size:22px;font-weight:400;">+</div></div>
+              </aside>
+              <aside class="dc-channels">
+                <div class="dc-server-hdr"><span>Nightshift</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B5BAC1" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+                <div class="dc-chan-list">
+                  <div class="dc-cat"><span>▾</span> Текстовые каналы</div>
+                  <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> announcements</div>
+                  <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> general</div>
+                  <div class="dc-chan active"><svg width="18" height="18" viewBox="0 0 24 24" fill="#B5BAC1"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> match-chat</div>
+                  <div class="dc-chan unread"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> clips</div>
+                  <div class="dc-chan"><svg width="18" height="18" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg> music</div>
+                  <div class="dc-cat"><span>▾</span> Голосовые каналы</div>
+                  <div class="dc-chan" style="color:#DBDEE1;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#80848E"><path d="M11.38 3.08A1 1 0 0 1 12 4v16a1 1 0 0 1-1.62.78L5.35 16H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2.35l5.03-4.78a1 1 0 0 1 1-.14ZM15.54 7.46a1 1 0 0 1 1.41 0 6.5 6.5 0 0 1 0 9.08 1 1 0 1 1-1.41-1.42 4.5 4.5 0 0 0 0-6.24 1 1 0 0 1 0-1.42Z"/></svg> Squad #1 <span class="dc-voice-count">03 / 05</span></div>
+                  <div class="dc-voice-users">
+                    <div class="dc-vuser"><div id="vc-marcus" class="dc-vav speaking" style="background:#B93B3B;">M</div><span>marcus</span></div>
+                    <div class="dc-vuser"><div class="dc-vav" style="background:#C26D27;">D</div><span>danya</span></div>
+                    <div class="dc-vuser"><div class="dc-vav" style="background:#2E6EA5;">K</div><span>kyle</span></div>
                   </div>
-                  <div class="dc-reactions"><div class="dc-react"><span>💀</span><span>2</span></div><div class="dc-react"><span>🔥</span><span>1</span></div></div>
+                  <div class="dc-chan"><svg width="17" height="17" viewBox="0 0 24 24" fill="#80848E"><path d="M11.38 3.08A1 1 0 0 1 12 4v16a1 1 0 0 1-1.62.78L5.35 16H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2.35l5.03-4.78a1 1 0 0 1 1-.14Z"/></svg> AFK</div>
                 </div>
-              </div>
-
-              <!-- Outgoing sent message from artem -->
-              <div id="dc-sent-msg" class="dc-msg">
-                <div class="dc-av" style="background: linear-gradient(135deg, #2D6A4F, #1B4332);">A</div>
-                <div class="dc-msg-body">
-                  <div class="dc-msg-meta"><span class="dc-author" style="color:#5ED19A;">artem</span><span class="dc-time">Сегодня, в 21:08</span></div>
-                  <div class="dc-text">joining vc in 2 mins, just making coffee</div>
-                  <div id="dc-sent-react" class="dc-reactions" style="opacity:0; transform: scale(0.75); transform-origin: left center;">
-                    <div class="dc-react mine"><span>🔥</span><span>1</span></div>
+                <div class="dc-user-dock">
+                  <div class="dc-me"><div class="dc-me-av">A<span class="dc-status-dot"></span></div><div><div class="dc-me-name">artem</div><div class="dc-me-sub">В сети</div></div></div>
+                  <div class="dc-dock-icons">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V20h2.5a1 1 0 1 1 0 2h-7a1 1 0 1 1 0-2H11v-2.07A7 7 0 0 1 5 11a1 1 0 1 1 2 0 5 5 0 1 0 10 0Z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-.1A7 7 0 0 1 19 11.9V12h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9Z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.55-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.39 1.04.71 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.12-.55 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/></svg>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <!-- RELAY WPF OVERLAY #1: INCOMING (Alt+T) -->
-            <div id="rwo-in" class="relay-wpf-overlay" style="left: 78px; top: 536px; width: 536px;">
-              <div class="rwo-top">
-                <div class="rwo-route"><span class="rwo-dot"></span><span>EN → RU</span><span class="rwo-style">· Игровой</span></div>
-                <div class="rwo-meta"><span>ONNX · 237 мс</span><span>×</span></div>
-              </div>
-              <div id="rwo-in-res" class="rwo-result">Эй, нужен +1 на Mirage в Премьер, пойдёшь? Честно, прошлая катка была провальной</div>
-              <div class="rwo-source">yo we need 1 for mirage premier, u down? ngl our last pug was chalked fr</div>
-              <div class="rwo-footer"><span class="rwo-brand">Relay</span><div class="rwo-actions"><span class="rwo-btn-ghost">❐ Копировать</span></div></div>
-            </div>
-
-            <!-- RELAY WPF OVERLAY #2: LIVE OUTGOING (Alt+G) -->
-            <div id="rwo-out" class="relay-wpf-overlay" style="left: 18px; bottom: 78px; width: 636px;">
-              <div class="rwo-top">
-                <div class="rwo-route"><span class="rwo-dot"></span><span>RU → EN</span><span class="rwo-style">· Игровой · US-сленг</span></div>
-                <div class="rwo-meta"><span>ONNX · 194 мс</span><span>×</span></div>
-              </div>
-              <div id="rwo-out-res" class="rwo-result">joining vc in 2 mins, just making coffee</div>
-              <div id="rwo-out-src" class="rwo-source">Ща зайду в войс через 2 мин, только кофе сделаю</div>
-              <div class="rwo-footer">
-                <span class="rwo-brand">Relay</span>
-                <div class="rwo-actions">
-                  <span class="rwo-btn-ghost">↶ Отменить</span>
-                  <span class="rwo-btn-ghost">❐ Копировать</span>
-                  <span id="rwo-replace-btn" class="rwo-btn-primary">Заменить</span>
+              </aside>
+              <main class="dc-chat">
+                <div class="dc-chat-hdr">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#80848E"><path d="M5.88 21a1 1 0 0 1-.98-1.18l.72-4.32H2.5a1 1 0 1 1 0-2h3.45l.83-5H3.5a1 1 0 1 1 0-2h3.62l.72-4.32a1 1 0 1 1 1.97.33L9.1 6.5h5.28l.72-4.32a1 1 0 1 1 1.97.33L16.35 6.5H19.5a1 1 0 1 1 0 2h-3.48l-.83 5h3.31a1 1 0 1 1 0 2h-3.65l-.72 4.32a1 1 0 1 1-1.97-.33l.71-3.99H7.6l-.72 4.32a1 1 0 0 1-1 .86Zm2.06-7.5h5.28l.83-5H8.77l-.83 5Z"/></svg>
+                  <span class="dc-chat-title">match-chat</span><span class="dc-chat-div"></span><span class="dc-chat-topic">CS2 Premier · Faceit · EU/US</span>
+                  <div class="dc-chat-tools">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5-6.71V3a2 2 0 1 0-4 0v1.29A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2Z"/></svg>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="#F2F3F5"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+                    <div class="dc-search-box"><span>Поиск</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+                  </div>
                 </div>
-              </div>
-            </div>
-
-            <!-- Real Discord Composer -->
-            <div class="dc-composer-wrap">
-              <div id="dc-composer" class="dc-composer">
-                <div id="dc-swap-blade"></div>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#B5BAC1"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 11h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H7a1 1 0 1 1 0-2h4V7a1 1 0 1 1 2 0v4Z"/></svg>
-                <div class="dc-composer-text">
-                  <span id="dc-ph" class="dc-placeholder">Написать в #match-chat</span>
-                  <span id="dc-draft-ru" class="dc-draft-ru" style="opacity:0;"><span id="dc-typed-ru"></span><span id="dc-caret-ru" class="dc-caret"></span></span>
-                  <span id="dc-draft-en" class="dc-draft-en" style="opacity:0;">joining vc in 2 mins, just making coffee<span id="dc-caret-en" class="dc-caret"></span></span>
+                <div class="dc-messages">
+                  <div class="dc-date-sep">Вчера</div>
+                  <div class="dc-msg"><div class="dc-av" style="background:linear-gradient(135deg,#4F545C,#36393F);">S</div><div class="dc-msg-body"><div class="dc-msg-meta"><span class="dc-author" style="color:#C2C7D0;">sasha</span><span class="dc-time">Вчера, в 23:41</span></div><div class="dc-text">ggs tonight boys, that 13-11 comeback on inferno was insane</div><div class="dc-reactions"><div class="dc-react"><span>🫡</span><span>3</span></div><div class="dc-react"><span>🔥</span><span>2</span></div></div></div></div>
+                  <div class="dc-msg"><div class="dc-av" style="background:linear-gradient(135deg,#C84444,#872626);">M</div><div class="dc-msg-body"><div class="dc-msg-meta"><span class="dc-author" style="color:#F07B7B;">marcus</span><span class="dc-time">Вчера, в 23:42</span></div><div class="dc-text">same time tomorrow? tryna hit 20k elo before the weekend</div></div></div>
+                  <div class="dc-date-sep">Сегодня</div>
+                  <div class="dc-msg"><div class="dc-av" style="background:linear-gradient(135deg,#D97724,#9A4A10);">D</div><div class="dc-msg-body"><div class="dc-msg-meta"><span class="dc-author" style="color:#F0A35C;">danya</span><span class="dc-time">Сегодня, в 21:02</span></div><div class="dc-text">anyone down for premier? server ping looks clean tonight</div></div></div>
+                  <div class="dc-msg-group-cont">already in Squad #1 with <span class="dc-mention">@marcus</span></div>
+                  <div class="dc-reply-ref"><span class="dc-reply-spine"></span><span class="dc-reply-av" style="background:#C26D27;">D</span><span class="dc-reply-name">danya</span><span class="dc-reply-txt">anyone down for premier? server ping looks clean tonight</span></div>
+                  <div class="dc-msg"><div class="dc-av" style="background:linear-gradient(135deg,#2F75B5,#1D4B78);">K</div><div class="dc-msg-body"><div class="dc-msg-meta"><span class="dc-author" style="color:#7BB6F4;">kyle</span><span class="dc-time">Сегодня, в 21:05</span></div><div class="dc-text">finishing dm warmup, give me 3 mins</div><div class="dc-reactions"><div class="dc-react"><span>👍</span><span>2</span></div></div></div></div>
+                  <div id="dc-marcus-msg" class="dc-msg">
+                    <div id="dc-marcus-tb" class="dc-msg-toolbar"><span>😊</span><span>↩</span><span>⋯</span></div>
+                    <div class="dc-av" style="background:linear-gradient(135deg,#C84444,#872626);">M</div>
+                    <div class="dc-msg-body">
+                      <div class="dc-msg-meta"><span class="dc-author" style="color:#F07B7B;">marcus</span><span class="dc-time">Сегодня, в 21:07</span></div>
+                      <div class="dc-text"><span class="dc-sel-wrap"><span id="dc-sel-bg" class="dc-sel-bg"></span><span class="dc-sel-txt">yo we need 1 for mirage premier, u down? ngl our last pug was chalked fr</span></span></div>
+                      <div class="dc-reactions"><div class="dc-react"><span>💀</span><span>2</span></div><div class="dc-react"><span>🔥</span><span>1</span></div></div>
+                    </div>
+                  </div>
+                  <div id="dc-sent-msg" class="dc-msg">
+                    <div class="dc-av" style="background:linear-gradient(135deg,#2D6A4F,#1B4332);">A</div>
+                    <div class="dc-msg-body">
+                      <div class="dc-msg-meta"><span class="dc-author" style="color:#5ED19A;">artem</span><span class="dc-time">Сегодня, в 21:08</span></div>
+                      <div class="dc-text">joining vc in 2 mins, just making coffee</div>
+                      <div id="dc-sent-react" class="dc-reactions" style="opacity:0; transform: scale(0.75); transform-origin: left center;"><div class="dc-react mine"><span>🔥</span><span>1</span></div></div>
+                    </div>
+                  </div>
                 </div>
-                <div class="dc-composer-icons">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 15 3a3 3 0 0 0-3 2.13A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3h9V7h2v5h9V9a2 2 0 0 0-2-2ZM4 14v5a2 2 0 0 0 2 2h5v-7H4Zm9 7h5a2 2 0 0 0 2-2v-5h-7v7Z"/></svg>
-                  <span style="font-size:10.5px; font-weight:800; border:1.8px solid currentColor; border-radius:4px; padding:1px 3px; line-height:1;">GIF</span>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.5 7.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 17.5c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5Z"/></svg>
+                <div id="rwo-in" class="relay-wpf-overlay" style="left: 78px; top: 536px; width: 536px;">
+                  <div class="rwo-top"><div class="rwo-route"><span class="rwo-dot"></span><span>EN → RU</span><span class="rwo-style">· Игровой</span></div><div class="rwo-meta"><span>ONNX · 237 мс</span><span>×</span></div></div>
+                  <div id="rwo-in-res" class="rwo-result">Эй, нужен +1 на Mirage в Премьер, пойдёшь? Честно, прошлая катка была провальной</div>
+                  <div class="rwo-source">yo we need 1 for mirage premier, u down? ngl our last pug was chalked fr</div>
+                  <div class="rwo-footer"><span class="rwo-brand">Relay</span><div class="rwo-actions"><span class="rwo-btn-ghost">❐ Копировать</span></div></div>
                 </div>
-              </div>
-              <div id="dc-typing-hint" class="dc-typing-hint" style="opacity:0;"><strong>marcus</strong> печатает...</div>
+                <div id="rwo-out" class="relay-wpf-overlay" style="left: 18px; bottom: 78px; width: 636px;">
+                  <div class="rwo-top"><div class="rwo-route"><span class="rwo-dot"></span><span>RU → EN</span><span class="rwo-style">· Игровой · US-сленг</span></div><div class="rwo-meta"><span>ONNX · 194 мс</span><span>×</span></div></div>
+                  <div id="rwo-out-res" class="rwo-result">joining vc in 2 mins, just making coffee</div>
+                  <div id="rwo-out-src" class="rwo-source">Ща зайду в войс через 2 мин, только кофе сделаю</div>
+                  <div class="rwo-footer"><span class="rwo-brand">Relay</span><div class="rwo-actions"><span class="rwo-btn-ghost">↶ Отменить</span><span class="rwo-btn-ghost">❐ Копировать</span><span id="rwo-replace-btn" class="rwo-btn-primary">Заменить</span></div></div>
+                </div>
+                <div class="dc-composer-wrap">
+                  <div id="dc-composer" class="dc-composer">
+                    <div id="dc-swap-blade"></div>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#B5BAC1"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 11h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H7a1 1 0 1 1 0-2h4V7a1 1 0 1 1 2 0v4Z"/></svg>
+                    <div class="dc-composer-text">
+                      <span id="dc-ph" class="dc-placeholder">Написать в #match-chat</span>
+                      <span id="dc-draft-ru" class="dc-draft-ru" style="opacity:0;"><span id="dc-typed-ru"></span><span id="dc-caret-ru" class="dc-caret"></span></span>
+                      <span id="dc-draft-en" class="dc-draft-en" style="opacity:0;">joining vc in 2 mins, just making coffee<span id="dc-caret-en" class="dc-caret"></span></span>
+                    </div>
+                    <div class="dc-composer-icons">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.18A3 3 0 0 0 15 3a3 3 0 0 0-3 2.13A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3h9V7h2v5h9V9a2 2 0 0 0-2-2ZM4 14v5a2 2 0 0 0 2 2h5v-7H4Zm9 7h5a2 2 0 0 0 2-2v-5h-7v7Z"/></svg>
+                      <span style="font-size:10.5px; font-weight:800; border:1.8px solid currentColor; border-radius:4px; padding:1px 3px; line-height:1;">GIF</span>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-3.5 7.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 17.5c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5Z"/></svg>
+                    </div>
+                  </div>
+                  <div id="dc-typing-hint" class="dc-typing-hint" style="opacity:0;"><strong>marcus</strong> печатает...</div>
+                </div>
+              </main>
+              <aside class="dc-members">
+                <div class="dc-mem-cat">В сети — 4</div>
+                <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#C84444,#872626);">M<span class="dc-mem-dot"></span></div><div><div class="dc-mem-name" style="color:#F07B7B;">marcus</div><div class="dc-mem-act">Играет в Counter-Strike 2</div></div></div>
+                <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#2D6A4F,#1B4332);">A<span class="dc-mem-dot"></span></div><div><div class="dc-mem-name" style="color:#5ED19A;">artem</div><div class="dc-mem-act">В сети</div></div></div>
+                <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#D97724,#9A4A10);">D<span class="dc-mem-dot"></span></div><div><div class="dc-mem-name" style="color:#F0A35C;">danya</div><div class="dc-mem-act">Слушает Spotify</div></div></div>
+                <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#2F75B5,#1D4B78);">K<span class="dc-mem-dot idle"></span></div><div><div class="dc-mem-name" style="color:#7BB6F4;">kyle</div><div class="dc-mem-act">Играет в Counter-Strike 2</div></div></div>
+                <div class="dc-mem-cat" style="margin-top:10px;">Не в сети — 3</div>
+                <div class="dc-mem offline"><div class="dc-mem-av" style="background:#4B4F5A;">S</div><div class="dc-mem-name">sasha</div></div>
+                <div class="dc-mem offline"><div class="dc-mem-av" style="background:#464B57;">L</div><div class="dc-mem-name">liam</div></div>
+                <div class="dc-mem offline"><div class="dc-mem-av" style="background:#4A4D56;">M</div><div class="dc-mem-name">max</div></div>
+              </aside>
             </div>
-          </main>
-
-          <aside class="dc-members">
-            <div class="dc-mem-cat">В сети — 4</div>
-            <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#C84444,#872626);">M<span class="dc-mem-dot"></span></div><div><div class="dc-mem-name" style="color:#F07B7B;">marcus</div><div class="dc-mem-act">Играет в Counter-Strike 2</div></div></div>
-            <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#2D6A4F,#1B4332);">A<span class="dc-mem-dot"></span></div><div><div class="dc-mem-name" style="color:#5ED19A;">artem</div><div class="dc-mem-act">В сети</div></div></div>
-            <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#D97724,#9A4A10);">D<span class="dc-mem-dot"></span></div><div><div class="dc-mem-name" style="color:#F0A35C;">danya</div><div class="dc-mem-act">Слушает Spotify</div></div></div>
-            <div class="dc-mem"><div class="dc-mem-av" style="background:linear-gradient(135deg,#2F75B5,#1D4B78);">K<span class="dc-mem-dot idle"></span></div><div><div class="dc-mem-name" style="color:#7BB6F4;">kyle</div><div class="dc-mem-act">Играет в Counter-Strike 2</div></div></div>
-            <div class="dc-mem-cat" style="margin-top:10px;">Не в сети — 3</div>
-            <div class="dc-mem offline"><div class="dc-mem-av" style="background:#4B4F5A;">S</div><div class="dc-mem-name">sasha</div></div>
-            <div class="dc-mem offline"><div class="dc-mem-av" style="background:#464B57;">L</div><div class="dc-mem-name">liam</div></div>
-            <div class="dc-mem offline"><div class="dc-mem-av" style="background:#4A4D56;">M</div><div class="dc-mem-name">max</div></div>
-          </aside>
+          </div>
+          <div id="win-cursor">
+            <div id="cursor-ring"></div>
+            <svg id="cursor-arrow" width="24" height="28" viewBox="0 0 24 28" fill="none"><path d="M2 2L2 22.5L7.4 17.5L11.2 25.2L14.3 23.7L10.6 16.1L17.4 16.1L2 2Z" fill="#FFFFFF" stroke="#111216" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <svg id="cursor-ibeam" width="14" height="24" viewBox="0 0 14 24" fill="none" style="display:none; margin-left:-7px; margin-top:-12px;"><path d="M3 2H11M3 22H11M7 2V22" stroke="#111216" stroke-width="3.2" stroke-linecap="round"/><path d="M3 2H11M3 22H11M7 2V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
         </div>
-      </div>
+        <div id="shortcut-hud">
+          <div class="hud-keys"><span id="hud-k1" class="hud-key">Alt</span><span class="hud-plus">+</span><span id="hud-k2" class="hud-key">T</span></div>
+          <span id="hud-lbl" class="hud-label">Перевести выделенное</span>
+        </div>
+      </section>
 
-      <div id="win-cursor">
-        <div id="cursor-ring"></div>
-        <svg id="cursor-arrow" width="24" height="28" viewBox="0 0 24 28" fill="none">
-          <path d="M2 2L2 22.5L7.4 17.5L11.2 25.2L14.3 23.7L10.6 16.1L17.4 16.1L2 2Z" fill="#FFFFFF" stroke="#111216" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
-        <svg id="cursor-ibeam" width="14" height="24" viewBox="0 0 14 24" fill="none" style="display:none; margin-left:-7px; margin-top:-12px;">
-          <path d="M3 2H11M3 22H11M7 2V22" stroke="#111216" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M3 2H11M3 22H11M7 2V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <!-- CUBE RIGHT FACE (90 DEG): GALLERY WHITE RU <-> UK -->
+      <section id="s3" class="scene">
+        <div id="s3-shade" class="cube-shade"></div>
+        <div id="s3-glint" class="cube-seam-glint" style="left:0;"></div>
+        <div id="s3-left" class="s3-left">
+          <div class="s3-kicker">Локальные модели MarianMT</div>
+          <h2 class="s3-title">Русский ↔<br>Украинский.</h2>
+          <p class="s3-sub">Прямые офлайн-пары без перегона через английский и без отправки сообщений в облако.</p>
+          <div class="s3-seg">
+            <div id="s3-thumb" class="s3-seg-thumb"></div>
+            <div id="s3-opt-ruuk" class="s3-seg-opt is-on">RU → UK</div>
+            <div id="s3-opt-ukru" class="s3-seg-opt">UK → RU</div>
+          </div>
+        </div>
+        <div id="s3-right" class="s3-right">
+          <div id="s3-card">
+            <div class="s3-pane s3-pane-top">
+              <div class="s3-pane-hdr"><span id="s3-src-lang" class="s3-pane-tag">Русский · Оригинал</span><span id="s3-src-meta">Автоопределение</span></div>
+              <div class="s3-text-box">
+                <div id="s3-src-a" class="s3-copy">Спасибо за помощь, напиши как освободишься.</div>
+                <div id="s3-src-b" class="s3-copy" style="opacity:0;">Привіт, зайдеш сьогодні ввечері в діскорд?</div>
+              </div>
+            </div>
+            <div class="s3-pane">
+              <div class="s3-pane-hdr"><span id="s3-dst-lang" class="s3-pane-tag">Українська · Перевод</span><span id="s3-dst-meta">Прямая пара ru-uk · 0 МБ сети</span></div>
+              <div class="s3-text-box">
+                <div id="s3-dst-a" class="s3-copy is-target">Дякую за допомогу, напиши як звільнишся.</div>
+                <div id="s3-dst-b" class="s3-copy is-target" style="opacity:0;">Привет, зайдёшь сегодня вечером в дискорд?</div>
+              </div>
+            </div>
+            <div class="s3-card-foot"><span>ONNX Runtime · INT8</span><span>Smart Language Detection</span></div>
+          </div>
+          <div class="s3-chips">
+            <div id="s3-c1" class="s3-chip">привет → <strong>Привіт</strong> <span class="ms">&lt;2 мс</span></div>
+            <div id="s3-c2" class="s3-chip">дякую → <strong>Спасибо</strong> <span class="ms">&lt;2 мс</span></div>
+            <div id="s3-c3" class="s3-chip">ща зайду → <strong>Зараз зайду</strong> <span class="ms">&lt;2 мс</span></div>
+          </div>
+        </div>
+      </section>
     </div>
-
-    <div id="shortcut-hud">
-      <div class="hud-keys">
-        <span id="hud-k1" class="hud-key">Alt</span>
-        <span class="hud-plus">+</span>
-        <span id="hud-k2" class="hud-key">T</span>
-      </div>
-      <span id="hud-lbl" class="hud-label">Перевести выделенное</span>
-    </div>
-  </section>
+  </div>
 
   <!-- =================================================================
-       SCENE 3: GALLERY WHITE · RU <-> UK (12.50s -> 17.10s)
-       ================================================================= -->
-  <section id="s3" class="scene">
-    <div id="s3-left" class="s3-left">
-      <div class="s3-kicker">Локальные модели MarianMT</div>
-      <h2 class="s3-title">Русский ↔<br>Украинский.</h2>
-      <p class="s3-sub">Прямые офлайн-пары без перегона через английский и без отправки сообщений в облако.</p>
-      <div class="s3-seg">
-        <div id="s3-thumb" class="s3-seg-thumb"></div>
-        <div id="s3-opt-ruuk" class="s3-seg-opt is-on">RU → UK</div>
-        <div id="s3-opt-ukru" class="s3-seg-opt">UK → RU</div>
-      </div>
-    </div>
-
-    <div id="s3-right" class="s3-right">
-      <div id="s3-card">
-        <div class="s3-pane s3-pane-top">
-          <div class="s3-pane-hdr">
-            <span id="s3-src-lang" class="s3-pane-tag">Русский · Оригинал</span>
-            <span id="s3-src-meta">Автоопределение</span>
-          </div>
-          <div class="s3-text-box">
-            <div id="s3-src-a" class="s3-copy">Спасибо за помощь, напиши как освободишься.</div>
-            <div id="s3-src-b" class="s3-copy" style="opacity:0;">Привіт, зайдеш сьогодні ввечері в діскорд?</div>
-          </div>
-        </div>
-        <div class="s3-pane">
-          <div class="s3-pane-hdr">
-            <span id="s3-dst-lang" class="s3-pane-tag">Українська · Перевод</span>
-            <span id="s3-dst-meta">Прямая пара ru-uk · 0 МБ сети</span>
-          </div>
-          <div class="s3-text-box">
-            <div id="s3-dst-a" class="s3-copy is-target">Дякую за допомогу, напиши як звільнишся.</div>
-            <div id="s3-dst-b" class="s3-copy is-target" style="opacity:0;">Привет, зайдёшь сегодня вечером в дискорд?</div>
-          </div>
-        </div>
-        <div class="s3-card-foot">
-          <span>ONNX Runtime · INT8</span>
-          <span>Smart Language Detection</span>
-        </div>
-      </div>
-
-      <div class="s3-chips">
-        <div id="s3-c1" class="s3-chip">привет → <strong>Привіт</strong> <span class="ms">&lt;2 мс</span></div>
-        <div id="s3-c2" class="s3-chip">дякую → <strong>Спасибо</strong> <span class="ms">&lt;2 мс</span></div>
-        <div id="s3-c3" class="s3-chip">ща зайду → <strong>Зараз зайду</strong> <span class="ms">&lt;2 мс</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       SCENE 4: BEAT-LOCKED 8 REAL DESIGNS + 5-CARD 3D ORBIT (16.75s -> 22.85s)
+       SCENE 4: 8 REAL THEMES (6-STRIP 3D LOUVERS, 180° FLIP, SPLIT-HORIZON & 5-CARD ORBIT)
        ================================================================= -->
   <section id="s4" class="scene">
     <div id="s4-bg"></div>
     <div id="s4-stage" class="s4-stage">
-      <img class="s4-shot" src="./assets/ru-theme-obsidian.png" alt="Obsidian">
-      <img class="s4-shot" src="./assets/ru-theme-midnight.png" alt="Midnight">
-      <img class="s4-shot" src="./assets/ru-theme-monolith.png" alt="Monolith">
-      <img class="s4-shot" src="./assets/ru-theme-espresso.png" alt="Espresso">
-      <img class="s4-shot" src="./assets/ru-theme-rosewood.png" alt="Rosewood">
-      <img class="s4-shot" src="./assets/ru-theme-terminal.png" alt="Terminal">
-      <img class="s4-shot" src="./assets/ru-theme-porcelain.png" alt="Porcelain">
-      <img class="s4-shot" src="./assets/ru-theme-alabaster.png" alt="Alabaster">
+      <img id="s4-base" class="s4-base-img" src="./assets/ru-theme-obsidian.png" alt="">
+      <img id="s4-next" class="s4-next-img" src="./assets/ru-theme-midnight.png" alt="">
+      <div id="s4-louvers"></div>
+      <img id="s4-split-top" src="./assets/ru-theme-monolith.png" alt="">
+      <img id="s4-split-bot" src="./assets/ru-theme-monolith.png" alt="">
+      <div id="s4-flipper">
+        <img id="s4-flip-front" class="flip-face" src="./assets/ru-theme-terminal.png" alt="">
+        <img id="s4-flip-back" class="flip-face back" src="./assets/ru-theme-porcelain.png" alt="">
+      </div>
     </div>
 
     <div id="s4-caption" class="s4-caption">
-      <div class="s4-cap-left">
-        <span id="s4-idx" class="s4-idx">01 / 08</span>
-        <span id="s4-name" class="s4-name">Obsidian</span>
-      </div>
+      <div class="s4-cap-left"><span id="s4-idx" class="s4-idx">01 / 08</span><span id="s4-name" class="s4-name">Obsidian</span></div>
       <span id="s4-desc" class="s4-desc">Графитовый минимализм</span>
     </div>
-
     <div id="s4-bars" class="s4-bars">
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
-      <div class="s4-bar"><div class="s4-bar-fill"></div></div>
+      <div class="s4-bar"><div class="s4-bar-fill"></div></div><div class="s4-bar"><div class="s4-bar-fill"></div></div>
+      <div class="s4-bar"><div class="s4-bar-fill"></div></div><div class="s4-bar"><div class="s4-bar-fill"></div></div>
+      <div class="s4-bar"><div class="s4-bar-fill"></div></div><div class="s4-bar"><div class="s4-bar-fill"></div></div>
+      <div class="s4-bar"><div class="s4-bar-fill"></div></div><div class="s4-bar"><div class="s4-bar-fill"></div></div>
     </div>
 
     <div id="s4-fan">
       <div id="s4-fan-hl" class="s4-fan-headline">8 дизайнов. <span>Меняют шрифт, геометрию и характер.</span></div>
-      <div id="s4-fan-deck" class="s4-fan-deck">
-        <div id="s4-f0" class="s4-fan-card"><img src="./assets/ru-theme-terminal.png" alt="Terminal"></div>
-        <div id="s4-f1" class="s4-fan-card"><img src="./assets/ru-theme-espresso.png" alt="Espresso"></div>
-        <div id="s4-f3" class="s4-fan-card"><img src="./assets/ru-theme-porcelain.png" alt="Porcelain"></div>
-        <div id="s4-f4" class="s4-fan-card"><img src="./assets/ru-theme-alabaster.png" alt="Alabaster"></div>
-        <div id="s4-f2" class="s4-fan-card"><img src="./assets/ru-theme-obsidian.png" alt="Obsidian"></div>
+      <div class="s4-fan-deck">
+        <div id="s4-f0" class="s4-fan-card"><img src="./assets/ru-theme-terminal.png" alt=""></div>
+        <div id="s4-f1" class="s4-fan-card"><img src="./assets/ru-theme-espresso.png" alt=""></div>
+        <div id="s4-f3" class="s4-fan-card"><img src="./assets/ru-theme-porcelain.png" alt=""></div>
+        <div id="s4-f4" class="s4-fan-card"><img src="./assets/ru-theme-alabaster.png" alt=""></div>
+        <div id="s4-f2" class="s4-fan-card"><img src="./assets/ru-theme-obsidian.png" alt=""></div>
       </div>
     </div>
   </section>
 
   <!-- =================================================================
-       SCENE 5: HIGH-ENERGY APPLE METRICS MONTAGE (22.40s -> 27.10s)
+       SCENE 5: MECHANICAL ODOMETER DRUMS + SPLIT-APART 978->36 + APERTURE IRIS
        ================================================================= -->
   <section id="s5" class="scene">
     <div id="s5-b1" class="s5-beat">
       <div class="s5-kicker">Замеренная скорость · Windows 11 x64</div>
-      <div id="s5-n1" class="s5-num"><span id="s5-ms">237</span><span class="s5-unit">мс</span></div>
+      <div class="odo-wrap">
+        <div class="odo-slot"><div id="odo-d1" class="odo-reel"><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div></div></div>
+        <div class="odo-slot"><div id="odo-d2" class="odo-reel"><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div><div>3</div></div></div>
+        <div class="odo-slot"><div id="odo-d3" class="odo-reel"><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div></div></div>
+        <span class="odo-unit">мс</span>
+      </div>
       <div class="s5-sub">Локальный ONNX INT8 + KV-Cache · без отправки текста на сервер</div>
       <div class="s5-ruler">
         <div class="s5-r-row"><span>Частые фразы (словарь)</span><div class="s5-r-track"><div id="s5-bar-1" class="s5-r-fill"></div></div><span class="s5-r-val">&lt; 2 мс</span></div>
@@ -1126,12 +865,11 @@
 
     <div id="s5-b2" class="s5-beat">
       <div class="s5-kicker">Память в трее и Game Mode</div>
-      <div class="s5-ram-compare">
-        <div id="s5-old-wrap" class="s5-ram-old-wrap">
-          <span class="s5-ram-old">978 МБ</span>
-          <div id="s5-strike-line"></div>
-        </div>
-        <div id="s5-n2" class="s5-num"><span id="s5-ram">36</span><span class="s5-unit">МБ</span></div>
+      <div class="split-stage">
+        <div id="split-978-top" class="split-978">978 МБ</div>
+        <div id="split-978-bot" class="split-978">978 МБ</div>
+        <div id="split-slash-line"></div>
+        <div id="s5-36-hero">36<span class="odo-unit" style="font-size:116px;color:#0D0D10;">МБ</span></div>
       </div>
       <div class="s5-sub">Автовыгрузка весов нейросети при простое · 0.00% CPU в фоне</div>
     </div>
@@ -1149,9 +887,11 @@
   </section>
 
   <!-- =================================================================
-       SCENE 6: 3D PARALLAX ALT+Q + CONVERGENCE FINALE (26.65s -> 30.00s)
+       SCENE 6: 3D PARALLAX ALT+Q -> SOARING INTO LUMINOUS VOLUMETRIC CLOUDS!
        ================================================================= -->
   <section id="s6" class="scene">
+    <canvas id="cloud-sky-canvas" width="1920" height="1080"></canvas>
+
     <div id="s6-eco">
       <img id="s6-win-left" class="s6-bg-win" src="./assets/ru-integrations-obsidian.png" alt="Интеграции">
       <img id="s6-win-right" class="s6-bg-win" src="./assets/ru-update-banner.png" alt="Обновления v1.1">
@@ -1162,22 +902,37 @@
       </div>
     </div>
 
-    <div id="s6-finale">
-      <div class="fin-row">
-        <div id="fin-tile" class="relay-tile" style="width: 84px; height: 84px; border-radius: 21px;">
+    <div id="s6-cloud-finale">
+      <div class="cloud-lock-row">
+        <div id="fin-tile" class="cloud-glass-tile">
           <div id="fin-sheen" class="relay-tile-sheen"></div>
-          <svg width="45" height="45" viewBox="0 0 48 48" fill="none">
-            <path d="M10 18H36L29.5 11.5" stroke="#F6F6F8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M38 30H12L18.5 36.5" stroke="#7E9BFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M10 18H36L29.5 11.5" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 30H12L18.5 36.5" stroke="#3B6EF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div class="fin-name-mask"><span id="fin-name" class="fin-name">Relay</span></div>
+        <div style="overflow:hidden;padding:24px 28px;margin:-24px -28px;"><span id="fin-name" class="cloud-brand-name" style="display:inline-block;">Relay</span></div>
       </div>
-      <div id="fin-slogan" class="fin-slogan">Пиши на своём. Тебя поймут везде.</div>
-      <div id="fin-url" class="fin-url">wot3p.github.io/relay</div>
-      <div id="fin-meta" class="fin-meta">Windows 10 / 11 x64  ·  Офлайн RU ↔ EN и RU ↔ UK  ·  Бесплатно</div>
+      <div id="fin-slogan" class="cloud-slogan">Пиши на своём. Тебя поймут везде.</div>
+      <div id="fin-url" class="cloud-url-pill">wot3p.github.io/relay</div>
+      <div id="fin-meta" class="cloud-meta">Windows 10 / 11 x64  ·  Офлайн RU ↔ EN и RU ↔ UK  ·  Бесплатно</div>
     </div>
+
+    <!-- Foreground drifting backlit cloud wisps passing gently IN FRONT of edges for true 3D atmosphere -->
+    <canvas id="cloud-fg-canvas" width="1920" height="1080"></canvas>
   </section>
+
+  <!-- Hidden preload tags for all 8 Russian themes so every instant swap is 0-latency -->
+  <div style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;">
+    <img src="./assets/ru-theme-obsidian.png" alt="">
+    <img src="./assets/ru-theme-midnight.png" alt="">
+    <img src="./assets/ru-theme-monolith.png" alt="">
+    <img src="./assets/ru-theme-espresso.png" alt="">
+    <img src="./assets/ru-theme-rosewood.png" alt="">
+    <img src="./assets/ru-theme-terminal.png" alt="">
+    <img src="./assets/ru-theme-porcelain.png" alt="">
+    <img src="./assets/ru-theme-alabaster.png" alt="">
+  </div>
 </div>
 
 <script>
@@ -1189,33 +944,24 @@
   const easeOutQuart = (x) => 1 - Math.pow(1 - clamp(x), 4);
   const easeOutExpo  = (x) => x >= 1 ? 1 : (x <= 0 ? 0 : 1 - Math.pow(2, -10 * x));
   const easeInCubic  = (x) => Math.pow(clamp(x), 3);
-  const easeInExpo   = (x) => x <= 0 ? 0 : Math.pow(2, 10 * clamp(x) - 10);
-  const easeInOutCubic = (x) => {
-    const t = clamp(x);
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  };
-  const easeInOutQuint = (x) => {
-    const t = clamp(x);
-    return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
-  };
-  // Damped spring-overshoot curve for tactile UI pops
-  const springOut = (x, overshoot = 1.35) => {
-    const t = clamp(x) - 1;
-    return 1 + (overshoot + 1) * Math.pow(t, 3) + overshoot * Math.pow(t, 2);
-  };
+  const easeInOutCubic = (x) => { const t = clamp(x); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  const easeInOutQuint = (x) => { const t = clamp(x); return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2; };
+  const springOut = (x, s = 1.35) => { const t = clamp(x) - 1; return 1 + (s + 1) * Math.pow(t, 3) + s * Math.pow(t, 2); };
 
   const $ = (id) => document.getElementById(id);
 
-  // Scene roots
-  const s1 = $('s1'), s2 = $('s2'), s3 = $('s3'), s4 = $('s4'), s5 = $('s5'), s6 = $('s6');
-
-  // S1
-  const s1LightFlash = $('s1-light-flash'), s1Emblem = $('s1-emblem'), s1Sheen = $('s1-sheen');
-  const s1P1 = $('s1-p1'), s1P2 = $('s1-p2'), s1Brand = $('s1-brand');
+  // Elements
+  const s1 = $('s1'), s1DarkBg = $('s1-dark-backdrop'), s1PortalSvg = $('s1-portal-svg');
+  const portalHole = $('portal-hole'), portalRim = $('portal-rim');
+  const s1Emblem = $('s1-emblem'), s1Sheen = $('s1-sheen'), s1P1 = $('s1-p1'), s1P2 = $('s1-p2'), s1Brand = $('s1-brand');
   const s1DarkType = $('s1-dark-type'), s1W1 = $('s1-w1'), s1W2 = $('s1-w2');
   const s1LightType = $('s1-light-type'), s1Lw1 = $('s1-lw1'), s1Lw2 = $('s1-lw2');
 
-  // S2
+  const cubeViewport = $('cube-viewport'), cubeRig = $('cube-rig');
+  const s2 = $('s2'), s2Shade = $('s2-shade'), s2Glint = $('s2-glint');
+  const s3 = $('s3'), s3Shade = $('s3-shade'), s3Glint = $('s3-glint');
+  const s4 = $('s4'), s5 = $('s5'), s6 = $('s6');
+
   const s2Cam = $('s2-camera'), dcWin = $('dc-win');
   const dcMarcusMsg = $('dc-marcus-msg'), dcMarcusTb = $('dc-marcus-tb'), dcSelBg = $('dc-sel-bg'), vcMarcus = $('vc-marcus');
   const dcSentMsg = $('dc-sent-msg'), dcSentReact = $('dc-sent-react');
@@ -1227,45 +973,226 @@
   const winCursor = $('win-cursor'), cursorRing = $('cursor-ring'), cursorArrow = $('cursor-arrow'), cursorIbeam = $('cursor-ibeam');
   const shortcutHud = $('shortcut-hud'), hudK1 = $('hud-k1'), hudK2 = $('hud-k2'), hudLbl = $('hud-lbl');
 
-  // S3
-  const s3Left = $('s3-left'), s3Right = $('s3-right'), s3Card = $('s3-card'), s3Thumb = $('s3-thumb');
+  const s3Left = $('s3-left'), s3Card = $('s3-card'), s3Thumb = $('s3-thumb');
   const s3OptRuUk = $('s3-opt-ruuk'), s3OptUkRu = $('s3-opt-ukru');
   const s3SrcLang = $('s3-src-lang'), s3SrcMeta = $('s3-src-meta'), s3DstLang = $('s3-dst-lang'), s3DstMeta = $('s3-dst-meta');
   const s3SrcA = $('s3-src-a'), s3SrcB = $('s3-src-b'), s3DstA = $('s3-dst-a'), s3DstB = $('s3-dst-b');
   const s3Chips = [$('s3-c1'), $('s3-c2'), $('s3-c3')];
 
-  // S4
-  const s4Bg = $('s4-bg'), s4Stage = $('s4-stage'), s4Caption = $('s4-caption'), s4BarsWrap = $('s4-bars');
-  const s4Shots = Array.from(document.querySelectorAll('.s4-shot'));
+  const s4Bg = $('s4-bg'), s4Stage = $('s4-stage'), s4Base = $('s4-base'), s4Next = $('s4-next');
+  const s4Louvers = $('s4-louvers'), s4SplitTop = $('s4-split-top'), s4SplitBot = $('s4-split-bot');
+  const s4Flipper = $('s4-flipper'), s4FlipFront = $('s4-flip-front'), s4FlipBack = $('s4-flip-back');
+  const s4Caption = $('s4-caption'), s4BarsWrap = $('s4-bars');
   const s4BarFills = Array.from(document.querySelectorAll('.s4-bar-fill'));
   const s4Idx = $('s4-idx'), s4Name = $('s4-name'), s4Desc = $('s4-desc');
   const s4Fan = $('s4-fan'), s4FanHl = $('s4-fan-hl');
   const s4FanCards = [$('s4-f0'), $('s4-f1'), $('s4-f2'), $('s4-f3'), $('s4-f4')];
 
-  // S5
   const s5B1 = $('s5-b1'), s5B2 = $('s5-b2'), s5B3 = $('s5-b3');
-  const s5N1 = $('s5-n1'), s5Ms = $('s5-ms'), s5Bar1 = $('s5-bar-1'), s5Bar2 = $('s5-bar-2'), s5Bar3 = $('s5-bar-3');
-  const s5N2 = $('s5-n2'), s5Ram = $('s5-ram'), s5OldWrap = $('s5-old-wrap'), s5Strike = $('s5-strike-line');
+  const odoD1 = $('odo-d1'), odoD2 = $('odo-d2'), odoD3 = $('odo-d3');
+  const s5Bar1 = $('s5-bar-1'), s5Bar2 = $('s5-bar-2'), s5Bar3 = $('s5-bar-3');
+  const splitTop = $('split-978-top'), splitBot = $('split-978-bot'), splitSlash = $('split-slash-line'), s5Hero36 = $('s5-36-hero');
   const s5Stmt = $('s5-stmt'), s5StmtDim = $('s5-stmt-dim'), s5Foot = $('s5-foot');
 
-  // S6
+  const cloudSkyCanvas = $('cloud-sky-canvas'), cloudFgCanvas = $('cloud-fg-canvas');
+  const skyCtx = cloudSkyCanvas.getContext('2d'), fgCtx = cloudFgCanvas.getContext('2d');
   const s6Eco = $('s6-eco'), s6WinL = $('s6-win-left'), s6WinR = $('s6-win-right'), s6Quick = $('s6-quick-hero'), s6EcoCap = $('s6-eco-cap');
-  const s6Finale = $('s6-finale'), finTile = $('fin-tile'), finSheen = $('fin-sheen'), finName = $('fin-name');
-  const finSlogan = $('fin-slogan'), finUrl = $('fin-url'), finMeta = $('fin-meta');
+  const s6CloudFinale = $('s6-cloud-finale'), finTile = $('fin-tile'), finSheen = $('fin-sheen');
+  const finName = $('fin-name'), finSlogan = $('fin-slogan'), finUrl = $('fin-url'), finMeta = $('fin-meta');
+
+  // Create 6 reusable 3D louver strips once
+  const LOUVER_COUNT = 6;
+  const louverEls = [];
+  for (let i = 0; i < LOUVER_COUNT; i++) {
+    const d = document.createElement('div');
+    d.className = 'louver-strip';
+    s4Louvers.appendChild(d);
+    louverEls.push(d);
+  }
 
   const THEMES = [
-    { name: 'Obsidian',  desc: 'Графитовый минимализм',     bg: '#09090B', light: false, dir: 'portal' },
-    { name: 'Midnight',  desc: 'Глубокий кобальт',          bg: '#0A0D16', light: false, dir: 'right'  },
-    { name: 'Monolith',  desc: 'Брутализм · 0px углы',      bg: '#060606', light: false, dir: 'bottom' },
-    { name: 'Espresso',  desc: 'Тёплый янтарь',             bg: '#120E0C', light: false, dir: 'left'   },
-    { name: 'Rosewood',  desc: 'Мягкий бордо',              bg: '#130C10', light: false, dir: 'top'    },
-    { name: 'Terminal',  desc: 'Моноширинный фосфор',       bg: '#060A08', light: false, dir: 'diag'   },
-    { name: 'Porcelain', desc: 'Дневной свет',              bg: '#F1F3F7', light: true,  dir: 'center' },
-    { name: 'Alabaster', desc: 'Тёплая бумага и антиква',   bg: '#EFECE6', light: true,  dir: 'right'  }
+    { name: 'Obsidian',  desc: 'Графитовый минимализм',   bg: '#09090B', light: false, src: './assets/ru-theme-obsidian.png',  fx: 'match'   },
+    { name: 'Midnight',  desc: 'Глубокий кобальт',        bg: '#0A0D16', light: false, src: './assets/ru-theme-midnight.png',  fx: 'vlouver' },
+    { name: 'Monolith',  desc: 'Брутализм · 0px углы',    bg: '#060606', light: false, src: './assets/ru-theme-monolith.png',  fx: 'split'   },
+    { name: 'Espresso',  desc: 'Тёплый янтарь',           bg: '#120E0C', light: false, src: './assets/ru-theme-espresso.png',  fx: 'iris'    },
+    { name: 'Rosewood',  desc: 'Мягкий бордо',            bg: '#130C10', light: false, src: './assets/ru-theme-rosewood.png',  fx: 'hlouver' },
+    { name: 'Terminal',  desc: 'Моноширинный фосфор',     bg: '#060A08', light: false, src: './assets/ru-theme-terminal.png',  fx: 'scissor' },
+    { name: 'Porcelain', desc: 'Дневной свет',            bg: '#F1F3F7', light: true,  src: './assets/ru-theme-porcelain.png', fx: 'flip180' },
+    { name: 'Alabaster', desc: 'Тёплая бумага и антиква', bg: '#EFECE6', light: true,  src: './assets/ru-theme-alabaster.png', fx: 'center'  }
   ];
 
   const DRAFT_RU = 'Ща зайду в войс через 2 мин, только кофе сделаю';
   const LIVE_EN  = 'joining vc in 2 mins, just making coffee';
+
+  // =========================================================================
+  // PHOTOREALISTIC 6-OCTAVE FBM VOLUMETRIC CUMULUS CLOUD ENGINE (AERIAL SKY)
+  // Real directional sunlight self-shadowing (density gradient lighting) baked once at load (<80ms),
+  // composited at 60 FPS with multi-plane atmospheric parallax — ZERO cartoon blobs, ZERO seams!
+  // =========================================================================
+  function makeTileableNoise(seed) {
+    const P = 256;
+    const perm = new Uint8Array(P * 2);
+    const vals = new Float32Array(P);
+    let s = seed >>> 0;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 0xFFFFFFFF; };
+    for (let i = 0; i < P; i++) { perm[i] = i; vals[i] = rnd(); }
+    for (let i = P - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const tmp = perm[i]; perm[i] = perm[j]; perm[j] = tmp;
+    }
+    for (let i = 0; i < P; i++) perm[i + P] = perm[i];
+
+    function v2(ix, iy, px, py) {
+      const x = ((ix % px) + px) % px;
+      const y = ((iy % py) + py) % py;
+      return vals[perm[(perm[x & 255] + (y & 255)) & 255]];
+    }
+    function smoothNoise(x, y, px, py) {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const fx = x - ix, fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      const a = v2(ix, iy, px, py),     b = v2(ix + 1, iy, px, py);
+      const c = v2(ix, iy + 1, px, py), d = v2(ix + 1, iy + 1, px, py);
+      return lerp(lerp(a, b, ux), lerp(c, d, ux), uy);
+    }
+    return function fbm(u, v, freqX, freqY, octaves = 6) {
+      let sum = 0, amp = 0.52, fx = freqX, fy = freqY, norm = 0;
+      for (let o = 0; o < octaves; o++) {
+        sum += smoothNoise(u * fx, v * fy, Math.round(fx), Math.round(fy)) * amp;
+        norm += amp;
+        fx *= 2; fy *= 2; amp *= 0.50;
+      }
+      return sum / norm;
+    };
+  }
+
+  function bakeFbmCloudLayer(seed, W, H, freqX, freqY, opts) {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(W, H);
+    const data = img.data;
+    const fbm = makeTileableNoise(seed);
+
+    for (let y = 0; y < H; y++) {
+      const v = y / H;
+      for (let x = 0; x < W; x++) {
+        const u = x / W;
+        // Domain warp for authentic organic billowing cumulus turbulence!
+        const wx = (fbm(u + 0.13, v + 0.27, freqX, freqY, 3) - 0.5) * opts.warp;
+        const wy = (fbm(u + 0.61, v + 0.42, freqX, freqY, 3) - 0.5) * opts.warp;
+        const n0 = fbm(u + wx, v + wy, freqX, freqY, 6);
+        // Sample slightly toward upper-center sun to compute realistic volumetric self-shadowing!
+        const nSun = fbm(u + wx - 0.012, v + wy - 0.022, freqX, freqY, 5);
+
+        // Altitude density profile (sculpted cumulus horizon valley leaving upper sky clear & radiant!)
+        const valleyDip = Math.cos((u - 0.5) * Math.PI * 2) * opts.valley;
+        const heightMask = clamp((v - (opts.horizon + valleyDip)) / opts.band, 0, 1);
+        const raw = n0 * opts.gain + heightMask * opts.heightBoost - opts.thresh;
+        const density = clamp(raw * opts.sharpness, 0, 1);
+
+        if (density > 0.004) {
+          // Physical light scattering: bright warm pearl crowns on sunlit ridges, rich cobalt-periwinkle bellies!
+          const ridge = clamp(0.56 + (n0 - nSun) * 3.8 + (1 - heightMask) * 0.28, 0, 1);
+          const shadowMix = Math.pow(1 - ridge, 1.35) * (0.45 + 0.55 * density);
+          const r = Math.round(lerp(255, opts.sr, shadowMix));
+          const g = Math.round(lerp(254, opts.sg, shadowMix));
+          const b = Math.round(lerp(252, opts.sb, shadowMix));
+          // Vertical edge fade so layer scrolls seamlessly without top/bottom seams
+          const topFade = clamp(invLerp(opts.topCut, opts.topCut + 0.14, v));
+          const alpha = Math.round(clamp(density * topFade * opts.maxAlpha, 0, 1) * 255);
+          const idx = (y * W + x) * 4;
+          data[idx] = r; data[idx + 1] = g; data[idx + 2] = b; data[idx + 3] = alpha;
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  let cirrusLayer = null, midCumulusLayer = null, fgCumulusLayer = null, pierceLayer = null;
+  function ensureCloudLayersBaked() {
+    if (cirrusLayer) return;
+    // 1) Delicate high-altitude wispy sunlit cirrus streaks
+    cirrusLayer = bakeFbmCloudLayer(1337, 640, 360, 4, 3, {
+      warp: 0.10, horizon: 0.0, valley: 0.0, band: 1.0,
+      gain: 1.0, heightBoost: 0.08, thresh: 0.53, sharpness: 3.0,
+      sr: 210, sg: 226, sb: 248, topCut: -0.2, maxAlpha: 0.55
+    });
+    // 2) Dramatic sunlit cumulus sea framing the horizon & flanking sides with center sky clearing!
+    midCumulusLayer = bakeFbmCloudLayer(4099, 720, 405, 5, 3, {
+      warp: 0.11, horizon: 0.44, valley: 0.10, band: 0.42,
+      gain: 0.85, heightBoost: 0.62, thresh: 0.58, sharpness: 4.4,
+      sr: 138, sg: 170, sb: 214, topCut: 0.12, maxAlpha: 0.98
+    });
+    // 3) Rich foreground sculpted cumulus bank along the lower 36% (drifts faster for 3D depth)
+    fgCumulusLayer = bakeFbmCloudLayer(8191, 720, 405, 4, 3, {
+      warp: 0.12, horizon: 0.64, valley: 0.07, band: 0.34,
+      gain: 0.88, heightBoost: 0.72, thresh: 0.64, sharpness: 4.6,
+      sr: 150, sg: 182, sb: 222, topCut: 0.42, maxAlpha: 0.96
+    });
+    // 4) Dense soft cloud deck we physically fly THROUGH during launch ascent (27.55 -> 28.15s)
+    pierceLayer = bakeFbmCloudLayer(9923, 480, 270, 4, 3, {
+      warp: 0.14, horizon: 0.15, valley: 0.0, band: 0.70,
+      gain: 1.05, heightBoost: 0.35, thresh: 0.42, sharpness: 3.4,
+      sr: 186, sg: 208, sb: 236, topCut: -0.2, maxAlpha: 0.94
+    });
+  }
+
+  function drawTiledHorizontal(ctx, img, offsetX, offsetY, scale = 1.0, alpha = 1.0) {
+    const dw = 1920 * scale, dh = 1080 * scale;
+    const ox = (((offsetX % dw) + dw) % dw) - dw;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, ox, offsetY, dw, dh);
+    ctx.drawImage(img, ox + dw, offsetY, dw, dh);
+    if (ox + dw * 2 < 1920) ctx.drawImage(img, ox + dw * 2, offsetY, dw, dh);
+    ctx.globalAlpha = 1;
+  }
+
+  function renderCloudscape(ascentP, driftSec) {
+    ensureCloudLayersBaked();
+    skyCtx.imageSmoothingEnabled = true;
+    skyCtx.imageSmoothingQuality = 'high';
+    fgCtx.imageSmoothingEnabled = true;
+    fgCtx.imageSmoothingQuality = 'high';
+
+    skyCtx.clearRect(0, 0, 1920, 1080);
+    // Rich cinematic aerial sky gradient: deep alpine zenith blue -> radiant sunlit silver horizon!
+    const skyG = skyCtx.createLinearGradient(0, 0, 0, 1080);
+    const rTop = Math.round(lerp(10,  40,  ascentP)), gTop = Math.round(lerp(16,  98,  ascentP)), bTop = Math.round(lerp(32,  182, ascentP));
+    const rMid = Math.round(lerp(20,  104, ascentP)), gMid = Math.round(lerp(30,  160, ascentP)), bMid = Math.round(lerp(54,  224, ascentP));
+    const rBot = Math.round(lerp(34,  206, ascentP)), gBot = Math.round(lerp(46,  228, ascentP)), bBot = Math.round(lerp(74,  248, ascentP));
+    skyG.addColorStop(0,    `rgb(${rTop},${gTop},${bTop})`);
+    skyG.addColorStop(0.56, `rgb(${rMid},${gMid},${bMid})`);
+    skyG.addColorStop(1,    `rgb(${rBot},${gBot},${bBot})`);
+    skyCtx.fillStyle = skyG;
+    skyCtx.fillRect(0, 0, 1920, 1080);
+
+    // Subtle warm sunlit aerial glow behind upper center
+    const sunG = skyCtx.createRadialGradient(960, 290 + (1 - ascentP) * 300, 15, 960, 340, 1040);
+    sunG.addColorStop(0,    `rgba(255, 249, 234, ${(0.56 * ascentP).toFixed(3)})`);
+    sunG.addColorStop(0.40, `rgba(218, 236, 255, ${(0.22 * ascentP).toFixed(3)})`);
+    sunG.addColorStop(1,    'rgba(255, 255, 255, 0)');
+    skyCtx.fillStyle = sunG;
+    skyCtx.fillRect(0, 0, 1920, 1080);
+
+    // Layer 1: High-altitude wispy cirrus drifting gently
+    drawTiledHorizontal(skyCtx, cirrusLayer, driftSec * 22, -60 + (1 - ascentP) * 260, 1.0, clamp(ascentP * 1.1) * 0.85);
+    // Layer 2: Dramatic sculpted volumetric cumulus sea rising smoothly into view!
+    drawTiledHorizontal(skyCtx, midCumulusLayer, -driftSec * 42, (1 - ascentP) * 440, 1.0, clamp(ascentP * 1.35));
+
+    // Foreground cloud mist layer (pierce rush during launch + sculpted lower-border cloud bank!)
+    fgCtx.clearRect(0, 0, 1920, 1080);
+    drawTiledHorizontal(fgCtx, fgCumulusLayer, driftSec * 78, 95 + (1 - ascentP) * 360, 1.0, clamp(ascentP * 1.25));
+
+    const pierceP = invLerp(0.04, 0.70, ascentP);
+    const pierceBell = Math.sin(clamp(pierceP) * Math.PI);
+    if (pierceBell > 0.02) {
+      const sc = 1.0 + pierceP * 0.45;
+      const py = (pierceP - 0.35) * 900;
+      drawTiledHorizontal(fgCtx, pierceLayer, -pierceP * 180, py, sc, pierceBell * 0.92);
+    }
+  }
 
   function showScene(el, on) {
     el.classList.toggle('is-visible', on);
@@ -1278,6 +1205,7 @@
   }
 
   window.__preloadAssets = async function() {
+    ensureCloudLayersBaked();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const imgs = Array.from(document.querySelectorAll('img'));
     await Promise.all(imgs.map((img) => {
@@ -1288,202 +1216,206 @@
   };
 
   // =========================================================================
-  // DETERMINISTIC 60 FPS RENDERER — 30.00s (1,800 FRAMES) @ 128 BPM
-  // Overlapping multi-scene composition enables true seamless kinetic cuts!
+  // DETERMINISTIC 60 FPS RENDERER — 30.00s (1,800 FRAMES) @ 128 BPM (v4 SHOWREEL)
   // =========================================================================
   window.__renderFrame = function(frameIdx, totalFrames = 1800, fps = 60) {
     const t = frameIdx / fps;
 
     // -----------------------------------------------------------------------
-    // SCENE 1 (0.00s -> 3.05s): KINETIC EMBLEM -> DARK TYPE -> GALLERY WHITE FLASH -> Z-TUNNEL ZOOM
+    // SCENE 1 (0.00s -> 3.05s): KINETIC OPEN + TRUE EXPANDING PORTAL CUTOUT INTO REAL DISCORD!
     // -----------------------------------------------------------------------
     const s1On = t < 3.05;
     showScene(s1, s1On);
     if (s1On) {
-      // Transition 1->2: Crisp high-velocity vertical shutter lift + Z-push (zero milky gray wash over Discord!)
-      const liftOut = easeInOutQuint(invLerp(2.50, 2.92, t));
-      const liftVel = Math.sin(clamp(invLerp(2.50, 2.92, t)) * Math.PI);
-      s1.style.opacity = liftOut > 0.98 ? '0' : '1';
-      s1.style.transform = liftOut > 0.001
-        ? `translateY(${(-liftOut * 1120).toFixed(1)}px) scale(${lerp(1, 1.06, liftOut).toFixed(4)})`
-        : 'none';
-      s1.style.filter = liftVel > 0.05 ? `blur(${(liftVel * 8).toFixed(2)}px)` : 'none';
-
-      // Sub-beat A (0.00 -> 0.88s): Emblem spring + arrows draw + Relay slide-out
-      if (t < 0.92) {
-        const emIn = springOut(invLerp(0.0, 0.36, t), 1.4);
-        const emOut = easeInCubic(invLerp(0.74, 0.92, t));
-        s1Emblem.style.opacity = String(clamp(invLerp(0.0, 0.14, t)) * (1 - emOut));
-        s1Emblem.style.transform = `scale(${(lerp(0.68, 1.0, emIn) * lerp(1, 0.86, emOut)).toFixed(4)}) translateX(${(-emOut * 90).toFixed(1)}px)`;
-
-        s1P1.style.strokeDashoffset = (48 * (1 - easeOutQuart(invLerp(0.06, 0.42, t)))).toFixed(2);
-        s1P2.style.strokeDashoffset = (48 * (1 - easeOutQuart(invLerp(0.14, 0.50, t)))).toFixed(2);
-        s1Sheen.style.transform = `translateX(${lerp(-150, 160, easeInOutCubic(invLerp(0.32, 0.72, t))).toFixed(1)}%)`;
-
-        const bp = easeOutQuart(invLerp(0.18, 0.52, t));
+      s1.style.opacity = '1';
+      // Sub-beat A (0.00 -> 0.85s): Emblem + Relay reveal
+      if (t < 0.88) {
+        s1DarkBg.style.opacity = '1';
+        const emIn = springOut(invLerp(0.0, 0.34, t), 1.4);
+        const emOut = easeInCubic(invLerp(0.70, 0.88, t));
+        s1Emblem.style.opacity = String(clamp(invLerp(0.0, 0.12, t)) * (1 - emOut));
+        s1Emblem.style.transform = `scale(${(lerp(0.66, 1.0, emIn) * lerp(1, 0.84, emOut)).toFixed(4)}) translateX(${(-emOut * 95).toFixed(1)}px)`;
+        s1P1.style.strokeDashoffset = (48 * (1 - easeOutQuart(invLerp(0.05, 0.40, t)))).toFixed(2);
+        s1P2.style.strokeDashoffset = (48 * (1 - easeOutQuart(invLerp(0.13, 0.48, t)))).toFixed(2);
+        s1Sheen.style.transform = `translateX(${lerp(-150, 165, easeInOutCubic(invLerp(0.30, 0.70, t))).toFixed(1)}%)`;
+        const bp = easeOutQuart(invLerp(0.16, 0.50, t));
         s1Brand.style.transform = `translateX(${lerp(-120, 0, bp).toFixed(1)}px)`;
         s1Brand.style.opacity = String(clamp(bp * 1.4));
       } else {
         s1Emblem.style.opacity = '0';
       }
 
-      // Sub-beat B (0.84 -> 1.62s): Kinetic dark words "Пиши" + "на своём."
-      if (t >= 0.84 && t < 1.72) {
-        const p1 = springOut(invLerp(0.84, 1.16, t), 1.05);
-        const p2 = springOut(invLerp(1.04, 1.36, t), 1.05);
-        const out = easeInCubic(invLerp(1.50, 1.70, t));
+      // Sub-beat B (0.80 -> 1.56s): "Пиши" (left) & "на своём." (right) collide cleanly
+      if (t >= 0.80 && t < 1.62) {
+        s1DarkBg.style.opacity = '1';
+        const p1 = springOut(invLerp(0.80, 1.12, t), 1.15);
+        const p2 = springOut(invLerp(0.98, 1.30, t), 1.15);
+        const out = easeInCubic(invLerp(1.42, 1.60, t));
         s1DarkType.style.opacity = String(1 - out);
-        s1DarkType.style.transform = `translateX(${(-out * 140).toFixed(1)}px)`;
-        s1W1.style.transform = `translateY(${lerp(130, 0, p1).toFixed(1)}px)`;
-        s1W1.style.opacity = String(clamp(invLerp(0.84, 0.96, t)));
-        s1W2.style.transform = `translateY(${lerp(130, 0, p2).toFixed(1)}px)`;
-        s1W2.style.opacity = String(clamp(invLerp(1.04, 1.18, t)));
+        s1W1.style.transform = `translateX(${lerp(-140, 0, p1).toFixed(1)}px)`;
+        s1W1.style.opacity = String(clamp(invLerp(0.80, 0.92, t)));
+        s1W2.style.transform = `translateX(${lerp(140, 0, p2).toFixed(1)}px)`;
+        s1W2.style.opacity = String(clamp(invLerp(0.98, 1.12, t)));
       } else {
         s1DarkType.style.opacity = '0';
       }
 
-      // Sub-beat C (1.55 -> 3.05s): Electric Gallery White Flash Wipe + "Тебя поймут / везде."
-      const flashWipe = easeOutExpo(invLerp(1.54, 1.88, t));
-      s1LightFlash.style.clipPath = flashWipe <= 0.001
-        ? 'inset(0 100% 0 0)'
-        : `inset(0 ${((1 - flashWipe) * 100).toFixed(2)}% 0 0)`;
+      // Sub-beat C (1.46 -> 3.05s): Gallery White circular flash + TRUE EXPANDING SVG PORTAL CUTOUT!
+      if (t >= 1.46) {
+        s1PortalSvg.style.opacity = '1';
+        const flashP = easeOutExpo(invLerp(1.46, 1.82, t));
+        s1DarkBg.style.opacity = flashP > 0.92 ? '0' : '1';
+        if (t < 2.28) {
+          s1PortalSvg.style.clipPath = `circle(${(flashP * 120).toFixed(2)}% at 50% 50%)`;
+          portalHole.setAttribute('width', '0'); portalHole.setAttribute('height', '0');
+          portalRim.setAttribute('opacity', '0');
+        } else {
+          // TRUE PORTAL ZOOM-THROUGH: rounded rectangle hole expands from center revealing LIVE Discord inside!
+          s1PortalSvg.style.clipPath = 'none';
+          const portP = easeInOutQuint(invLerp(2.28, 3.00, t));
+          const pw = lerp(0, 2120, portP);
+          const ph = lerp(0, 1240, portP);
+          const px = 960 - pw * 0.5;
+          const py = 540 - ph * 0.5;
+          const rx = lerp(42, 0, clamp(portP * 1.4));
+          portalHole.setAttribute('x', px.toFixed(1));
+          portalHole.setAttribute('y', py.toFixed(1));
+          portalHole.setAttribute('width', pw.toFixed(1));
+          portalHole.setAttribute('height', ph.toFixed(1));
+          portalHole.setAttribute('rx', rx.toFixed(1));
+          portalHole.setAttribute('ry', rx.toFixed(1));
+          portalRim.setAttribute('x', px.toFixed(1));
+          portalRim.setAttribute('y', py.toFixed(1));
+          portalRim.setAttribute('width', pw.toFixed(1));
+          portalRim.setAttribute('height', ph.toFixed(1));
+          portalRim.setAttribute('rx', rx.toFixed(1));
+          portalRim.setAttribute('ry', rx.toFixed(1));
+          portalRim.setAttribute('opacity', String(Math.sin(portP * Math.PI) * 0.85));
+        }
 
-      if (t >= 1.60) {
-        s1LightType.style.opacity = '1';
-        const lp1 = easeOutQuart(invLerp(1.62, 1.98, t));
-        const lp2 = springOut(invLerp(1.86, 2.24, t), 1.15);
-        s1Lw1.style.transform = `translateY(${lerp(125, 0, lp1).toFixed(1)}px)`;
+        // Light typography splits gracefully upward/downward as the portal opens right between them!
+        const splitP = easeInOutCubic(invLerp(2.24, 2.74, t));
+        const lp1 = easeOutQuart(invLerp(1.54, 1.90, t));
+        const lp2 = springOut(invLerp(1.76, 2.12, t), 1.15);
+        s1LightType.style.opacity = String(1 - clamp(invLerp(2.44, 2.74, t)));
+        s1Lw1.style.transform = `translateY(${(lerp(120, 0, lp1) - splitP * 260).toFixed(1)}px)`;
         s1Lw1.style.opacity = String(clamp(lp1 * 1.5));
-        s1Lw2.style.transform = `translateY(${lerp(135, 0, lp2).toFixed(1)}px) scale(${lerp(0.92, 1.0, lp2).toFixed(4)})`;
-        s1Lw2.style.opacity = String(clamp(invLerp(1.86, 2.02, t)));
+        s1Lw2.style.transform = `translateY(${(lerp(130, 0, lp2) + splitP * 260).toFixed(1)}px)`;
+        s1Lw2.style.opacity = String(clamp(invLerp(1.76, 1.94, t)));
       } else {
+        s1PortalSvg.style.opacity = '0';
         s1LightType.style.opacity = '0';
       }
     }
 
     // -----------------------------------------------------------------------
-    // SCENE 2 (2.55s -> 13.05s): REAL DISCORD + 3D GIMBAL CAMERA + WHIP-PAN OUT
+    // 3D ARCHITECTURAL CUBE RIG: SCENE 2 (DISCORD) <-> SCENE 3 (RU <-> UK)
+    // Active 2.28s -> 17.15s; TRUE 90° 3D CUBE ROTATION at 12.28s -> 12.96s!
     // -----------------------------------------------------------------------
-    const s2On = t >= 2.55 && t < 13.05;
+    const cubeOn = t >= 2.28 && t < 17.15;
+    cubeViewport.classList.toggle('is-visible', cubeOn);
+    const s2On = t >= 2.28 && t < 13.00;
+    const s3On = t >= 12.25 && t < 17.15;
     showScene(s2, s2On);
+    showScene(s3, s3On);
+
+    if (cubeOn) {
+      const cubeP = easeInOutQuint(invLerp(12.28, 12.98, t));
+      const cubeVel = Math.sin(clamp(invLerp(12.28, 12.98, t)) * Math.PI);
+      const R = 960; // exact half-width of 1920px cube face!
+
+      if (t >= 12.28 && t <= 12.98) {
+        // Real 3D Architectural 90° Cube Rotation with smooth dolly-back at mid-turn!
+        const angle = -90 * cubeP;
+        const zPull = -R - cubeVel * 290;
+        cubeRig.style.transform = `translateZ(${zPull.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg)`;
+        s2.style.transform = `rotateY(0deg) translateZ(${R}px)`;
+        s3.style.transform = `rotateY(90deg) translateZ(${R}px)`;
+
+        // Dynamic physical key-light shading on the two perpendicular cube faces!
+        s2Shade.style.opacity = String((cubeP * 0.56).toFixed(3));
+        s3Shade.style.opacity = String(((1 - cubeP) * 0.36).toFixed(3));
+        s2Glint.style.opacity = String((cubeVel * 0.65).toFixed(3));
+        s3Glint.style.opacity = String((cubeVel * 0.55).toFixed(3));
+      } else if (t < 12.28) {
+        cubeRig.style.transform = 'none';
+        s2.style.transform = 'none';
+        s2Shade.style.opacity = '0'; s2Glint.style.opacity = '0';
+      } else {
+        cubeRig.style.transform = 'none';
+        s3.style.transform = 'none';
+        s3Shade.style.opacity = '0'; s3Glint.style.opacity = '0';
+      }
+    }
+
+    // --- SCENE 2 ANIMATION (REAL DISCORD INSIDE PORTAL & CUBE FRONT FACE) ---
     if (s2On) {
-      const st = t - 2.65; // 0.00 -> 10.40s local
-
-      // Seamless entry from Z-tunnel zoom (2.55 -> 3.25s)
-      const entryP = easeOutQuart(invLerp(2.55, 3.22, t));
-      // Seamless WHIP-PAN LEFT transition to Scene 3 (12.48 -> 12.98s)
-      const whipOut = easeInOutQuint(invLerp(12.48, 12.98, t));
-      const whipVel = Math.sin(clamp(invLerp(12.48, 12.98, t)) * Math.PI);
-
+      const st = t - 2.45;
       s2.style.opacity = '1';
-      s2.style.transform = whipOut > 0.001
-        ? `translateX(${(-whipOut * 1960).toFixed(1)}px) skewX(${(-whipVel * 4.2).toFixed(2)}deg)`
-        : 'none';
-      s2.style.filter = whipVel > 0.05 ? `blur(${(whipVel * 9).toFixed(2)}px)` : 'none';
+      const entryP = easeOutQuart(invLerp(2.28, 3.08, t));
 
-      // Subtle 3D gimbal perspective tilt on Discord window for studio energy
-      let rotX = lerp(9, 0, entryP);
-      let rotY = lerp(-5, 0, entryP);
-      let rotZ = 0;
+      let rotX = lerp(9, 0, entryP), rotY = lerp(-4, 0, entryP), rotZ = 0;
+      let zoom = lerp(0.80, 1.0, entryP), fx = 960, fy = 540, camBlur = 0;
 
-      // Dynamic Macro Camera Focus (fx, fy, zoom) with smooth velocity banking!
-      let zoom = lerp(0.84, 1.0, entryP);
-      let fx = 960, fy = 540;
-      let camBlur = 0;
-
-      if (st >= 0.70 && st < 1.85) {
-        // Energetic zoom-in as cursor grabs marcus's newly arrived message!
-        const p = easeInOutCubic(invLerp(0.90, 1.85, st));
-        zoom = lerp(1.0, 1.44, p);
-        fx = lerp(960, 770, p);
-        fy = lerp(540, 682, p);
-        rotY = lerp(0, 2.4, p);
-        rotZ = lerp(0, -0.55, p);
+      if (st >= 0.72 && st < 1.85) {
+        const p = easeInOutCubic(invLerp(0.88, 1.85, st));
+        zoom = lerp(1.0, 1.44, p); fx = lerp(960, 770, p); fy = lerp(540, 682, p);
+        rotY = lerp(0, 2.6, p); rotZ = lerp(0, -0.6, p);
       } else if (st >= 1.85 && st < 4.15) {
-        // Alive slow macro drift holding Alt+T overlay
         const d = invLerp(1.85, 4.15, st);
-        zoom = lerp(1.44, 1.50, d);
-        fx = lerp(770, 792, d);
-        fy = lerp(682, 694, d);
-        rotY = lerp(2.4, 1.6, d);
-        rotZ = lerp(-0.55, -0.35, d);
+        zoom = lerp(1.44, 1.50, d); fx = lerp(770, 792, d); fy = lerp(682, 694, d);
+        rotY = lerp(2.6, 1.6, d); rotZ = lerp(-0.6, -0.35, d);
       } else if (st >= 4.15 && st < 4.78) {
-        // Snappy cinema pan down to Discord composer with slight vertical velocity blur!
         const p = easeInOutQuint(invLerp(4.15, 4.78, st));
         const vel = Math.sin(clamp(invLerp(4.15, 4.78, st)) * Math.PI);
-        zoom = lerp(1.50, 1.48, p);
-        fx = lerp(792, 775, p);
-        fy = lerp(694, 722, p);
-        rotY = lerp(1.6, -2.0, p);
-        rotZ = lerp(-0.35, 0.4, p);
-        camBlur = vel * 2.2;
-      } else if (st >= 4.78 && st < 8.15) {
-        // Hold composer + Live Outgoing Overlay + Alt+G light-blade replacement
-        const d = invLerp(4.78, 8.15, st);
-        zoom = lerp(1.48, 1.45, d);
-        fx = lerp(775, 800, d);
-        fy = lerp(722, 718, d);
-        rotY = lerp(-2.0, -1.2, d);
-        rotZ = lerp(0.4, 0.2, d);
-      } else if (st >= 8.15) {
-        // Pull back smoothly as artem's English message lands & marcus reacts 🔥 1
-        const p = easeOutQuart(invLerp(8.15, 9.45, st));
-        zoom = lerp(1.45, 1.05, p);
-        fx = lerp(800, 930, p);
-        fy = lerp(718, 560, p);
-        rotY = lerp(-1.2, 0.8, p);
-        rotZ = lerp(0.2, 0, p);
+        zoom = lerp(1.50, 1.48, p); fx = lerp(792, 775, p); fy = lerp(694, 722, p);
+        rotY = lerp(1.6, -2.2, p); rotZ = lerp(-0.35, 0.45, p); camBlur = vel * 2.2;
+      } else if (st >= 4.78 && st < 8.10) {
+        const d = invLerp(4.78, 8.10, st);
+        zoom = lerp(1.48, 1.45, d); fx = lerp(775, 800, d); fy = lerp(722, 718, d);
+        rotY = lerp(-2.2, -1.2, d); rotZ = lerp(0.45, 0.2, d);
+      } else if (st >= 8.10) {
+        const p = easeOutQuart(invLerp(8.10, 9.40, st));
+        zoom = lerp(1.45, 1.0, p); fx = lerp(800, 960, p); fy = lerp(718, 540, p);
+        rotY = lerp(-1.2, 0, p); rotZ = lerp(0.2, 0, p);
       }
 
-      const tx = 960 - fx * zoom;
-      const ty = 540 - fy * zoom;
+      const tx = 960 - fx * zoom, ty = 540 - fy * zoom;
       s2Cam.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${zoom.toFixed(4)})`;
       s2Cam.style.filter = camBlur > 0.1 ? `blur(${camBlur.toFixed(2)}px)` : 'none';
       dcWin.style.transform = `perspective(1800px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
 
-      // Voice ring live subtle pulse on marcus
       const voicePulse = 0.5 + 0.5 * Math.sin(t * 9.5);
       vcMarcus.style.boxShadow = `0 0 0 2px #2B2D31, 0 0 0 ${(3.2 + voicePulse * 1.1).toFixed(1)}px #23A55A`;
 
-      // Marcus's message arrives live in #match-chat at st = 0.45s (t = 3.10s)!
-      const mArr = springOut(invLerp(0.42, 0.78, st), 0.75);
-      dcMarcusMsg.style.opacity = String(clamp(invLerp(0.42, 0.58, st)));
+      const mArr = springOut(invLerp(0.46, 0.80, st), 0.75);
+      dcMarcusMsg.style.opacity = String(clamp(invLerp(0.46, 0.62, st)));
       dcMarcusMsg.style.transform = `translateY(${lerp(18, 0, mArr).toFixed(2)}px)`;
 
-      // Authentic Windows cursor choreography
+      // Windows Cursor
       let curX = 1120, curY = 580, curOp = 0, isIbeam = false, clickRingP = 0;
-      if (st >= 0.70 && st < 4.10) {
-        curOp = easeOutCubic(invLerp(0.70, 0.92, st));
-        if (st < 1.12) {
-          const p = easeInOutCubic(invLerp(0.70, 1.12, st));
-          curX = lerp(1080, 508, p);
-          curY = lerp(560, 846, p);
-          isIbeam = p > 0.7;
-        } else if (st < 1.82) {
-          const p = easeInOutCubic(invLerp(1.12, 1.82, st));
-          curX = lerp(508, 1074, p);
-          curY = 846;
-          isIbeam = true;
-          clickRingP = invLerp(1.12, 1.38, st);
+      if (st >= 0.72 && st < 4.10) {
+        curOp = easeOutCubic(invLerp(0.72, 0.94, st));
+        if (st < 1.14) {
+          const p = easeInOutCubic(invLerp(0.72, 1.14, st));
+          curX = lerp(1080, 508, p); curY = lerp(560, 846, p); isIbeam = p > 0.7;
+        } else if (st < 1.84) {
+          const p = easeInOutCubic(invLerp(1.14, 1.84, st));
+          curX = lerp(508, 1074, p); curY = 846; isIbeam = true;
+          clickRingP = invLerp(1.14, 1.40, st);
         } else {
-          const p = easeOutCubic(invLerp(1.82, 2.22, st));
-          curX = lerp(1074, 1106, p);
-          curY = lerp(846, 862, p);
-          isIbeam = false;
+          const p = easeOutCubic(invLerp(1.84, 2.24, st));
+          curX = lerp(1074, 1106, p); curY = lerp(846, 862, p); isIbeam = false;
         }
       } else if (st >= 4.10 && st < 8.40) {
         curOp = 1 - easeOutCubic(invLerp(7.85, 8.25, st));
         if (st < 4.72) {
           const p = easeInOutCubic(invLerp(4.10, 4.72, st));
-          curX = lerp(1106, 535, p);
-          curY = lerp(862, 983, p);
-          isIbeam = p > 0.65;
+          curX = lerp(1106, 535, p); curY = lerp(862, 983, p); isIbeam = p > 0.65;
           clickRingP = invLerp(4.65, 4.92, st);
         } else {
           const p = easeOutCubic(invLerp(4.72, 5.25, st));
-          curX = lerp(535, 1082, p);
-          curY = lerp(983, 986, p);
-          isIbeam = false;
+          curX = lerp(535, 1082, p); curY = lerp(983, 986, p); isIbeam = false;
         }
       }
       winCursor.style.opacity = String(clamp(curOp));
@@ -1491,57 +1423,42 @@
       cursorArrow.style.display = isIbeam ? 'none' : 'block';
       cursorIbeam.style.display = isIbeam ? 'block' : 'none';
       if (clickRingP > 0 && clickRingP < 1) {
-        cursorRing.style.opacity = String((1 - clickRingP) * 0.75);
-        cursorRing.style.transform = `scale(${lerp(0.35, 1.55, easeOutCubic(clickRingP)).toFixed(3)})`;
-      } else {
-        cursorRing.style.opacity = '0';
-      }
+        cursorRing.style.opacity = String((1 - clickRingP) * 0.78);
+        cursorRing.style.transform = `scale(${lerp(0.35, 1.6, easeOutCubic(clickRingP)).toFixed(3)})`;
+      } else cursorRing.style.opacity = '0';
 
-      // Hover & real blue OS selection highlight
-      const isHovered = st >= 0.95 && st < 4.15;
+      const isHovered = st >= 0.96 && st < 4.15;
       dcMarcusMsg.classList.toggle('is-hovered', isHovered);
-      dcMarcusTb.style.opacity = isHovered ? String(easeOutCubic(invLerp(0.95, 1.12, st))) : '0';
-      let selW = (st >= 1.12 && st < 4.15) ? easeInOutCubic(invLerp(1.12, 1.82, st)) * 100 : 0;
+      dcMarcusTb.style.opacity = isHovered ? String(easeOutCubic(invLerp(0.96, 1.14, st))) : '0';
+      const selW = (st >= 1.14 && st < 4.15) ? easeInOutCubic(invLerp(1.14, 1.84, st)) * 100 : 0;
       dcSelBg.style.width = selW > 0.1 ? `calc(${selW.toFixed(2)}% + 5px)` : '0%';
 
-      // RELAY WPF INCOMING OVERLAY (Alt+T at st = 2.05s -> 4.22s) with spring pop + text reveal
+      // Relay WPF Incoming Overlay with 3D unfold!
       if (st >= 2.02 && st < 4.25) {
-        const inP = springOut(invLerp(2.02, 2.38, st), 1.2);
+        const inP = springOut(invLerp(2.02, 2.40, st), 1.25);
         const outP = easeInCubic(invLerp(3.98, 4.24, st));
-        const op = clamp(invLerp(2.02, 2.18, st)) * (1 - outP);
-        rwoIn.style.opacity = String(op);
-        rwoIn.style.transform = `translateY(${lerp(18, 0, inP).toFixed(2)}px) scale(${(lerp(0.92, 1.0, inP) * lerp(1, 0.96, outP)).toFixed(4)})`;
+        rwoIn.style.opacity = String(clamp(invLerp(2.02, 2.18, st)) * (1 - outP));
+        rwoIn.style.transform = `perspective(900px) rotateX(${lerp(-18, 0, clamp(inP)).toFixed(2)}deg) translateY(${lerp(18, 0, inP).toFixed(2)}px) scale(${(lerp(0.90, 1.0, inP) * lerp(1, 0.96, outP)).toFixed(4)})`;
         const txtP = easeOutQuart(invLerp(2.12, 2.48, st));
         rwoInRes.style.opacity = String(txtP);
         rwoInRes.style.transform = `translateY(${lerp(6, 0, txtP).toFixed(2)}px)`;
-      } else {
-        rwoIn.style.opacity = '0';
-      }
+      } else rwoIn.style.opacity = '0';
 
-      // Composer: Fast energetic Russian typing (4.75 -> 6.40s) + Optical Light-Blade Alt+G Swap (6.75 -> 7.12s) + Enter Send (8.05s)
       const sent = st >= 8.05;
       if (st < 4.75 || sent) {
-        dcPh.style.opacity = '1';
-        dcDraftRu.style.opacity = '0';
-        dcDraftEn.style.opacity = '0';
-        dcComposer.style.borderColor = 'transparent';
-        dcComposer.style.boxShadow = 'none';
-        dcSwapBlade.style.left = '-140px';
+        dcPh.style.opacity = '1'; dcDraftRu.style.opacity = '0'; dcDraftEn.style.opacity = '0';
+        dcComposer.style.borderColor = 'transparent'; dcComposer.style.boxShadow = 'none';
+        dcSwapBlade.style.left = '-150px';
       } else if (st < 6.75) {
         dcPh.style.opacity = '0';
-        const typeP = invLerp(4.75, 6.38, st);
-        const chars = Math.min(DRAFT_RU.length, Math.floor(DRAFT_RU.length * Math.pow(typeP, 0.92)));
+        const chars = Math.min(DRAFT_RU.length, Math.floor(DRAFT_RU.length * Math.pow(invLerp(4.75, 6.38, st), 0.92)));
         dcTypedRu.textContent = DRAFT_RU.slice(0, chars);
-        dcDraftRu.style.opacity = '1';
-        dcDraftRu.style.filter = 'none';
-        dcDraftRu.style.transform = 'none';
+        dcDraftRu.style.opacity = '1'; dcDraftRu.style.filter = 'none'; dcDraftRu.style.transform = 'none';
         dcDraftEn.style.opacity = '0';
         dcCaretRu.style.opacity = String(Math.floor(st * 2.5) % 2 === 0 ? 1 : 0.15);
-        dcComposer.style.borderColor = 'rgba(255, 255, 255, 0.12)';
-        dcComposer.style.boxShadow = 'none';
-        dcSwapBlade.style.left = '-140px';
+        dcComposer.style.borderColor = 'rgba(255, 255, 255, 0.12)'; dcComposer.style.boxShadow = 'none';
+        dcSwapBlade.style.left = '-150px';
       } else {
-        // Crisp directional optical light-blade sweep (ZERO Matrix gibberish!)
         dcPh.style.opacity = '0';
         const sw = easeInOutCubic(invLerp(6.75, 7.12, st));
         dcTypedRu.textContent = DRAFT_RU;
@@ -1555,256 +1472,248 @@
         dcDraftEn.style.filter = `blur(${((1 - enOp) * 3.5).toFixed(2)}px)`;
         dcDraftEn.style.transform = `translateX(${(-(1 - enOp) * 14).toFixed(1)}px)`;
         dcCaretEn.style.opacity = String(enOp * (Math.floor(st * 2.5) % 2 === 0 ? 1 : 0.15));
-
-        const bladeP = easeOutQuart(invLerp(6.72, 7.22, st));
-        dcSwapBlade.style.left = `${lerp(-140, 1180, bladeP).toFixed(1)}px`;
+        dcSwapBlade.style.left = `${lerp(-150, 1180, easeOutQuart(invLerp(6.72, 7.22, st))).toFixed(1)}px`;
 
         const flash = Math.sin(clamp(invLerp(6.74, 7.45, st)) * Math.PI);
         dcComposer.style.borderColor = `rgba(91, 138, 255, ${(0.20 + 0.58 * flash).toFixed(3)})`;
         dcComposer.style.boxShadow = `0 0 0 2px rgba(91, 138, 255, ${(0.20 * flash).toFixed(3)})`;
       }
 
-      // RELAY WPF LIVE OUTGOING OVERLAY (st = 5.55s -> 7.65s) with live progressive text & button tap!
       if (st >= 5.55 && st < 7.68) {
-        const inP = springOut(invLerp(5.55, 5.90, st), 1.1);
+        const inP = springOut(invLerp(5.55, 5.90, st), 1.15);
         const outP = easeInCubic(invLerp(7.32, 7.66, st));
-        const op = clamp(invLerp(5.55, 5.72, st)) * (1 - outP);
-        rwoOut.style.opacity = String(op);
-        rwoOut.style.transform = `translateY(${lerp(16, 0, inP).toFixed(2)}px) scale(${lerp(0.94, 1.0, inP).toFixed(4)})`;
-
-        // Live translation completes smoothly as user finishes typing
-        const liveP = invLerp(5.60, 6.48, st);
+        rwoOut.style.opacity = String(clamp(invLerp(5.55, 5.72, st)) * (1 - outP));
+        rwoOut.style.transform = `perspective(900px) rotateX(${lerp(-14, 0, clamp(inP)).toFixed(2)}deg) translateY(${lerp(16, 0, inP).toFixed(2)}px) scale(${lerp(0.94, 1.0, inP).toFixed(4)})`;
         const words = LIVE_EN.split(' ');
-        const shownWords = Math.max(3, Math.ceil(words.length * clamp(liveP * 1.12)));
-        rwoOutRes.textContent = words.slice(0, shownWords).join(' ');
+        rwoOutRes.textContent = words.slice(0, Math.max(3, Math.ceil(words.length * clamp(invLerp(5.60, 6.48, st) * 1.12)))).join(' ');
         rwoOutSrc.textContent = DRAFT_RU.slice(0, Math.max(22, Math.floor(DRAFT_RU.length * clamp(invLerp(4.75, 6.38, st)))));
-
         const tap = st >= 6.68 && st < 6.88;
-        rwoReplaceBtn.style.transform = tap ? 'scale(0.91)' : 'scale(1)';
+        rwoReplaceBtn.style.transform = tap ? 'scale(0.90)' : 'scale(1)';
         rwoReplaceBtn.style.background = tap ? '#3B6BE8' : '#5B8AFF';
-      } else {
-        rwoOut.style.opacity = '0';
-      }
+      } else rwoOut.style.opacity = '0';
 
-      // Sent message pops into real Discord thread + marcus 🔥 reaction spring
       if (sent) {
         const sp = springOut(invLerp(8.05, 8.38, st), 0.9);
         dcSentMsg.style.opacity = String(clamp(invLerp(8.05, 8.20, st)));
         dcSentMsg.style.maxHeight = `${lerp(0, 96, clamp(invLerp(8.05, 8.30, st))).toFixed(1)}px`;
-        dcSentMsg.style.paddingTop = '6px';
-        dcSentMsg.style.paddingBottom = '6px';
+        dcSentMsg.style.paddingTop = '6px'; dcSentMsg.style.paddingBottom = '6px';
         dcSentMsg.style.transform = `translateY(${lerp(14, 0, sp).toFixed(2)}px)`;
-
         if (st >= 8.65) {
-          const rp = springOut(invLerp(8.65, 8.98, st), 1.8);
+          const rp = springOut(invLerp(8.65, 8.98, st), 1.85);
           dcSentReact.style.opacity = String(clamp(invLerp(8.65, 8.78, st)));
-          dcSentReact.style.transform = `scale(${lerp(0.55, 1.0, rp).toFixed(4)})`;
-        } else {
-          dcSentReact.style.opacity = '0';
-        }
+          dcSentReact.style.transform = `scale(${lerp(0.50, 1.0, rp).toFixed(4)})`;
+        } else dcSentReact.style.opacity = '0';
         dcTypingHint.style.opacity = (st >= 8.18 && st < 8.62) ? '0.88' : '0';
       } else {
-        dcSentMsg.style.opacity = '0';
-        dcSentMsg.style.maxHeight = '0';
-        dcSentMsg.style.paddingTop = '0';
-        dcSentMsg.style.paddingBottom = '0';
-        dcSentReact.style.opacity = '0';
-        dcTypingHint.style.opacity = '0';
+        dcSentMsg.style.opacity = '0'; dcSentMsg.style.maxHeight = '0'; dcSentMsg.style.paddingTop = '0'; dcSentMsg.style.paddingBottom = '0';
+        dcSentReact.style.opacity = '0'; dcTypingHint.style.opacity = '0';
       }
 
-      // Crisp Shortcut HUD (Alt+T at 1.80..4.08s, Alt+G at 6.38..7.92s)
       if (st >= 1.80 && st < 4.10) {
-        const inP = springOut(invLerp(1.80, 2.08, st), 1.15);
-        const outP = easeInCubic(invLerp(3.84, 4.10, st));
+        const inP = springOut(invLerp(1.80, 2.08, st), 1.15), outP = easeInCubic(invLerp(3.84, 4.10, st));
         shortcutHud.style.opacity = String(clamp(invLerp(1.80, 1.95, st)) * (1 - outP));
         shortcutHud.style.transform = `translateY(${lerp(-14, 0, inP).toFixed(1)}px)`;
         hudK1.textContent = 'Alt'; hudK2.textContent = 'T'; hudLbl.textContent = 'Перевести выделенное';
-        const pr = st >= 1.96 && st < 2.20;
-        hudK1.classList.toggle('is-pressed', pr); hudK2.classList.toggle('is-pressed', pr);
+        const pr = st >= 1.96 && st < 2.20; hudK1.classList.toggle('is-pressed', pr); hudK2.classList.toggle('is-pressed', pr);
       } else if (st >= 6.38 && st < 7.95) {
-        const inP = springOut(invLerp(6.38, 6.64, st), 1.15);
-        const outP = easeInCubic(invLerp(7.68, 7.95, st));
+        const inP = springOut(invLerp(6.38, 6.64, st), 1.15), outP = easeInCubic(invLerp(7.68, 7.95, st));
         shortcutHud.style.opacity = String(clamp(invLerp(6.38, 6.52, st)) * (1 - outP));
         shortcutHud.style.transform = `translateY(${lerp(-14, 0, inP).toFixed(1)}px)`;
         hudK1.textContent = 'Alt'; hudK2.textContent = 'G'; hudLbl.textContent = 'Перевести и заменить';
-        const pr = st >= 6.68 && st < 6.92;
-        hudK1.classList.toggle('is-pressed', pr); hudK2.classList.toggle('is-pressed', pr);
-      } else {
-        shortcutHud.style.opacity = '0';
-      }
+        const pr = st >= 6.68 && st < 6.92; hudK1.classList.toggle('is-pressed', pr); hudK2.classList.toggle('is-pressed', pr);
+      } else shortcutHud.style.opacity = '0';
     }
 
-    // -----------------------------------------------------------------------
-    // SCENE 3 (12.48s -> 17.15s): WHIP-PAN IN -> GALLERY WHITE RU <-> UK -> 3D SPLIT-FLAP FLIP
-    // -----------------------------------------------------------------------
-    const s3On = t >= 12.48 && t < 17.15;
-    showScene(s3, s3On);
+    // --- SCENE 3 ANIMATION (GALLERY WHITE RU <-> UK + OBJECT MATCH-CUT OUT) ---
     if (s3On) {
-      const st = t - 12.55; // 0.0 -> 4.60s
-      // Whip-pan entry synced directly with Scene 2's exit!
-      const whipIn = easeInOutQuint(invLerp(12.48, 12.98, t));
-      const whipVel = Math.sin(clamp(invLerp(12.48, 12.98, t)) * Math.PI);
-
-      // Gentle scale-back as Scene 4 portals out on top (16.70 -> 17.12s)
-      const portalOut = easeInOutCubic(invLerp(16.70, 17.12, t));
-
+      const st = t - 12.60;
       s3.style.opacity = '1';
-      s3.style.transform = whipIn < 0.999
-        ? `translateX(${((1 - whipIn) * 1940).toFixed(1)}px) skewX(${(-whipVel * 3.8).toFixed(2)}deg)`
-        : (portalOut > 0.001 ? `scale(${lerp(1, 0.94, portalOut).toFixed(4)})` : 'none');
-      s3.style.filter = whipVel > 0.05 ? `blur(${(whipVel * 8).toFixed(2)}px)` : 'none';
 
-      // Staggered kinetic settle
-      const lp = easeOutQuart(invLerp(0.18, 0.65, st));
-      s3Left.style.transform = `translateY(${lerp(22, 0, lp).toFixed(1)}px)`;
+      // Match-cut prep (16.52 -> 17.05s): left column glides out, white card shifts toward center!
+      const mcOut = easeInOutCubic(invLerp(16.52, 17.02, t));
+      s3Left.style.opacity = String(1 - clamp(mcOut * 1.6));
+      s3Left.style.transform = `translateX(${(-mcOut * 120).toFixed(1)}px)`;
 
-      // 3D split-flap card flip on beat at t = 14.68s (st = 2.13s)
-      const flip = easeInOutQuint(invLerp(2.05, 2.48, st));
-      const flipPulse = Math.sin(clamp(invLerp(2.05, 2.48, st)) * Math.PI);
-      const cardEntryTilt = lerp(-6, 0, easeOutQuart(invLerp(0.10, 0.72, st)));
-      s3Card.style.transform = `rotateY(${cardEntryTilt.toFixed(2)}deg) rotateX(${(-flipPulse * 14).toFixed(2)}deg) scale(${(1 - flipPulse * 0.032).toFixed(4)})`;
+      // 3D split-flap card flip on beat at st = 2.00s (t = 14.60s)
+      const flip = easeInOutQuint(invLerp(1.98, 2.42, st));
+      const flipPulse = Math.sin(clamp(invLerp(1.98, 2.42, st)) * Math.PI);
+      s3Card.style.transform = `translateX(${(-mcOut * 340).toFixed(1)}px) scale(${lerp(1, 1.16, mcOut).toFixed(4)}) rotateX(${(-flipPulse * 18).toFixed(2)}deg)`;
 
-      const thumbSpring = springOut(invLerp(2.05, 2.46, st), 1.0);
+      const thumbSpring = springOut(invLerp(1.98, 2.40, st), 1.05);
       s3Thumb.style.transform = `translateX(${(thumbSpring * 100).toFixed(2)}%)`;
       s3OptRuUk.classList.toggle('is-on', flip < 0.36);
       s3OptUkRu.classList.toggle('is-on', flip >= 0.36);
 
-      if (flip < 0.5) {
+      if (flip < 0.48) {
         s3SrcLang.textContent = 'Русский · Оригинал'; s3SrcMeta.textContent = 'Автоопределение';
         s3DstLang.textContent = 'Українська · Перевод'; s3DstMeta.textContent = 'Прямая пара ru-uk · 0 МБ сети';
       } else {
         s3SrcLang.textContent = 'Українська · Оригінал'; s3SrcMeta.textContent = 'Smart Detection';
         s3DstLang.textContent = 'Русский · Перевод'; s3DstMeta.textContent = 'Прямая пара uk-ru · 0 МБ сети';
       }
-
-      const opA = 1 - clamp(flip * 2.2);
-      const opB = clamp((flip - 0.44) * 2.2);
+      const opA = 1 - clamp(flip * 2.2), opB = clamp((flip - 0.44) * 2.2);
       s3SrcA.style.opacity = String(opA); s3SrcA.style.transform = `translateY(${(-flip * 18).toFixed(1)}px)`;
       s3DstA.style.opacity = String(opA); s3DstA.style.transform = `translateY(${(-flip * 18).toFixed(1)}px)`;
       s3SrcB.style.opacity = String(opB); s3SrcB.style.transform = `translateY(${((1 - opB) * 18).toFixed(1)}px)`;
       s3DstB.style.opacity = String(opB); s3DstB.style.transform = `translateY(${((1 - opB) * 18).toFixed(1)}px)`;
 
-      // Staggered spring-pop instant chips
       s3Chips.forEach((chip, ci) => {
         const cp = springOut(invLerp(0.42 + ci * 0.11, 0.78 + ci * 0.11, st), 1.25);
-        chip.style.opacity = String(clamp(invLerp(0.42 + ci * 0.11, 0.58 + ci * 0.11, st)));
+        chip.style.opacity = String(clamp(invLerp(0.42 + ci * 0.11, 0.58 + ci * 0.11, st)) * (1 - clamp(mcOut * 2)));
         chip.style.transform = `translateY(${lerp(20, 0, cp).toFixed(1)}px) scale(${lerp(0.92, 1.0, cp).toFixed(4)})`;
       });
     }
 
     // -----------------------------------------------------------------------
-    // SCENE 4 (16.70s -> 22.85s): PORTAL EXPAND -> 8 DIRECTIONAL WIPES -> 5-CARD 3D ORBIT -> VERTICAL DROP
+    // SCENE 4 (16.58s -> 22.65s): LIQUID INK MATCH-CUT -> 6-STRIP 3D LOUVERS, 180° FLIP, SPLIT-HORIZON & 5-CARD ORBIT!
     // -----------------------------------------------------------------------
-    const s4On = t >= 16.70 && t < 22.85;
+    const s4On = t >= 16.58 && t < 22.65;
     showScene(s4, s4On);
     if (s4On) {
-      const st = t - 16.90; // 0.00 -> 5.95s (8 × 0.46875s = 3.75s -> fan 3.75..5.75s)
-      const BEAT = 0.46875; // Exact 128 BPM beat!
+      const BEAT = 0.46875; // 128 BPM exact
+      const st = t - 16.90;
 
-      // Seamless PORTAL EXPAND transition from Scene 3 (16.70 -> 17.12s)
-      const portalIn = easeOutExpo(invLerp(16.70, 17.12, t));
-      // Seamless VERTICAL CAMERA DROP transition to Scene 5 (22.38 -> 22.82s)
-      const dropOut = easeInOutQuint(invLerp(22.38, 22.82, t));
-      const dropVel = Math.sin(clamp(invLerp(22.38, 22.82, t)) * Math.PI);
+      // Seamless LIQUID CIRCULAR INK MATCH-CUT expanding directly out of Scene 3's card!
+      const inkIn = easeOutExpo(invLerp(16.58, 17.08, t));
+      // 3D FLOOR-TILT DROP OUT into Scene 5 Odometer Monolith (22.15 -> 22.62s)!
+      const tiltOut = easeInOutQuint(invLerp(22.15, 22.62, t));
 
-      s4.style.opacity = '1';
-      if (portalIn < 0.999) {
-        const hIn = ((1 - portalIn) * 26).toFixed(2);
-        const vIn = ((1 - portalIn) * 22).toFixed(2);
-        const rad = ((1 - portalIn) * 32).toFixed(1);
-        s4.style.clipPath = `inset(${vIn}% ${hIn}% ${vIn}% ${hIn}% round ${rad}px)`;
+      s4.style.opacity = String(1 - clamp(invLerp(22.42, 22.64, t)));
+      if (inkIn < 0.999) {
+        s4.style.clipPath = `circle(${(inkIn * 125).toFixed(2)}% at 56% 50%)`;
       } else {
         s4.style.clipPath = 'none';
       }
-      s4.style.transform = dropOut > 0.001
-        ? `translateY(${(-dropOut * 1120).toFixed(1)}px)`
+      s4.style.transform = tiltOut > 0.001
+        ? `perspective(1800px) translateY(${(-tiltOut * 620).toFixed(1)}px) rotateX(${(tiltOut * 48).toFixed(2)}deg) scale(${lerp(1, 0.82, tiltOut).toFixed(4)})`
         : 'none';
-      s4.style.filter = dropVel > 0.05 ? `blur(${(dropVel * 9).toFixed(2)}px)` : 'none';
+
+      // Reset special transition overlays
+      s4Next.style.opacity = '0'; s4Next.style.clipPath = 'none';
+      s4Louvers.style.opacity = '0';
+      s4SplitTop.style.opacity = '0'; s4SplitBot.style.opacity = '0';
+      s4Flipper.style.opacity = '0';
+      s4Base.style.opacity = '1';
 
       if (st < 8 * BEAT) {
-        s4Stage.style.opacity = '1';
-        s4Caption.style.opacity = '1';
-        s4BarsWrap.style.opacity = '1';
-        s4Fan.style.opacity = '0';
-
+        s4Stage.style.opacity = '1'; s4Caption.style.opacity = '1'; s4BarsWrap.style.opacity = '1'; s4Fan.style.opacity = '0';
         const idx = clamp(Math.floor(Math.max(0, st) / BEAT), 0, 7);
         const local = clamp((Math.max(0, st) - idx * BEAT) / BEAT);
         const theme = THEMES[idx];
+        const prevTheme = THEMES[Math.max(0, idx - 1)];
 
-        s4Bg.style.background = theme.bg;
-        s4Idx.style.color = theme.light ? '#6A6E7A' : '#7E818C';
-        s4Name.style.color = theme.light ? '#0D0D10' : '#F4F4F6';
-        s4Desc.style.color = theme.light ? '#5A5E6A' : '#8A8D98';
-        s4Stage.style.boxShadow = theme.light
+        const fxDone = local >= 0.72;
+        const flipHalfPassed = theme.fx === 'flip180' && !fxDone ? (easeInOutCubic(invLerp(0.0, 0.70, local)) >= 0.48) : true;
+        const isLightUi = flipHalfPassed ? theme.light : prevTheme.light;
+        s4Bg.style.background = flipHalfPassed ? theme.bg : prevTheme.bg;
+        s4Idx.style.color = isLightUi ? '#6A6E7A' : '#7E818C';
+        s4Name.style.color = isLightUi ? '#0D0D10' : '#F4F4F6';
+        s4Desc.style.color = isLightUi ? '#5A5E6A' : '#8A8D98';
+        s4Stage.style.boxShadow = isLightUi
           ? '0 36px 94px rgba(15, 18, 28, 0.16), 0 4px 14px rgba(15, 18, 28, 0.07)'
           : '0 46px 120px rgba(0, 0, 0, 0.68)';
 
         s4Idx.textContent = `0${idx + 1} / 08`;
-        s4Name.textContent = theme.name;
-        s4Desc.textContent = theme.desc;
+        s4Name.textContent = flipHalfPassed ? theme.name : prevTheme.name;
+        s4Desc.textContent = flipHalfPassed ? theme.desc : prevTheme.desc;
 
-        // Beat progress segments
         s4BarFills.forEach((bf, bi) => {
-          bf.style.background = theme.light ? '#0D0D10' : '#F4F4F6';
-          bf.parentElement.style.background = theme.light ? 'rgba(13,13,16,0.14)' : 'rgba(255,255,255,0.14)';
-          if (bi < idx) bf.style.width = '100%';
-          else if (bi === idx) bf.style.width = `${(local * 100).toFixed(1)}%`;
-          else bf.style.width = '0%';
+          bf.style.background = isLightUi ? '#0D0D10' : '#F4F4F6';
+          bf.parentElement.style.background = isLightUi ? 'rgba(13,13,16,0.14)' : 'rgba(255,255,255,0.14)';
+          bf.style.width = bi < idx ? '100%' : (bi === idx ? `${(local * 100).toFixed(1)}%` : '0%');
         });
+        if (idx === 0 || fxDone) {
+          s4Base.src = theme.src;
+          const kick = easeOutQuart(local);
+          s4Stage.style.transform = `translate(-50%, -50%) scale(${lerp(1.028, 1.0, kick).toFixed(4)})`;
+        } else {
+          s4Base.src = prevTheme.src;
+          const p = invLerp(0.0, 0.70, local);
+          s4Stage.style.transform = `translate(-50%, -50%) scale(${lerp(1.035, 1.0, easeOutQuart(local)).toFixed(4)})`;
 
-        // Snappy kinetic punch & slight alternate 3D tilt per beat!
-        const kick = easeOutQuart(local);
-        const beatScale = lerp(1.035, 1.0, kick);
-        const beatTiltY = lerp(idx % 2 === 0 ? -2.2 : 2.2, 0, kick);
-        s4Stage.style.transform = `translate(-50%, -50%) perspective(1600px) rotateY(${beatTiltY.toFixed(2)}deg) scale(${beatScale.toFixed(4)})`;
-
-        // Varied directional cinema shutter wipes on every beat!
-        const w = easeOutExpo(invLerp(0.0, 0.58, local));
-        s4Shots.forEach((img, i) => {
-          if (i < idx - 1 || i > idx) {
-            img.style.opacity = '0'; img.style.clipPath = 'none'; img.style.zIndex = '1';
-          } else if (i === idx - 1) {
-            img.style.opacity = '1'; img.style.clipPath = 'none'; img.style.zIndex = '2';
-          } else {
-            img.style.opacity = '1'; img.style.zIndex = '3';
-            const inv = ((1 - w) * 100).toFixed(2);
-            if (idx === 0 || theme.dir === 'portal') {
-              img.style.clipPath = 'none';
-            } else if (theme.dir === 'right') {
-              img.style.clipPath = `inset(0 0 0 ${inv}% round 14px)`;
-            } else if (theme.dir === 'left') {
-              img.style.clipPath = `inset(0 ${inv}% 0 0 round 14px)`;
-            } else if (theme.dir === 'bottom') {
-              img.style.clipPath = `inset(${inv}% 0 0 0 round 14px)`;
-            } else if (theme.dir === 'top') {
-              img.style.clipPath = `inset(0 0 ${inv}% 0 round 14px)`;
-            } else if (theme.dir === 'center') {
-              const c = ((1 - w) * 50).toFixed(2);
-              img.style.clipPath = `inset(0 ${c}% 0 ${c}% round 14px)`;
-            } else if (theme.dir === 'diag') {
-              const p1 = (w * 145).toFixed(1);
-              const p2 = Math.max(0, w * 145 - 35).toFixed(1);
-              img.style.clipPath = `polygon(0 0, ${p1}% 0, ${p2}% 100%, 0 100%)`;
+          if (theme.fx === 'vlouver') {
+            // 6-STRIP STAGGERED 3D VERTICAL LOUVER BLINDS!
+            s4Louvers.style.opacity = '1';
+            const stripW = 1180 / LOUVER_COUNT;
+            for (let li = 0; li < LOUVER_COUNT; li++) {
+              const el = louverEls[li];
+              const lp = easeOutQuart(invLerp(li * 0.09, li * 0.09 + 0.46, p));
+              el.style.left = `${(li * stripW).toFixed(1)}px`;
+              el.style.top = '0px';
+              el.style.width = `${(stripW + 1).toFixed(1)}px`;
+              el.style.height = '771px';
+              el.style.backgroundImage = `url(${theme.src})`;
+              el.style.backgroundPosition = `${(-li * stripW).toFixed(1)}px 0px`;
+              el.style.opacity = String(clamp(lp * 2.4));
+              el.style.transform = `rotateY(${lerp(-92, 0, lp).toFixed(1)}deg)`;
             }
+          } else if (theme.fx === 'hlouver') {
+            // 6-STRIP STAGGERED 3D HORIZONTAL VENETIAN BLINDS!
+            s4Louvers.style.opacity = '1';
+            const stripH = 771 / LOUVER_COUNT;
+            for (let li = 0; li < LOUVER_COUNT; li++) {
+              const el = louverEls[li];
+              const lp = easeOutQuart(invLerp(li * 0.08, li * 0.08 + 0.48, p));
+              el.style.left = '0px';
+              el.style.top = `${(li * stripH).toFixed(1)}px`;
+              el.style.width = '1180px';
+              el.style.height = `${(stripH + 1).toFixed(1)}px`;
+              el.style.backgroundImage = `url(${theme.src})`;
+              el.style.backgroundPosition = `0px ${(-li * stripH).toFixed(1)}px`;
+              el.style.opacity = String(clamp(lp * 2.4));
+              el.style.transform = `rotateX(${lerp(90, 0, lp).toFixed(1)}deg)`;
+            }
+          } else if (theme.fx === 'split') {
+            // SPLIT-HORIZON OPPOSING HALVES SLAMMING TOGETHER!
+            const sp = easeOutExpo(p);
+            s4SplitTop.src = theme.src; s4SplitBot.src = theme.src;
+            s4SplitTop.style.opacity = '1'; s4SplitBot.style.opacity = '1';
+            s4SplitTop.style.transform = `translateX(${lerp(-620, 0, sp).toFixed(1)}px)`;
+            s4SplitBot.style.transform = `translateX(${lerp(620, 0, sp).toFixed(1)}px)`;
+          } else if (theme.fx === 'iris') {
+            // CIRCULAR RADIAL RIPPLE FROM THE RELAY LOGO CORNER!
+            const ip = easeOutExpo(p);
+            s4Next.src = theme.src; s4Next.style.opacity = '1';
+            s4Next.style.clipPath = `circle(${(ip * 145).toFixed(1)}% at 5% 7%)`;
+          } else if (theme.fx === 'scissor') {
+            // DUAL OPPOSING DIAGONAL SCISSOR SLASH INTO TERMINAL!
+            const dp = easeOutExpo(p);
+            s4Next.src = theme.src; s4Next.style.opacity = '1';
+            const x1 = (dp * 148).toFixed(1);
+            const x2 = Math.max(0, dp * 148 - 38).toFixed(1);
+            s4Next.style.clipPath = `polygon(0 0, ${x1}% 0, ${x2}% 100%, 0 100%)`;
+          } else if (theme.fx === 'flip180') {
+            // TRUE 180° 3D CARD FLIP (DARK TERMINAL FLIPS OVER INTO DAYLIGHT PORCELAIN!)
+            const fp = easeInOutCubic(p);
+            s4Base.style.opacity = '0';
+            s4Flipper.style.opacity = '1';
+            s4FlipFront.src = prevTheme.src;
+            s4FlipBack.src = theme.src;
+            s4Flipper.style.transform = `rotateY(${(fp * 180).toFixed(2)}deg) scale(${(1 - Math.sin(fp * Math.PI) * 0.08).toFixed(4)})`;
+            // Smooth studio background daylight transition synced to the 90-degree midpoint!
+            s4Bg.style.background = fp >= 0.48 ? theme.bg : prevTheme.bg;
+          } else if (theme.fx === 'center') {
+            // SOFT CENTER-OUT RIBBON UNFURL INTO ALABASTER!
+            const cp = easeOutExpo(p);
+            const insetX = ((1 - cp) * 50).toFixed(2);
+            s4Next.src = theme.src; s4Next.style.opacity = '1';
+            s4Next.style.clipPath = `inset(0 ${insetX}% 0 ${insetX}% round 14px)`;
           }
-        });
+        }
       } else {
-        // Dynamic 5-Card 3D Orbiting Fan (20.65s -> 22.85s)
+        // 5-Card 3D Helical Orbiting Fan (20.65s -> 22.65s)
         const ft = st - 8 * BEAT;
-        const fp = springOut(invLerp(0.0, 0.58, ft), 0.9);
-        const orbit = lerp(-1, 1, invLerp(0.0, 2.0, ft));
+        const fp = springOut(invLerp(0.0, 0.56, ft), 0.95);
+        const orbit = lerp(-1, 1, invLerp(0.0, 1.85, ft));
 
         s4Bg.style.background = '#09090B';
-        s4Stage.style.opacity = '0';
-        s4Caption.style.opacity = '0';
-        s4BarsWrap.style.opacity = '0';
-        s4Fan.style.opacity = String(clamp(invLerp(0.0, 0.16, ft)));
+        s4Stage.style.opacity = '0'; s4Caption.style.opacity = '0'; s4BarsWrap.style.opacity = '0';
+        s4Fan.style.opacity = String(clamp(invLerp(0.0, 0.14, ft)));
 
-        const hlP = easeOutQuart(invLerp(0.06, 0.45, ft));
+        const hlP = easeOutQuart(invLerp(0.05, 0.42, ft));
         s4FanHl.style.opacity = String(hlP);
         s4FanHl.style.transform = `translateY(${lerp(24, 0, hlP).toFixed(1)}px)`;
 
-        // 5 cards fan out symmetrically in real 3D space + gentle continuous camera orbit!
         const specs = [
           { x: -510, y: 42, z: -260, ry: 24,  sc: 0.78, br: 0.72, zi: 1 },
           { x: -275, y: 18, z: -120, ry: 13,  sc: 0.89, br: 0.86, zi: 2 },
@@ -1812,142 +1721,179 @@
           { x: 275,  y: 18, z: -120, ry: -13, sc: 0.89, br: 0.92, zi: 2 },
           { x: 510,  y: 42, z: -260, ry: -24, sc: 0.78, br: 0.88, zi: 1 }
         ];
-        // Map s4FanCards order [f0, f1, f2(center), f3, f4]
         s4FanCards.forEach((card, ci) => {
           const sp = specs[ci];
-          const x = sp.x * fp + orbit * (ci - 2) * 14;
-          const y = sp.y * fp;
-          const z = sp.z * fp;
-          const ry = sp.ry * fp - orbit * 4.5;
-          const sc = lerp(0.94, sp.sc, clamp(fp));
           card.style.zIndex = String(sp.zi);
           card.style.filter = `brightness(${sp.br})`;
-          card.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          card.style.transform = `translate(calc(-50% + ${(sp.x * fp + orbit * (ci - 2) * 16).toFixed(1)}px), calc(-50% + ${(sp.y * fp).toFixed(1)}px)) translateZ(${(sp.z * fp).toFixed(1)}px) rotateY(${(sp.ry * fp - orbit * 5.2).toFixed(2)}deg) scale(${lerp(0.94, sp.sc, clamp(fp)).toFixed(4)})`;
         });
       }
     }
 
     // -----------------------------------------------------------------------
-    // SCENE 5 (22.38s -> 27.10s): VERTICAL DROP IN -> 237ms -> CURTAIN 36MB -> DIAGONAL SLASH 0 INJECTIONS
+    // SCENE 5 (22.15s -> 26.85s): HINGED 3D RISE -> ODOMETER DRUMS -> PHYSICAL 978 SPLIT -> 8-BLADE APERTURE IRIS
     // -----------------------------------------------------------------------
-    const s5On = t >= 22.38 && t < 27.10;
+    const s5On = t >= 22.15 && t < 26.85;
     showScene(s5, s5On);
     if (s5On) {
-      const st = t - 22.45; // 0.00 -> 4.65s
-      // Vertical roll-in synced to Scene 4's drop!
-      const dropIn = easeInOutQuint(invLerp(22.38, 22.82, t));
-      const dropVel = Math.sin(clamp(invLerp(22.38, 22.82, t)) * Math.PI);
+      const st = t - 22.25;
+      const hingeIn = easeOutExpo(invLerp(22.15, 22.64, t));
+      const zOut = easeInOutCubic(invLerp(26.35, 26.80, t));
+      s5.style.opacity = String(clamp(invLerp(22.15, 22.34, t)) * (1 - zOut));
+      s5.style.transform = hingeIn < 0.999
+        ? `perspective(1800px) translateY(${((1 - hingeIn) * 620).toFixed(1)}px) rotateX(${lerp(-44, 0, hingeIn).toFixed(2)}deg)`
+        : (zOut > 0.001 ? `scale(${lerp(1, 0.82, zOut).toFixed(4)})` : 'none');
 
-      // Zoom-back reveal into Scene 6 (26.65 -> 27.08s)
-      const zBack = easeInOutCubic(invLerp(26.65, 27.08, t));
+      // Beat 1 (0.0 -> 1.80s): REAL MECHANICAL ROLLING ODOMETER DRUMS snapping onto 2 - 3 - 7 мс!
+      s5B1.style.opacity = st < 1.82 ? '1' : '0';
+      if (st < 1.82) {
+        // Reels have items 0..12 (index 12 = '2'), 0..13 (index 13 = '3'), 0..17 (index 17 = '7')
+        const d1P = springOut(invLerp(0.04, 0.62, st), 0.72);
+        const d2P = springOut(invLerp(0.10, 0.74, st), 0.78);
+        const d3P = springOut(invLerp(0.16, 0.86, st), 0.85);
+        const v1 = Math.sin(clamp(invLerp(0.04, 0.52, st)) * Math.PI);
+        const v2 = Math.sin(clamp(invLerp(0.10, 0.64, st)) * Math.PI);
+        const v3 = Math.sin(clamp(invLerp(0.16, 0.76, st)) * Math.PI);
+        odoD1.style.transform = `translateY(${(-d1P * 12 * 210).toFixed(1)}px)`;
+        odoD1.style.filter = v1 > 0.1 ? `blur(${(v1 * 5).toFixed(1)}px)` : 'none';
+        odoD2.style.transform = `translateY(${(-d2P * 13 * 210).toFixed(1)}px)`;
+        odoD2.style.filter = v2 > 0.1 ? `blur(${(v2 * 6).toFixed(1)}px)` : 'none';
+        odoD3.style.transform = `translateY(${(-d3P * 17 * 210).toFixed(1)}px)`;
+        odoD3.style.filter = v3 > 0.1 ? `blur(${(v3 * 7).toFixed(1)}px)` : 'none';
 
-      s5.style.opacity = String(1 - zBack);
-      s5.style.transform = dropIn < 0.999
-        ? `translateY(${((1 - dropIn) * 1120).toFixed(1)}px)`
-        : (zBack > 0.001 ? `scale(${lerp(1, 0.84, zBack).toFixed(4)})` : 'none');
-      s5.style.filter = dropVel > 0.05 ? `blur(${(dropVel * 8).toFixed(2)}px)` : 'none';
-
-      // Beat 1: 237 мс (st = 0.0 -> 1.85s, visible under curtain wipe)
-      s5B1.style.opacity = st < 1.85 ? '1' : '0';
-      if (st < 1.85) {
-        const nP = springOut(invLerp(0.10, 0.65, st), 0.85);
-        s5N1.style.transform = `scale(${lerp(0.88, 1.0, nP).toFixed(4)})`;
-        s5Ms.textContent = String(Math.round(lerp(940, 237, easeOutQuart(invLerp(0.10, 0.68, st)))));
-        const bp = easeOutExpo(invLerp(0.22, 1.02, st));
+        const bp = easeOutExpo(invLerp(0.24, 1.04, st));
         s5Bar1.style.width = `${(2.8 * bp).toFixed(1)}%`;
         s5Bar2.style.width = `${(16.8 * bp).toFixed(1)}%`;
         s5Bar3.style.width = `${(96 * bp).toFixed(1)}%`;
       }
 
-      // Beat 2: HORIZONTAL CURTAIN WIPE to Gallery White "978 -> 36 МБ" (st = 1.48s -> 3.30s)
-      if (st >= 1.48 && st < 3.35) {
+      // Beat 2 (st = 1.48s -> 3.25s): EXPANDING CIRCULAR BLOOM -> PHYSICAL DIAGONAL SPLIT OF "978 МБ" -> "36 МБ"!
+      if (st >= 1.48 && st < 3.30) {
         const bt = st - 1.48;
-        const cw = easeOutExpo(invLerp(0.0, 0.34, bt));
+        const bloom = easeOutExpo(invLerp(0.0, 0.36, bt));
         s5B2.style.opacity = '1';
-        s5B2.style.clipPath = `inset(0 0 0 ${((1 - cw) * 100).toFixed(2)}%)`;
+        s5B2.style.clipPath = bloom >= 0.995 ? 'none' : `circle(${(bloom * 128).toFixed(1)}% at 82% 24%)`;
 
-        // Live animated strike-through across 978 МБ + spring bounce on 36 МБ!
-        const strikeP = easeOutQuart(invLerp(0.22, 0.56, bt));
-        s5Strike.style.width = strikeP > 0.01 ? `calc(${(strikeP * 100).toFixed(1)}% + 12px)` : '0px';
-        s5OldWrap.style.opacity = String(lerp(1.0, 0.45, strikeP));
+        // 0.0 -> 0.28s: 978 МБ sits bold; 0.20 -> 0.36s: razor slash slices through; 0.30 -> 0.72s: halves fling apart cleanly as 36 МБ springs into the clear center!
+        const slashP = easeOutQuart(invLerp(0.18, 0.34, bt));
+        const splitP = easeOutCubic(invLerp(0.30, 0.74, bt));
+        const slashFade = 1 - clamp(invLerp(0.34, 0.48, bt));
+        splitSlash.style.transform = `rotate(-10deg) scaleX(${slashP.toFixed(3)})`;
+        splitSlash.style.opacity = String(slashFade);
 
-        const rP = springOut(invLerp(0.14, 0.64, bt), 1.15);
-        s5N2.style.transform = `scale(${lerp(0.84, 1.0, rP).toFixed(4)})`;
-        s5Ram.textContent = String(Math.round(lerp(381, 36, easeOutQuart(invLerp(0.12, 0.64, bt)))));
+        const halfOp = 1 - clamp(invLerp(0.42, 0.68, bt));
+        splitTop.style.opacity = String(halfOp);
+        splitBot.style.opacity = String(halfOp);
+        splitTop.style.transform = `translate(${(-splitP * 360).toFixed(1)}px, ${(-splitP * 240).toFixed(1)}px) rotate(${(-splitP * 26).toFixed(1)}deg)`;
+        splitBot.style.transform = `translate(${(splitP * 340).toFixed(1)}px, ${(splitP * 300).toFixed(1)}px) rotate(${(splitP * 28).toFixed(1)}deg)`;
+
+        const h36 = springOut(invLerp(0.50, 0.90, bt), 1.35);
+        s5Hero36.style.opacity = String(clamp(invLerp(0.50, 0.64, bt)));
+        s5Hero36.style.transform = `scale(${lerp(0.56, 1.0, h36).toFixed(4)})`;
       } else {
         s5B2.style.opacity = '0';
       }
 
-      // Beat 3: DIAGONAL 112° ARCHITECTURAL SLASH WIPE back to Obsidian "0 инъекций." (st >= 2.86s)
-      if (st >= 2.86) {
-        const bt = st - 2.86;
-        const dw = easeOutExpo(invLerp(0.0, 0.36, bt));
+      // Beat 3 (st >= 2.88s): ROTATING 8-BLADE CAMERA APERTURE IRIS -> "0 инъекций."!
+      if (st >= 2.88) {
+        const bt = st - 2.88;
+        const ap = easeOutExpo(invLerp(0.0, 0.40, bt));
         s5B3.style.opacity = '1';
-        const xTop = (dw * 140).toFixed(1);
-        const xBot = Math.max(0, dw * 140 - 32).toFixed(1);
-        s5B3.style.clipPath = dw >= 0.995 ? 'none' : `polygon(0 0, ${xTop}% 0, ${xBot}% 100%, 0 100%)`;
+        if (ap >= 0.995) {
+          s5B3.style.clipPath = 'none';
+        } else {
+          // Rotating 8-sided geometric camera aperture opening from center!
+          const rad = ap * 125;
+          const rot = lerp(-0.65, 0.0, ap);
+          const pts = [];
+          for (let k = 0; k < 8; k++) {
+            const a = rot + (k / 8) * Math.PI * 2;
+            const px = 50 + Math.cos(a) * rad * 1.1;
+            const py = 50 + Math.sin(a) * rad * 1.7;
+            pts.push(`${px.toFixed(1)}% ${py.toFixed(1)}%`);
+          }
+          s5B3.style.clipPath = `polygon(${pts.join(', ')})`;
+        }
 
-        const tP = easeOutQuart(invLerp(0.08, 0.54, bt));
-        s5Stmt.style.letterSpacing = `${lerp(0.04, -0.05, tP).toFixed(4)}em`;
-        s5Stmt.style.transform = `scale(${lerp(1.08, 1.0, tP).toFixed(4)})`;
-        const dP = easeOutCubic(invLerp(0.22, 0.68, bt));
+        const tP = easeOutQuart(invLerp(0.08, 0.52, bt));
+        s5Stmt.style.letterSpacing = `${lerp(0.05, -0.05, tP).toFixed(4)}em`;
+        s5Stmt.style.transform = `scale(${lerp(1.10, 1.0, tP).toFixed(4)})`;
+        const dP = easeOutCubic(invLerp(0.22, 0.65, bt));
         s5StmtDim.style.opacity = String(dP);
         s5StmtDim.style.transform = `translateY(${lerp(18, 0, dP).toFixed(1)}px)`;
-        s5Foot.style.opacity = String(easeOutCubic(invLerp(0.38, 0.80, bt)));
+        s5Foot.style.opacity = String(easeOutCubic(invLerp(0.36, 0.78, bt)));
       } else {
         s5B3.style.opacity = '0';
       }
     }
 
     // -----------------------------------------------------------------------
-    // SCENE 6 (26.65s -> 30.00s): 3D PARALLAX ALT+Q -> CONVERGENCE STUDIO FINALE
+    // SCENE 6 (26.35s -> 30.00s): 3D PARALLAX ALT+Q -> LAUNCH SKYWARD INTO LUMINOUS VOLUMETRIC CLOUDS!
     // -----------------------------------------------------------------------
-    const s6On = t >= 26.65;
+    const s6On = t >= 26.35;
     showScene(s6, s6On);
     if (s6On) {
-      const st = t - 26.65; // 0.00 -> 3.35s
-      s6.style.opacity = String(clamp(invLerp(26.65, 26.98, t)));
+      const st = t - 26.35; // 0.00 -> 3.65s
+      s6.style.opacity = String(clamp(invLerp(26.35, 26.68, t)));
 
-      // Part A: 3D Parallax Quick Translate (st = 0.00 -> 2.15s) -> folds inward at 1.72..2.12s!
-      if (st < 2.18) {
-        const inP = springOut(invLerp(0.0, 0.56, st), 0.9);
-        const fold = easeInOutQuint(invLerp(1.72, 2.14, st));
-        const orbit = lerp(-1, 1, invLerp(0.0, 1.85, st));
+      // Part A: 3D Parallax Quick Translate (st = 0.00 -> 1.85s), launching downward as camera shoots into sky at 1.25..1.85s!
+      const launchP = easeInOutQuint(invLerp(1.25, 1.98, st));
+      const launchVel = Math.sin(clamp(invLerp(1.25, 1.98, st)) * Math.PI);
 
-        s6Eco.style.opacity = String(1 - clamp(invLerp(1.88, 2.14, st)));
-        // Angled real Russian windows in true 3D perspective converging on finale transition
-        s6WinL.style.transform = `perspective(1600px) translateX(${(lerp(-120, 0, inP) + fold * 420 - orbit * 18).toFixed(1)}px) translateZ(${(-120 - fold * 220).toFixed(0)}px) rotateY(${(18 - orbit * 4 - fold * 10).toFixed(2)}deg) scale(${lerp(0.92, 0.55, fold).toFixed(4)})`;
-        s6WinR.style.transform = `perspective(1600px) translateX(${(lerp(120, 0, inP) - fold * 420 + orbit * 18).toFixed(1)}px) translateZ(${(-120 - fold * 220).toFixed(0)}px) rotateY(${(-18 - orbit * 4 + fold * 10).toFixed(2)}deg) scale(${lerp(0.92, 0.55, fold).toFixed(4)})`;
-        s6Quick.style.transform = `perspective(1600px) translateY(${lerp(42, 0, inP).toFixed(1)}px) rotateY(${(-orbit * 3.2).toFixed(2)}deg) scale(${(lerp(0.86, 1.04, inP) * lerp(1, 0.72, fold)).toFixed(4)})`;
-        s6EcoCap.style.opacity = String(easeOutCubic(invLerp(0.18, 0.52, st)) * (1 - clamp(fold * 2)));
+      if (st < 2.02) {
+        const inP = springOut(invLerp(0.0, 0.54, st), 0.95);
+        const orbit = lerp(-1, 1, invLerp(0.0, 1.55, st));
+        s6Eco.style.opacity = String(1 - clamp(invLerp(1.58, 1.96, st)));
+        s6Eco.style.filter = launchVel > 0.05 ? `blur(${(launchVel * 8).toFixed(1)}px)` : 'none';
+        const dropY = launchP * 1020;
+
+        s6WinL.style.transform = `perspective(1600px) translateX(${(lerp(-120, 0, inP) - orbit * 18).toFixed(1)}px) translateY(${(dropY * 0.92).toFixed(1)}px) translateZ(-120px) rotateX(${(-launchP * 26).toFixed(1)}deg) rotateY(${(18 - orbit * 4).toFixed(2)}deg) scale(0.92)`;
+        s6WinR.style.transform = `perspective(1600px) translateX(${(lerp(120, 0, inP) + orbit * 18).toFixed(1)}px) translateY(${(dropY * 0.92).toFixed(1)}px) translateZ(-120px) rotateX(${(-launchP * 26).toFixed(1)}deg) rotateY(${(-18 - orbit * 4).toFixed(2)}deg) scale(0.92)`;
+        s6Quick.style.transform = `perspective(1600px) translateY(${(lerp(40, 0, inP) + dropY * 1.15).toFixed(1)}px) rotateX(${(-launchP * 32).toFixed(1)}deg) rotateY(${(-orbit * 3.2).toFixed(2)}deg) scale(${lerp(0.86, 1.04, inP).toFixed(4)})`;
+        s6EcoCap.style.opacity = String(easeOutCubic(invLerp(0.16, 0.48, st)) * (1 - clamp(launchP * 2.2)));
       } else {
         s6Eco.style.opacity = '0';
       }
 
-      // Part B: Convergence Grand Studio Finale Lockup (st >= 1.88s, i.e. t = 28.53s -> 30.00s)
-      if (st >= 1.88) {
-        const ft = st - 1.88; // 0.00 -> 1.47s
-        s6Finale.style.opacity = String(clamp(invLerp(0.0, 0.24, ft)));
+      // Part B: VOLUMETRIC CLOUDSCAPE ASCENT & GRAND FINALE IN THE CLOUDS (st >= 1.15s -> 3.65s)!
+      if (st >= 1.15) {
+        const ascentP = easeOutQuart(invLerp(1.18, 2.22, st));
+        const driftSec = Math.max(0, st - 1.18);
+        cloudSkyCanvas.style.opacity = String(clamp(invLerp(1.18, 1.72, st)));
+        cloudFgCanvas.style.opacity = String(clamp(invLerp(1.22, 1.65, st)));
+        renderCloudscape(ascentP, driftSec);
 
-        const tP = springOut(invLerp(0.0, 0.44, ft), 1.25);
-        finTile.style.transform = `scale(${lerp(0.62, 1.0, tP).toFixed(4)})`;
-        finSheen.style.transform = `translateX(${lerp(-150, 165, easeInOutCubic(invLerp(0.28, 0.88, ft))).toFixed(1)}%)`;
+        // Finale lockup floats weightlessly inside the sunlit cloud deck (st >= 1.72s, t = 28.07s -> 30.00s)
+        if (st >= 1.72) {
+          const ft = st - 1.72; // 0.0 -> 1.93s
+          const floatY = Math.sin(ft * 2.3) * 5.5; // gentle zero-gravity cloud buoyancy!
+          s6CloudFinale.style.opacity = String(clamp(invLerp(0.0, 0.30, ft)));
+          s6CloudFinale.style.transform = `translateY(${floatY.toFixed(2)}px)`;
 
-        const nP = easeOutQuart(invLerp(0.12, 0.54, ft));
-        finName.style.transform = `translateX(${lerp(-110, 0, nP).toFixed(1)}px)`;
-        finName.style.opacity = String(clamp(nP * 1.4));
+          const tP = springOut(invLerp(0.0, 0.48, ft), 1.25);
+          finTile.style.transform = `scale(${lerp(0.62, 1.0, tP).toFixed(4)})`;
+          finSheen.style.transform = `translateX(${lerp(-150, 175, easeInOutCubic(invLerp(0.32, 0.98, ft))).toFixed(1)}%)`;
 
-        const sP = easeOutQuart(invLerp(0.24, 0.66, ft));
-        finSlogan.style.opacity = String(sP);
-        finSlogan.style.transform = `translateY(${lerp(16, 0, sP).toFixed(1)}px)`;
+          const nP = easeOutQuart(invLerp(0.14, 0.56, ft));
+          finName.style.transform = `translateX(${lerp(-115, 0, nP).toFixed(1)}px)`;
+          finName.style.opacity = String(clamp(nP * 1.4));
 
-        const uP = springOut(invLerp(0.38, 0.78, ft), 0.9);
-        finUrl.style.opacity = String(clamp(invLerp(0.38, 0.56, ft)));
-        finUrl.style.transform = `translateY(${lerp(16, 0, uP).toFixed(1)}px) scale(${lerp(0.94, 1.0, uP).toFixed(4)})`;
+          const sP = easeOutQuart(invLerp(0.28, 0.70, ft));
+          finSlogan.style.opacity = String(sP);
+          finSlogan.style.transform = `translateY(${lerp(18, 0, sP).toFixed(1)}px)`;
 
-        finMeta.style.opacity = String(easeOutCubic(invLerp(0.55, 0.92, ft)));
+          const uP = springOut(invLerp(0.42, 0.84, ft), 0.95);
+          finUrl.style.opacity = String(clamp(invLerp(0.42, 0.62, ft)));
+          finUrl.style.transform = `translateY(${lerp(18, 0, uP).toFixed(1)}px) scale(${lerp(0.92, 1.0, uP).toFixed(4)})`;
+
+          finMeta.style.opacity = String(easeOutCubic(invLerp(0.62, 1.04, ft)));
+        } else {
+          s6CloudFinale.style.opacity = '0';
+        }
       } else {
-        s6Finale.style.opacity = '0';
+        cloudSkyCanvas.style.opacity = '0';
+        cloudFgCanvas.style.opacity = '0';
+        s6CloudFinale.style.opacity = '0';
       }
     }
   };

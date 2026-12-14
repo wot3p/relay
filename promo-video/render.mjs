@@ -33,21 +33,20 @@ const MIME = {
 };
 
 const AUDIT_FRAMES = new Map([
-  [65,   '01-s1-dark-words.png'],
-  [125,  '02-s1-white-flash.png'],
-  [168,  '03-t12-ztunnel-cut.png'],
-  [330,  '04-s2-discord-altt-gimbal.png'],
-  [575,  '05-s2-discord-altg-blade.png'],
-  [765,  '06-t23-whippan-blur.png'],
-  [850,  '07-s3-gallery-ru-uk.png'],
-  [884,  '08-s3-3d-flip-mid.png'],
-  [1014, '09-t34-portal-expand.png'],
-  [1188, '10-s4-porcelain-flash.png'],
-  [1290, '11-s4-5card-3d-orbit.png'],
-  [1446, '12-t5-curtain-36mb.png'],
-  [1528, '13-t5-diag-slash-0inj.png'],
-  [1645, '14-s6-3d-parallax-altq.png'],
-  [1765, '15-s6-studio-finale.png']
+  [158,  '01-t12-portal-cutout.png'],
+  [318,  '02-s2-discord-altt.png'],
+  [757,  '03-t23-3d-cube-turn.png'],
+  [1005, '04-t34-ink-matchcut.png'],
+  [1052, '05-s4-6strip-louvers.png'],
+  [1080, '06-s4-split-horizon.png'],
+  [1190, '07-s4-180deg-porcelain-flip.png'],
+  [1290, '08-s4-5card-3d-orbit.png'],
+  [1362, '09-s5-odometer-spinning.png'],
+  [1392, '10-s5-odometer-locked-237.png'],
+  [1456, '11-s5-978-split-apart.png'],
+  [1515, '12-s5-aperture-iris.png'],
+  [1678, '13-t6-cloud-ascent-pierce.png'],
+  [1755, '14-s6-cloud-finale.png']
 ]);
 
 function startStaticServer(rootDir) {

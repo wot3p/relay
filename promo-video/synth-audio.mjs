@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 
 /**
- * High-Energy Studio Product-Film Soundtrack & Transition SFX Generator (v3)
+ * Showreel Studio Soundtrack & Bespoke Transition SFX Generator (v4)
  * 128 BPM (beat = 0.46875s) · Exact 30.00s · 48 kHz 16-bit Stereo PCM WAV
- * Syncopated warm analog bass pluck + crisp studio drums + Rhodes stabs + velocity-matched transition SFX.
+ * Includes portal rush, 3D cube turn, louver ripples, odometer ratchets, 978 slice,
+ * 8-blade aperture snap, and a euphoric skyward riser into an airy sunlit cloud finale!
  */
 export function generatePromoAudioWav(outPath, durationSec = 30.0) {
   const sampleRate = 48000;
@@ -15,7 +16,7 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
   const BEAT = 60 / 128; // 0.46875s
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  let seed = 0x9C3D5E17;
+  let seed = 0xB41E72A9;
   function rand() {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return (seed / 0xFFFFFFFF) * 2 - 1;
@@ -41,24 +42,22 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
     [130.81, 196.00, 246.94, 293.66, 329.63], // Cmaj9
     [98.00,  164.81, 196.00, 246.94, 293.66]  // G6
   ];
-
-  // Rhythmic pattern per 4-beat bar: hits on beat 0.0, 1.5, 2.75 (active, modern Apple/Linear groove!)
   const barHits = [
-    { b: 0.00, dur: 1.10, vel: 1.00 },
-    { b: 1.50, dur: 0.65, vel: 0.72 },
-    { b: 2.75, dur: 0.55, vel: 0.64 }
+    { b: 0.00, dur: 1.05, vel: 1.00 },
+    { b: 1.50, dur: 0.62, vel: 0.72 },
+    { b: 2.75, dur: 0.54, vel: 0.64 }
   ];
 
   for (let bar = 0; bar < 16; bar++) {
     const barStart = bar * 4 * BEAT;
-    if (barStart >= 28.2) break;
+    if (barStart >= 27.6) break;
     const chord = chords[bar % chords.length];
-    const barIntensity = bar === 0 ? 0.13 : (barStart >= 16.5 && barStart < 22.5 ? 0.21 : 0.18);
+    const barIntensity = bar === 0 ? 0.13 : (barStart >= 16.5 && barStart < 22.3 ? 0.21 : 0.18);
 
     barHits.forEach((hit) => {
       const hitSec = barStart + hit.b * BEAT;
-      if (hitSec >= 28.3) return;
-      if (bar === 0 && hit.b > 0 && hitSec < 1.50) return; // Keep cold open clean until white flash!
+      if (hitSec >= 27.7) return;
+      if (bar === 0 && hit.b > 0 && hitSec < 1.45) return;
       chord.forEach((freq, idx) => {
         const strum = idx * 0.011;
         const pan = 0.30 + (idx / (chord.length - 1)) * 0.40;
@@ -77,10 +76,9 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
   }
 
   // ------------------------------------------------------------------
-  // 2. PUNCHY 128 BPM STUDIO DRUMS + SYNCOPATED ANALOG PLUCK BASS (2.65s -> 28.4s)
+  // 2. PUNCHY 128 BPM STUDIO DRUMS + SYNCOPATED ANALOG PLUCK BASS (2.40s -> 27.6s)
   // ------------------------------------------------------------------
-  const bassRoots = [55.00, 43.65, 65.41, 49.00]; // A1, F1, C2, G1
-  // Syncopated 16th-step bass pattern (steps 0..15 per bar)
+  const bassRoots = [55.00, 43.65, 65.41, 49.00];
   const bassPattern = [
     { step: 0, oct: 1, vel: 1.00 },
     { step: 3, oct: 2, vel: 0.62 },
@@ -89,13 +87,12 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
     { step: 14, oct: 2, vel: 0.72 }
   ];
 
-  for (let beat = 0; beat < 62; beat++) {
+  for (let beat = 0; beat < 60; beat++) {
     const bt = beat * BEAT;
-    if (bt < 2.60 || bt >= 28.40) continue;
+    if (bt < 2.35 || bt >= 27.65) continue;
     const inBar = beat % 4;
-    const isDrop = bt >= 16.5 && bt < 22.5; // Extra drive during 8-theme montage!
+    const isDrop = bt >= 16.5 && bt < 22.3;
 
-    // Punchy dry studio kick on every quarter beat
     addStereo(bt, 0.17, (lt) => {
       const freq = 42 + 88 * Math.exp(-lt * 44);
       const env = Math.exp(-lt * 20) * (1 - Math.exp(-lt * 560));
@@ -104,7 +101,6 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
       return [sig, sig];
     });
 
-    // Crisp rimshot + tight clap on beats 2 & 4
     if (inBar === 1 || inBar === 3) {
       let lp = 0;
       addStereo(bt, 0.068, (lt) => {
@@ -117,10 +113,9 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
       });
     }
 
-    // Lively 16th-note shaker/hi-hat groove
     for (let sub = 0; sub < 4; sub++) {
       const ht = bt + sub * (BEAT / 4);
-      if (ht >= 28.35) continue;
+      if (ht >= 27.60) continue;
       const accent = sub === 2 ? 0.062 : (sub === 0 ? 0.020 : 0.030);
       let lp = 0;
       addStereo(ht, 0.032, (lt) => {
@@ -133,13 +128,12 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
     }
   }
 
-  // Syncopated warm analog pluck bass
   for (let bar = 1; bar < 16; bar++) {
     const barStart = bar * 4 * BEAT;
     const root = bassRoots[bar % bassRoots.length];
     bassPattern.forEach((p) => {
       const nt = barStart + p.step * (BEAT / 4);
-      if (nt < 2.65 || nt >= 28.35) return;
+      if (nt < 2.40 || nt >= 27.60) return;
       const bf = root * p.oct;
       addStereo(nt, 0.28, (lt) => {
         const env = Math.exp(-lt * 9.5) * (1 - Math.exp(-lt * 220));
@@ -150,12 +144,11 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
     });
   }
 
-  // Crisp rhythmic plucked melody shimmer during Discord + 3D Orbit + Parallax sections
   const pluckScale = [659.25, 783.99, 880.00, 987.77, 1318.51, 987.77, 880.00, 783.99];
-  for (let step = 12; step < 120; step++) {
+  for (let step = 11; step < 118; step++) {
     const st = step * (BEAT / 2);
-    if (st < 2.80 || st >= 28.10) continue;
-    if (st >= 16.70 && st < 20.65) continue; // Let the 8-theme ascending shutter clicks lead cleanly!
+    if (st < 2.55 || st >= 27.55) continue;
+    if (st >= 16.60 && st < 20.65) continue;
     const freq = pluckScale[step % pluckScale.length];
     const pan = step % 2 === 0 ? 0.35 : 0.65;
     const amp = (step % 4 === 0 || step % 4 === 3) ? 0.056 : 0.032;
@@ -168,28 +161,28 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
   }
 
   // ------------------------------------------------------------------
-  // 3. VELOCITY-MATCHED TRANSITION WHOOSHES & TACTILE UI SFX (EXACT v3 TIMELINE)
+  // 3. BESPOKE SHOWREEL TRANSITION SFX (EXACT v4 TIMELINE)
   // ------------------------------------------------------------------
-  function addWhipWhoosh(centerSec, durSec = 0.42, amp = 0.26, panDir = 1) {
+  function addWhipWhoosh(centerSec, durSec = 0.44, amp = 0.28, panDir = 1) {
     let lp = 0;
     addStereo(centerSec - durSec * 0.45, durSec, (lt, d) => {
       const p = lt / d;
       const bell = Math.sin(p * Math.PI);
-      const cutoff = 0.04 + 0.34 * bell * bell;
+      const cutoff = 0.035 + 0.36 * bell * bell;
       const n = rand();
       lp += cutoff * (n - lp);
-      const pitchSweep = Math.sin(TWO_PI * (120 + 260 * bell) * lt) * bell * 0.18;
-      const sig = (lp * 0.92 + pitchSweep) * bell * bell * amp;
-      const panL = panDir > 0 ? (0.4 + 0.6 * (1 - p)) : (0.4 + 0.6 * p);
-      const panR = panDir > 0 ? (0.4 + 0.6 * p) : (0.4 + 0.6 * (1 - p));
+      const pitchSweep = Math.sin(TWO_PI * (110 + 290 * bell) * lt) * bell * 0.20;
+      const sig = (lp * 0.90 + pitchSweep) * bell * bell * amp;
+      const panL = panDir > 0 ? (0.35 + 0.65 * (1 - p)) : (0.35 + 0.65 * p);
+      const panR = panDir > 0 ? (0.35 + 0.65 * p) : (0.35 + 0.65 * (1 - p));
       return [sig * panL, sig * panR];
     });
   }
 
   function addMechanicalKey(timeSec, amp = 0.34, pitch = 1.0) {
-    addStereo(timeSec, 0.058, (lt) => {
-      const thock = Math.sin(TWO_PI * (190 * pitch * Math.exp(-lt * 55) + 70) * lt) * Math.exp(-lt * 68);
-      const cap = (Math.sin(TWO_PI * 2750 * pitch * lt) * 0.42 + rand() * 0.58) * Math.exp(-lt * 300);
+    addStereo(timeSec, 0.055, (lt) => {
+      const thock = Math.sin(TWO_PI * (195 * pitch * Math.exp(-lt * 55) + 70) * lt) * Math.exp(-lt * 70);
+      const cap = (Math.sin(TWO_PI * 2800 * pitch * lt) * 0.42 + rand() * 0.58) * Math.exp(-lt * 310);
       const s = (thock * 0.72 + cap * 0.38) * amp;
       return [s, s];
     });
@@ -199,8 +192,8 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
     let lp = 0;
     addStereo(timeSec, 0.060, (lt) => {
       const n = rand();
-      lp = lp * 0.32 + n * 0.68;
-      const body = Math.sin(TWO_PI * (260 * Math.exp(-lt * 65) + 92) * lt) * Math.exp(-lt * 72);
+      lp = lp * 0.30 + n * 0.70;
+      const body = Math.sin(TWO_PI * (270 * Math.exp(-lt * 65) + 92) * lt) * Math.exp(-lt * 72);
       const air = (n - lp) * Math.exp(-lt * 135) * 0.65;
       const s = (body * 0.65 + air * 0.55) * amp;
       return [s * 0.95, s * 1.05];
@@ -208,93 +201,131 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
   }
 
   function addSoftPop(timeSec, freq = 720, amp = 0.17) {
-    addStereo(timeSec, 0.15, (lt) => {
+    addStereo(timeSec, 0.16, (lt) => {
       const f = freq * (1 + 0.20 * Math.exp(-lt * 48));
-      const env = Math.exp(-lt * 24) * (1 - Math.exp(-lt * 360));
+      const env = Math.exp(-lt * 22) * (1 - Math.exp(-lt * 360));
       const s = (Math.sin(TWO_PI * f * lt) + 0.22 * Math.sin(TWO_PI * f * 2 * lt) * Math.exp(-lt * 32)) * env * amp;
       return [s, s];
     });
   }
 
-  // Scene 1: Emblem pop (0.08s), "Пиши" / "на своём." (0.85s, 1.05s), Gallery White flash wipe (1.56s), Z-TUNNEL ZOOM (2.75s)!
-  addSoftPop(0.08, 523.25, 0.16);
-  addShutterSnap(0.85, 0.22);
-  addShutterSnap(1.05, 0.20);
-  addWhipWhoosh(1.62, 0.32, 0.24, 1);
-  addShutterSnap(1.56, 0.28);
-  addWhipWhoosh(2.74, 0.46, 0.32, 1); // Z-tunnel zoom into Discord!
-
-  // Scene 2: Real Discord — marcus msg arrives (3.10s), cursor click (3.78s), Alt+T (4.62s) + overlay pop (4.68s)
-  addSoftPop(3.10, 587.33, 0.13);
-  addMechanicalKey(3.78, 0.20, 1.35);
-  addMechanicalKey(4.62, 0.40, 0.90);
-  addSoftPop(4.68, 880.00, 0.18);
-
-  // Snappy camera pan down to composer (6.95s) + click (7.30s) + brisk Russian typing (7.40 -> 9.00s)
-  addWhipWhoosh(7.05, 0.34, 0.18, -1);
-  addMechanicalKey(7.30, 0.20, 1.32);
-  for (let i = 0; i < 20; i++) {
-    addMechanicalKey(7.42 + i * 0.079, 0.11 + (i % 3) * 0.015, 0.94 + (i % 5) * 0.036);
+  // Crisp metallic blade / glass slice SFX for 978 MB diagonal split!
+  function addRazorSlice(timeSec, amp = 0.26) {
+    let lp = 0;
+    addStereo(timeSec, 0.22, (lt, d) => {
+      const p = lt / d;
+      const env = Math.exp(-lt * 16) * (1 - Math.exp(-lt * 400));
+      const zing = (Math.sin(TWO_PI * lerp(4800, 1400, p) * lt) * 0.45 + Math.sin(TWO_PI * lerp(2400, 720, p) * lt) * 0.35);
+      const n = rand();
+      lp = lp * 0.2 + n * 0.8;
+      const s = (zing + (n - lp) * 0.35) * env * amp;
+      return [s * (1 - p * 0.4), s * (0.6 + p * 0.4)];
+    });
   }
-  addSoftPop(8.22, 659.25, 0.12); // Live outgoing overlay slides in
+  const lerp = (a, b, t) => a + (b - a) * t;
 
-  // Alt+G press (9.34s) + optical light-blade swap whoosh & harmonic confirmation (9.42s) + Enter send (10.70s) + 🔥 reaction (11.30s)
-  addMechanicalKey(9.34, 0.44, 0.86);
-  addWhipWhoosh(9.52, 0.28, 0.20, 1);
-  addSoftPop(9.46, 880.00, 0.16);
-  addSoftPop(9.54, 1318.51, 0.15);
-  addMechanicalKey(10.70, 0.36, 0.80);
-  addSoftPop(10.75, 659.25, 0.15);
-  addSoftPop(11.30, 1046.50, 0.12);
+  // Scene 1: Emblem (0.06s), Split Words (0.80s, 0.98s), Circular White Flash (1.46s), PORTAL FLY-THROUGH (2.56s)!
+  addSoftPop(0.06, 523.25, 0.16);
+  addShutterSnap(0.80, 0.22);
+  addShutterSnap(0.98, 0.22);
+  addWhipWhoosh(1.54, 0.34, 0.24, 1);
+  addWhipWhoosh(2.58, 0.56, 0.34, 1); // Portal zoom-through into real Discord!
 
-  // TRANSITION 2->3: WHIP-PAN LEFT into Gallery White RU <-> UK (12.72s)!
-  addWhipWhoosh(12.72, 0.44, 0.34, -1);
-  addShutterSnap(12.66, 0.24);
+  // Scene 2: Real Discord (st = t - 2.45)
+  addSoftPop(2.92, 587.33, 0.14); // marcus message arrives
+  addMechanicalKey(3.59, 0.20, 1.35);
+  addMechanicalKey(4.42, 0.40, 0.90); // Alt+T
+  addSoftPop(4.48, 880.00, 0.18);
+  addWhipWhoosh(6.85, 0.34, 0.18, -1); // Gimbal pan to composer
+  addMechanicalKey(7.10, 0.20, 1.32);
+  for (let i = 0; i < 20; i++) addMechanicalKey(7.22 + i * 0.079, 0.11 + (i % 3) * 0.015, 0.94 + (i % 5) * 0.036);
+  addSoftPop(8.02, 659.25, 0.12);
+  addMechanicalKey(9.14, 0.44, 0.86); // Alt+G
+  addWhipWhoosh(9.30, 0.28, 0.22, 1); // Light-blade sweep
+  addSoftPop(9.26, 880.00, 0.16);
+  addSoftPop(9.34, 1318.51, 0.15);
+  addMechanicalKey(10.50, 0.36, 0.80); // Enter send
+  addSoftPop(10.55, 659.25, 0.15);
+  addSoftPop(11.10, 1046.50, 0.13); // 🔥 reaction
 
-  // Scene 3: 3D split-flap flip RU->UK to UK->RU (14.62s) + chip cascade
-  addWhipWhoosh(14.70, 0.30, 0.20, 1);
-  addMechanicalKey(14.62, 0.34, 1.08);
-  addSoftPop(14.68, 880.00, 0.16);
+  // TRANSITION 2->3: HEAVY 3D ARCHITECTURAL CUBE 90° TURN (12.60s)!
+  addWhipWhoosh(12.62, 0.62, 0.36, -1);
+  addShutterSnap(12.95, 0.26); // Cube locks square!
 
-  // TRANSITION 3->4: PORTAL EXPAND (16.88s) + 8 Beat-Locked Directional Theme Wipes (16.90s -> 20.18s)
-  addWhipWhoosh(16.86, 0.36, 0.26, 1);
+  // Scene 3: 3D split-flap card flip (14.60s)
+  addWhipWhoosh(14.68, 0.32, 0.20, 1);
+  addMechanicalKey(14.58, 0.34, 1.08);
+  addSoftPop(14.66, 880.00, 0.16);
+
+  // TRANSITION 3->4: LIQUID CIRCULAR INK MATCH-CUT (16.78s) + 8 SHOWREEL THEME TRANSITIONS (16.90s -> 20.18s)
+  addWhipWhoosh(16.78, 0.42, 0.28, 1);
   const themeScale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
   themeScale.forEach((freq, i) => {
     const bt = 16.90 + i * BEAT;
-    addShutterSnap(bt, 0.24);
+    if (i === 1 || i === 4) {
+      // 6-strip louver rapid domino ticks!
+      for (let k = 0; k < 5; k++) addMechanicalKey(bt + k * 0.032, 0.14, 1.05 + k * 0.08);
+    } else if (i === 6) {
+      // 180-degree 3D Daylight Porcelain Card Flip whoosh!
+      addWhipWhoosh(bt + 0.14, 0.32, 0.26, 1);
+    } else {
+      addShutterSnap(bt, 0.24);
+    }
     addSoftPop(bt + 0.01, freq, 0.11);
   });
-  // 5-Card 3D Orbit Fan burst (20.65s)!
-  addWhipWhoosh(20.68, 0.46, 0.28, 1);
+  // 5-Card 3D Orbit Fan (20.65s)
+  addWhipWhoosh(20.68, 0.48, 0.28, 1);
   addSoftPop(20.68, 1174.66, 0.18);
 
-  // TRANSITION 4->5: VERTICAL CAMERA DROP (22.58s) + Curtain Wipe 36MB (23.95s) + Diagonal Slash 0 Injections (25.33s)
-  addWhipWhoosh(22.58, 0.42, 0.32, -1);
-  addShutterSnap(22.48, 0.28);
-  addWhipWhoosh(23.98, 0.34, 0.26, 1);
-  addShutterSnap(23.93, 0.30);
-  addMechanicalKey(24.20, 0.26, 1.25); // Strike-through slash across 978 MB!
-  addWhipWhoosh(25.38, 0.34, 0.28, -1);
-  addShutterSnap(25.31, 0.32);
+  // TRANSITION 4->5: HINGED 3D RISE (22.36s) + MECHANICAL ODOMETER RATCHET TICKS (22.35 -> 22.95s)
+  addWhipWhoosh(22.38, 0.44, 0.30, -1);
+  for (let r = 0; r < 10; r++) addMechanicalKey(22.32 + r * 0.056, 0.13, 1.15 + r * 0.05);
+  addSoftPop(23.02, 1046.50, 0.20); // 2-3-7 locks!
 
-  // TRANSITION 5->6: 3D Parallax Quick Translate (26.75s) -> Convergence into Grand Finale (28.52s)
-  addWhipWhoosh(26.78, 0.38, 0.24, 1);
-  addSoftPop(26.82, 880.00, 0.16);
-  addWhipWhoosh(28.48, 0.44, 0.28, -1);
+  // Beat 2: Circular Bloom (23.75s) + RAZOR BLADE SLICE ON 978 MB (24.02s) + 36 MB pop (24.22s)!
+  addWhipWhoosh(23.80, 0.34, 0.26, 1);
+  addRazorSlice(24.00, 0.30);
+  addSoftPop(24.22, 880.00, 0.20);
 
-  // Grand Finale Lush Warm Studio Chord Resolution (28.53s -> 29.95s)
-  const finaleVoicing = [110.00, 164.81, 220.00, 261.63, 329.63, 493.88, 659.25];
-  finaleVoicing.forEach((freq, idx) => {
-    const strum = idx * 0.018;
-    const pan = 0.28 + (idx / (finaleVoicing.length - 1)) * 0.44;
-    addStereo(28.53 + strum, 1.45, (lt) => {
-      const env = Math.exp(-lt * 1.45) * (1 - Math.exp(-lt * 140));
-      const tone = Math.sin(TWO_PI * freq * lt) + 0.20 * Math.sin(TWO_PI * freq * 2 * lt) * Math.exp(-lt * 3.5);
-      const s = tone * env * (idx < 2 ? 0.17 : 0.11);
-      return [s * (1 - pan) * 1.65, s * pan * 1.65];
+  // Beat 3: Rotating 8-Blade Camera Aperture Iris into "0 инъекций." (25.15s)!
+  addShutterSnap(25.15, 0.34);
+  addMechanicalKey(25.20, 0.28, 0.82);
+
+  // Scene 6: 3D Parallax Alt+Q (26.45s) -> SKYWARD CLOUD LAUNCH RISER (27.55 -> 28.18s) -> EUPHORIC CLOUD FINALE!
+  addWhipWhoosh(26.48, 0.38, 0.24, 1);
+  addSoftPop(26.52, 880.00, 0.16);
+
+  // Airy skyward cloud-piercing wind riser (27.45 -> 28.45s)
+  let windLp = 0;
+  addStereo(27.45, 2.55, (lt, d) => {
+    const p = lt / d;
+    const swell = Math.sin(clamp(p / 0.38, 0, 1) * Math.PI * 0.5) * Math.pow(1 - clamp((p - 0.38) / 0.62, 0, 1), 0.7);
+    const cutoff = 0.02 + 0.16 * swell;
+    const n = rand();
+    windLp += cutoff * (n - windLp);
+    const sig = windLp * swell * 0.24;
+    return [sig * 0.94, sig * 1.06];
+  });
+  addWhipWhoosh(27.85, 0.68, 0.32, 1);
+
+  // Euphoric Radiant Sunlit Cloud Finale Chord (Cmaj9#11 / Fmaj9 shimmer @ 28.08s -> 30.00s!)
+  const cloudChord = [130.81, 196.00, 246.94, 293.66, 329.63, 493.88, 659.25, 783.99];
+  cloudChord.forEach((freq, idx) => {
+    const strum = idx * 0.024;
+    const pan = 0.22 + (idx / (cloudChord.length - 1)) * 0.56;
+    addStereo(28.08 + strum, 1.92, (lt) => {
+      const atk = 1 - Math.exp(-lt * 65);
+      const env = Math.exp(-lt * 0.95) * atk;
+      const shimmer = 1 + 0.0022 * Math.sin(TWO_PI * 4.5 * lt);
+      const tone =
+        Math.sin(TWO_PI * freq * shimmer * lt) +
+        0.22 * Math.sin(TWO_PI * freq * 2 * lt) * Math.exp(-lt * 2.6);
+      const s = tone * env * (idx < 2 ? 0.16 : 0.105);
+      return [s * (1 - pan) * 1.7, s * pan * 1.7];
     });
   });
-  addSoftPop(28.55, 1046.50, 0.20);
+  addSoftPop(28.12, 1046.50, 0.16);
+  addSoftPop(28.26, 1567.98, 0.12);
 
   // ------------------------------------------------------------------
   // 4. MASTER SOFT LIMITER + 16-BIT STEREO PCM WAV WRITER
@@ -340,5 +371,5 @@ export function generatePromoAudioWav(outPath, durationSec = 30.0) {
 if (process.argv[1] && process.argv[1].endsWith('synth-audio.mjs')) {
   const out = process.argv[2] || './out/soundtrack.wav';
   const info = generatePromoAudioWav(out);
-  console.log(`Generated v3 128 BPM soundtrack WAV: ${info.outPath} (${(info.bytes / 1024 / 1024).toFixed(2)} MB)`);
+  console.log(`Generated v4 soundtrack WAV: ${info.outPath} (${(info.bytes / 1024 / 1024).toFixed(2)} MB)`);
 }
